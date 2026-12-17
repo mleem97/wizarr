@@ -166,6 +166,11 @@
   </form>
 </section>
 <script>
+    // Der Dateiname kommt vom Nutzer und wird in HTML eingesetzt - escapen.
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+
     // Enhanced file upload with drag and drop feedback
     document.addEventListener('DOMContentLoaded', function() {
         const fileInput = document.getElementById('{{ form.file.id }}');
@@ -191,9 +196,9 @@
                                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${iconPath}"></path>
                                                                 </svg>
                                                                 <p class="mb-2 text-sm ${isValidType ? 'text-gray-700 dark:text-gray-300' : 'text-red-600 dark:text-red-400'}">
-                                                                    <span class="font-semibold">${fileName}</span>
+                                                                    <span class="font-semibold">${escapeHtml(fileName)}</span>
                                                                 </p>
-                                                                <p class="text-xs text-gray-500 dark:text-gray-400">${fileSize}</p>
+                                                                <p class="text-xs text-gray-500 dark:text-gray-400">${escapeHtml(fileSize)}</p>
                                                                 ${!isValidType ? '<p class="text-xs text-red-600 dark:text-red-400 mt-1">Invalid file type</p>' : ''}
                                                             `;
 

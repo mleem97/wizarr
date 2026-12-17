@@ -1,5 +1,6 @@
 """Service for resetting wizard steps to defaults."""
 
+import re
 from pathlib import Path
 
 import frontmatter
@@ -9,6 +10,9 @@ from flask_babel import gettext as _
 from app.extensions import db
 from app.models import WizardStep
 
+# Erlaubte Zeichen fuer Server-Typen (plex, jellyfin, audiobookshelf, ...).
+_SERVER_TYPE_RE = re.compile(r"^[a-z0-9_.+-]+$")
+
 
 class WizardResetService:
     """Service to handle resetting wizard steps to defaults."""
@@ -16,6 +20,20 @@ class WizardResetService:
     def __init__(self):
         """Initialize the service with the base wizard steps directory."""
         self.base_dir = Path(current_app.root_path).parent / "wizard_steps"
+
+    def _server_dir(self, server_type: str) -> Path:
+        """Return the steps directory of a server type, inside base_dir only.
+
+        The server type can come from a form or the database. Without the
+        check, a value like ``../../etc`` would leave the steps directory.
+        """
+        base = self.base_dir.resolve()
+        if not _SERVER_TYPE_RE.fullmatch(server_type or ""):
+            raise ValueError(f"Invalid server type: {server_type!r}")
+        server_dir = (base / server_type).resolve()
+        if server_dir != base and base not in server_dir.parents:
+            raise ValueError(f"Invalid server type: {server_type!r}")
+        return server_dir
 
     def _parse_markdown(self, path: Path) -> dict:
         """Parse markdown file with frontmatter (same logic as wizard_seed.py)."""
@@ -48,7 +66,7 @@ class WizardResetService:
         Returns:
             List of tuples: (title, markdown_content, requires, position, category)
         """
-        server_dir = self.base_dir / server_type
+        server_dir = self._server_dir(server_type)
         if not server_dir.exists() or not server_dir.is_dir():
             raise ValueError(f"No default steps found for server type: {server_type}")
 

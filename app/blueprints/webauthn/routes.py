@@ -311,7 +311,7 @@ def register_complete():
 
         current_app.logger.error(f"WebAuthn registration error: {e!s}")
         current_app.logger.debug(f"Traceback: {traceback.format_exc()}")
-        return jsonify({"error": f"Registration failed: {e!s}"}), 400
+        return jsonify({"error": "Registration failed"}), 400
 
 
 @webauthn_bp.route("/webauthn/authenticate/begin", methods=["POST"])

@@ -782,7 +782,7 @@ def user_libraries(db_id: int):
         ), 200
     except Exception as exc:
         logging.error(f"Failed to load libraries for user {db_id}: {exc}")
-        return jsonify({"error": str(exc)}), 500
+        return jsonify({"error": "Failed to load libraries"}), 500
 
 
 @admin_bp.route("/user/<int:db_id>/permissions", methods=["POST"])
@@ -848,7 +848,7 @@ def update_user_permissions(db_id: int):
     except Exception as exc:
         logging.error(f"Failed to update user permissions: {exc}")
         db.session.rollback()
-        return Response(f"Failed to update permissions: {exc!s}", status=500)
+        return Response("Failed to update permissions", status=500)
 
 
 @admin_bp.route("/user/<int:db_id>/libraries", methods=["POST"])
@@ -919,7 +919,7 @@ def update_user_libraries(db_id: int):
     except Exception as exc:
         logging.error(f"Failed to update library access: {exc}")
         db.session.rollback()
-        return Response(f"Failed to update library access: {exc!s}", status=500)
+        return Response("Failed to update library access", status=500)
 
 
 @admin_bp.post("/invite/scan-libraries")

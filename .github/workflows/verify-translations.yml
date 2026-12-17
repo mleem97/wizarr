@@ -1,5 +1,8 @@
 # .github/workflows/verify-translations.yml
 name: verify-translations
+
+permissions:
+  contents: read
 on:
   pull_request:
     branches: [ main ]

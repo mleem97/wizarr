@@ -1,5 +1,8 @@
 name: Prepare new release
 
+permissions:
+  contents: write
+
 on:
     workflow_dispatch:
         inputs:
