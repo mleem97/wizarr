@@ -1,0 +1,11 @@
+name: Runner Smoke Test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: [self-hosted, homeserver, ephemeral]
+    steps:
+      - name: Wer bin ich?
+        run: |
+          echo "POOL-TEST auf $(hostname)"
+          uname -a
