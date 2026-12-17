@@ -5,11 +5,21 @@ Uses the existing now_playing() API methods to poll for active sessions
 on servers that don't support real-time WebSocket notifications.
 """
 
-from datetime import UTC, datetime
+import os
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from ...domain.models import ActivityEvent
 from ..monitor import BaseCollector
+
+# A running stream changes position and elapsed time on every poll. These
+# changes are not interesting for the statistics while the state does not
+# change. So for unchanged sessions the collector sends a progress event only
+# every PROGRESS_EMIT_INTERVAL, or when the position jumped by more than
+# PROGRESS_POSITION_DELTA_MS (seek). State changes (start, pause, resume, end)
+# are still sent at once.
+PROGRESS_EMIT_INTERVAL = timedelta(minutes=5)
+PROGRESS_POSITION_DELTA_MS = 600_000
 
 
 class PollingCollector(BaseCollector):
@@ -18,7 +28,8 @@ class PollingCollector(BaseCollector):
     def __init__(self, server, event_callback, **kwargs):
         super().__init__(server, event_callback, **kwargs)
         self.active_sessions: dict[str, dict[str, Any]] = {}
-        self.poll_interval = 30  # seconds
+        # Seconds between two polls. Configurable, the default stays 30.
+        self.poll_interval = int(os.getenv("WIZARR_ACTIVITY_POLL_INTERVAL", "30"))
 
     def _collect_loop(self):
         """Main collection loop using polling."""
@@ -95,8 +106,8 @@ class PollingCollector(BaseCollector):
                             self._emit_polling_event(session_data, "session_resume")
                         else:
                             self._emit_polling_event(session_data, "session_progress")
-                    else:
-                        # Regular progress update
+                    elif self._progress_due(updated_record, session_data):
+                        # Regular progress update, throttled (see constants).
                         self._emit_polling_event(session_data, "session_progress")
 
             # Find sessions that ended (no longer in current list)
@@ -107,6 +118,8 @@ class PollingCollector(BaseCollector):
                 end_payload = dict(old_session)
                 started_ts = end_payload.pop("_started_at_ts", None)
                 last_position = end_payload.pop("_last_position_ms", None)
+                end_payload.pop("_last_emit_ts", None)
+                end_payload.pop("_last_emit_position_ms", None)
 
                 duration_ms = end_payload.get("duration_ms")
                 if not isinstance(duration_ms, (int, float)) or duration_ms <= 0:
@@ -136,6 +149,34 @@ class PollingCollector(BaseCollector):
         except Exception as e:
             self.logger.error(f"Failed to poll sessions: {e}", exc_info=True)
             self.error_count += 1
+
+    def _progress_due(
+        self, record: dict[str, Any], session_data: dict[str, Any]
+    ) -> bool:
+        """Return True when an unchanged session should send a progress event.
+
+        The record keeps the time and the position of the last sent progress
+        event. A progress event goes out every PROGRESS_EMIT_INTERVAL, and
+        earlier when the position jumped (seek).
+        """
+        now = datetime.now(UTC)
+        position = session_data.get("position_ms")
+        last_emit = record.get("_last_emit_ts")
+        last_position = record.get("_last_emit_position_ms")
+
+        due = (
+            not isinstance(last_emit, datetime)
+            or now - last_emit >= PROGRESS_EMIT_INTERVAL
+            or (
+                isinstance(position, (int, float))
+                and isinstance(last_position, (int, float))
+                and abs(position - last_position) >= PROGRESS_POSITION_DELTA_MS
+            )
+        )
+        if due:
+            record["_last_emit_ts"] = now
+            record["_last_emit_position_ms"] = position
+        return due
 
     def _emit_polling_event(self, session_data: dict[str, Any], event_type: str):
         """Convert polling session data to ActivityEvent and emit."""
