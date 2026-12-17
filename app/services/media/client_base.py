@@ -1,0 +1,813 @@
+#
+# Media client abstraction & registry
+# ----------------------------------
+# Historically Wizarr stored the admin media-server credentials (URL & API key)
+# in the generic Settings table.  We migrated these credentials to the new
+# `MediaServer` table so Wizarr can manage several servers at once.  The base
+# MediaClient now prefers to read credentials from a `MediaServer` row and only
+# falls back to legacy Settings keys when no matching MediaServer exists (e.g.
+# fresh installs that haven't yet completed the migration).
+
+from __future__ import annotations
+
+import logging
+import os
+import re
+import threading
+from abc import ABC, abstractmethod
+from http.cookiejar import DefaultCookiePolicy
+from typing import TYPE_CHECKING
+
+import requests
+
+from app.extensions import db
+from app.models import MediaServer, Settings, User
+from app.services import outbound
+from app.services.notifications import notify
+
+if TYPE_CHECKING:
+    from collections.abc import Collection
+
+    from app.services.media.user_details import MediaUserDetails
+
+# ---------------------------------------------------------------------------
+# Shared HTTP session
+# ---------------------------------------------------------------------------
+
+# Timeout as (connect, read) seconds. The short connect timeout makes an
+# offline host fail fast. The long read timeout keeps slow calls (for example
+# a large user list) working.
+DEFAULT_TIMEOUT: tuple[float, float] = (5, 60)
+
+# Number of hosts that keep a pool, and number of kept connections per host.
+_POOL_HOSTS = 32
+_POOL_CONNECTIONS_PER_HOST = 16
+
+_http_session: requests.Session | None = None
+_http_session_pid: int | None = None
+_http_session_lock = threading.Lock()
+
+
+def get_http_session() -> requests.Session:
+    """Return the process-wide pooled ``requests.Session`` for outbound calls.
+
+    We use one module Session with a mounted HTTPAdapter, not one Session per
+    thread. The now-playing, health and library-scan calls run in short-lived
+    worker threads, so a per-thread Session would open new connections on each
+    call. The urllib3 pool in the adapter is thread-safe, so all threads can
+    share it.
+
+    The Session refuses all cookies. Before, each call used a new Session, so
+    no cookie went from one call to the next. This keeps that behavior and
+    prevents cookies from one server going to another.
+
+    The Session applies the checks of ``outbound.guarded_session``: it does
+    not connect to link-local or cloud metadata addresses, and it does not
+    follow a redirect to another host or port.
+
+    The Session is made again after a fork, so that a gunicorn worker never
+    uses sockets that its parent process opened.
+    """
+    global _http_session, _http_session_pid
+
+    pid = os.getpid()
+    session = _http_session
+    if session is not None and _http_session_pid == pid:
+        return session
+
+    with _http_session_lock:
+        if _http_session is None or _http_session_pid != pid:
+            new_session = outbound.guarded_session(
+                pool_connections=_POOL_HOSTS,
+                pool_maxsize=_POOL_CONNECTIONS_PER_HOST,
+            )
+            new_session.cookies.set_policy(DefaultCookiePolicy(allowed_domains=[]))
+            _http_session = new_session
+            _http_session_pid = pid
+        return _http_session
+
+
+# ---------------------------------------------------------------------------
+# Registry helpers
+# ---------------------------------------------------------------------------
+
+# Holds mapping of server_type -> MediaClient subclass
+CLIENTS: dict[str, type[MediaClient]] = {}
+
+# The one e-mail check every client and the join flow use.
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+
+
+def register_media_client(name: str):
+    """Decorator to register a MediaClient under a given *server_type* name.
+
+    We additionally annotate the class with the attribute ``_server_type`` so
+    instances can later resolve the corresponding ``MediaServer`` row without
+    external knowledge.
+    """
+
+    def decorator(cls):
+        cls._server_type = name  # type: ignore
+        CLIENTS[name] = cls
+        return cls
+
+    return decorator
+
+
+# ---------------------------------------------------------------------------
+# Base class
+# ---------------------------------------------------------------------------
+
+
+class MediaClient(ABC):
+    """Common helper wrapper around third-party media-server SDKs.
+
+    On initialisation we attempt the following resolution order for
+    ``url`` and ``token``:
+
+    1. *Explicit* ``media_server`` row, if provided.
+    2. First ``MediaServer`` record with a ``server_type`` matching the class.
+    3. Legacy ``Settings`` keys (``server_url`` / ``api_key``) for backwards
+       compatibility – these will be removed in a future release.
+    """
+
+    @classmethod
+    def check_connection(cls, url: str, token: str) -> tuple[bool, str]:  # noqa: ARG003
+        """Check that a server of this type answers at ``url`` with ``token``.
+
+        Used when a server is created or edited. Clients override this; the
+        default refuses, so a client without a check can never be saved by
+        accident against a server it cannot talk to.
+        """
+        name = getattr(cls, "_server_type", cls.__name__)
+        return False, f"No connection check is implemented for server type '{name}'"
+
+    url: str | None
+    token: str | None
+
+    # Timeout for outbound calls, as (connect, read) seconds or one number.
+    # Set it on an instance to use shorter timeouts, for example for health
+    # checks and now-playing polls. A class attribute, so that clients made
+    # with ``__new__`` (as in tests) also have it.
+    timeout: float | tuple[float, float] = DEFAULT_TIMEOUT
+
+    # Number of failed remote calls of this instance. Some ``list_users()``
+    # methods catch a remote error and return the stored users. The user sync
+    # throttle reads this value, so that it does not count such a call as a
+    # successful sync.
+    remote_errors: int = 0
+
+    # NOTE: keep *url_key* & *token_key* keyword arguments so older subclass
+    # calls (e.g. super().__init__(url_key="server_url")) continue to work.
+
+    def __init__(
+        self,
+        media_server: MediaServer | None = None,
+        *,
+        url_key: str = "server_url",
+        token_key: str = "api_key",  # noqa: S107  # Parameter name, not actual password
+    ) -> None:
+        # ------------------------------------------------------------------
+        # 1. Direct MediaServer row supplied
+        # ------------------------------------------------------------------
+        if media_server is not None:
+            self._attach_server_row(media_server)
+            return
+
+        # ------------------------------------------------------------------
+        # 2. Lookup matching MediaServer by server_type (if available)
+        # ------------------------------------------------------------------
+        server_type = getattr(self.__class__, "_server_type", None)
+        if server_type:
+            row = (
+                db.session.query(MediaServer).filter_by(server_type=server_type).first()
+            )
+            if row is not None:
+                self._attach_server_row(row)
+                return
+
+        # ------------------------------------------------------------------
+        # 3. Legacy Settings fallback
+        # ------------------------------------------------------------------
+        # When falling back we *do not* set ``server_row`` nor ``server_id`` –
+        # callers relying on those attributes should migrate to supply a
+        # MediaServer.
+
+        self.url = db.session.query(Settings.value).filter_by(key=url_key).scalar()
+        self.token = db.session.query(Settings.value).filter_by(key=token_key).scalar()
+
+    # ------------------------------------------------------------------
+    # Helpers
+    # ------------------------------------------------------------------
+
+    def _attach_server_row(self, row: MediaServer) -> None:
+        """Populate instance attributes from a MediaServer row."""
+        self.server_row: MediaServer = row
+        self.server_id: int = row.id  # type: ignore
+        self.url = row.url  # type: ignore
+        self.token = row.api_key  # type: ignore
+
+    def _skip_prune_on_empty_remote(
+        self, remote_is_empty: bool, known_users: list[User]
+    ) -> bool:
+        """Return True when an empty remote user set must NOT prune local users.
+
+        ``list_users`` runs automatically when the Users page loads. A
+        successful fetch that yields no users is far more likely to be a
+        transient upstream condition or an identity/filter mismatch than the
+        admin genuinely removing everyone, so pruning here would silently delete
+        every local user (and cascade to their activity sessions) with no
+        confirmation. When this returns True the caller should return its
+        existing users unchanged; explicit deletion from the UI is unaffected.
+        """
+        if remote_is_empty and known_users:
+            logging.warning(
+                "%s returned no users for server_id=%s but %d are known locally; "
+                "skipping prune to avoid deleting them.",
+                type(self).__name__,
+                getattr(self, "server_id", None),
+                len(known_users),
+            )
+            return True
+        return False
+
+    def generate_image_proxy_url(self, image_url: str) -> str:
+        """
+        Generate a secure proxy URL for an image.
+
+        Args:
+            image_url: The raw image URL from the media server
+
+        Returns:
+            Secure proxy URL with opaque token: /image-proxy?token=xxx
+        """
+        from urllib.parse import quote_plus
+
+        from app.services.image_proxy import ImageProxyService
+
+        # Generate opaque token for this URL
+        token = ImageProxyService.generate_token(image_url, server_id=self.server_id)
+
+        # Return proxy URL with token
+        return f"/image-proxy?token={quote_plus(token)}"
+
+    def _create_user_with_identity_linking(self, user_kwargs: dict) -> User:
+        """Create a User record with intelligent identity linking based on invitation type.
+
+        This helper implements the correct identity linking logic:
+
+        - **Limited invitations**: Always link users with the same code (same person across servers)
+        - **Unlimited invitations**: Only link users with same code AND same email (same person across servers)
+
+        This prevents the bug where different people using the same unlimited invite
+        would get incorrectly linked, while still allowing the same person to be
+        properly linked across multiple servers.
+
+        Args:
+            user_kwargs: Dictionary of User model attributes
+
+        Returns:
+            User: The created User record with identity_id set if applicable
+        """
+        code = user_kwargs.get("code")
+        email = user_kwargs.get("email")
+
+        # Check if this is part of a multi-server invitation
+        if code:
+            from app.models import Invitation
+
+            invitation = Invitation.query.filter_by(code=code).first()
+
+            if invitation:
+                if not invitation.unlimited:
+                    # LIMITED invites: Always link users with same code (same person across servers)
+                    existing_user = User.query.filter_by(code=code).first()
+                    if existing_user and existing_user.identity_id:
+                        user_kwargs["identity_id"] = existing_user.identity_id
+                # UNLIMITED invites: Only link if same email (same person across servers)
+                # Different emails = different people, should remain separate
+                elif email and EMAIL_RE.fullmatch(email):
+                    existing_user = User.query.filter_by(code=code, email=email).first()
+                    if existing_user and existing_user.identity_id:
+                        user_kwargs["identity_id"] = existing_user.identity_id
+
+        # Clean up any expired user records for this email address
+        if email:
+            from app.services.expiry import cleanup_expired_user_by_email
+
+            cleanup_expired_user_by_email(email)
+
+        new_user = User(**user_kwargs)
+        db.session.add(new_user)
+        return new_user
+
+    @abstractmethod
+    def libraries(self):
+        raise NotImplementedError
+
+    def libraries_scan_authoritative(self, scan_result) -> bool:  # noqa: ARG002
+        """Whether `scan_result` (this call's `libraries()` return value) can be
+        trusted to reconcile libraries that are missing from it as removed.
+
+        Default True: most backends are queried directly, so a result either
+        reflects the server's real state or the request raised and never got
+        here. Override this only if a backend's scan source can silently
+        return a partial view of a healthy server without raising - see
+        PlexClient, whose account-level global-id lookup does exactly that.
+        """
+        return True
+
+    @abstractmethod
+    def create_user(self, *args, **kwargs):
+        raise NotImplementedError
+
+    @abstractmethod
+    def update_user(self, *args, **kwargs):
+        raise NotImplementedError
+
+    @abstractmethod
+    def enable_user(self, user_id: str) -> bool:
+        """Enable a user account on the media server.
+
+        Args:
+            user_id: The user's ID on the media server
+
+        Returns:
+            bool: True if the user was successfully enabled, False otherwise
+        """
+        raise NotImplementedError
+
+    @abstractmethod
+    def disable_user(self, user_id: str) -> bool:
+        """Disable a user account on the media server.
+
+        Args:
+            user_id: The user's ID on the media serverFailed to disable
+
+        Returns:
+            bool: True if the user was successfully disabled, False otherwise
+        """
+        raise NotImplementedError
+
+    @abstractmethod
+    def delete_user(self, *args, **kwargs):
+        raise NotImplementedError
+
+    def reset_password(self, user_identifier: str, new_password: str) -> bool:  # noqa: ARG002
+        """Reset a user's password on the media server.
+
+        Default implementation does nothing and returns False. MediaClient
+        subclasses that support password resets should override this method.
+
+        Args:
+            user_identifier: User ID, email, or token depending on server type
+            new_password: The new password to set
+
+        Returns:
+            bool: True if successful, False otherwise
+        """
+        logging.warning(f"{self.__class__.__name__} does not implement password resets")
+        return False
+
+    def update_user_permissions(
+        self, _user_identifier: str, _permissions: dict[str, bool]
+    ) -> bool:
+        """Update user permissions on the media server.
+
+        Args:
+            _user_identifier: User ID, email, or token depending on server type
+            _permissions: Dict with keys: allow_downloads, allow_live_tv, allow_camera_upload
+
+        Returns:
+            bool: True if successful, False otherwise
+
+        Note:
+            Default implementation returns False. Media servers that support
+            permission updates should override this method.
+        """
+        logging.warning(
+            f"{self.__class__.__name__} does not support permission updates"
+        )
+        return False
+
+    def update_user_libraries(
+        self, _user_identifier: str, _library_names: list[str] | None
+    ) -> bool:
+        """Update user's library access on the media server.
+
+        Args:
+            _user_identifier: User ID, email, or token depending on server type
+            _library_names: List of library names to grant access to, or None for all libraries
+
+        Returns:
+            bool: True if successful, False otherwise
+
+        Note:
+            Default implementation returns False. Media servers that support
+            library access updates should override this method.
+        """
+        logging.warning(
+            f"{self.__class__.__name__} does not support library access updates"
+        )
+        return False
+
+    @abstractmethod
+    def get_user(self, *args, **kwargs):
+        raise NotImplementedError
+
+    def get_user_details(self, user_identifier: str | int) -> MediaUserDetails:
+        """Get detailed user information in standardized format.
+
+        Args:
+            user_identifier: User ID, email, or username depending on server type
+
+        Returns:
+            MediaUserDetails: Standardized user details with libraries and policies
+
+        Note:
+            Default implementation delegates to get_user() for backward compatibility.
+            Media clients should override this method to return MediaUserDetails directly.
+        """
+        from app.services.media.user_details import MediaUserDetails
+
+        # Fallback: use existing get_user and attempt basic conversion
+        raw_details = self.get_user(user_identifier)
+
+        return MediaUserDetails(
+            user_id=str(user_identifier),
+            username=raw_details.get("username", "Unknown"),
+            email=raw_details.get("email"),
+        )
+
+    def _cache_user_metadata_batch(self, users: list[User]) -> None:
+        """Cache metadata for a batch of users to improve performance.
+
+        This method fetches detailed metadata for each user and caches it in the database
+        to avoid repeated API calls when viewing user details.
+
+        Args:
+            users: List of User objects to cache metadata for
+        """
+        if not users:
+            return
+
+        cached_count = 0
+        for user in users:
+            try:
+                # Determine the appropriate user identifier for this server type
+                user_identifier = self._get_user_identifier_for_details(user)
+                if not user_identifier:
+                    continue
+
+                # Get detailed metadata from the server
+                details = self.get_user_details(user_identifier)
+
+                # Update the standardized metadata columns in the User record
+                user.update_standardized_metadata(details)
+                cached_count += 1
+
+            except Exception as e:
+                import logging
+
+                logging.warning(
+                    f"Failed to cache metadata for user {user.username}: {e}"
+                )
+                continue
+
+        if cached_count > 0:
+            try:
+                db.session.commit()
+                import logging
+
+                logging.info(f"Cached metadata for {cached_count} users")
+            except Exception as e:
+                import logging
+
+                logging.error(f"Failed to commit metadata cache: {e}")
+                db.session.rollback()
+
+    def _get_user_identifier_for_details(self, user: User) -> str | int | None:
+        """Get the appropriate identifier to use for get_user_details() calls.
+
+        Different server types use different identifiers (token, email, username).
+        Subclasses should override this method to return the correct identifier.
+
+        Args:
+            user: User record
+
+        Returns:
+            Identifier to use for get_user_details(), or None if unavailable
+        """
+        # Default implementation uses token (works for most servers)
+        return user.token if user.token else None
+
+    @abstractmethod
+    def list_users(self, *args, **kwargs):
+        """Return a list of users for this media server. Subclasses must implement."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def now_playing(self):
+        """Return a list of currently playing sessions for this media server.
+
+        Returns:
+            list: A list of session dictionaries with standardized keys including:
+                - user_name: Name of the user currently playing
+                - media_title: Title of the media being played
+                - media_type: Type of media (movie, episode, track, etc.)
+                - progress: Playback progress (0.0 to 1.0)
+                - state: Playback state (playing, paused, buffering, stopped)
+                - session_id: Unique identifier for the session
+        """
+        raise NotImplementedError
+
+    def get_recent_items(
+        self,
+        library_id: str | None = None,  # noqa: ARG002
+        limit: int = 10,  # noqa: ARG002
+        library_names: Collection[str] | None = None,  # noqa: ARG002
+    ) -> list[dict]:
+        """Get recently added items from the media server.
+
+        Args:
+            library_id: Optional library ID to filter by
+            limit: Maximum number of items to return
+            library_names: Optional library names to filter by. Case does
+                not matter. ``None`` uses all libraries.
+
+        Returns:
+            list: A list of recently added items with standardized keys:
+                - title: Title of the media item
+                - year: Release year (if available)
+                - thumb: Thumbnail URL (if available)
+                - type: Media type (movie, episode, track, etc.)
+                - added_at: Unix timestamp when item was added
+        """
+        # Default implementation returns empty list
+        # Subclasses should override this method
+        return []
+
+    @abstractmethod
+    def statistics(self):
+        """Return comprehensive server statistics including library counts, user activity, etc.
+
+        Note: This method may trigger user synchronization and database writes.
+        For health monitoring without database impact, use get_readonly_statistics() instead.
+
+        Returns:
+            dict: A dictionary containing:
+                - library_stats: Library breakdown with counts per type
+                - user_stats: User activity and count information
+                - server_stats: Server health and performance metrics
+                - content_stats: Content consumption and popular items
+        """
+        raise NotImplementedError
+
+    def get_user_count(self) -> int:
+        """Get lightweight user count without triggering full user sync.
+
+        This method should provide a fast user count for health monitoring
+        without the overhead of syncing user policies or metadata.
+
+        Returns:
+            int: Number of users on the server
+        """
+        # Default implementation uses existing statistics() but subclasses should override
+        try:
+            stats = self.statistics()
+            return stats.get("user_stats", {}).get("total_users", 0)
+        except Exception:
+            return 0
+
+    def get_server_info(self) -> dict:
+        """Get lightweight server information without triggering user sync.
+
+        This method should provide basic server health info for monitoring
+        without the overhead of full user synchronization.
+
+        Returns:
+            dict: Basic server information (version, status, etc.)
+        """
+        # Default implementation uses existing statistics() but subclasses should override
+        try:
+            stats = self.statistics()
+            return {
+                "version": stats.get("server_stats", {}).get("version", "Unknown"),
+                "transcoding_sessions": stats.get("server_stats", {}).get(
+                    "transcoding_sessions", 0
+                ),
+                "active_sessions": stats.get("user_stats", {}).get(
+                    "active_sessions", 0
+                ),
+            }
+        except Exception:
+            return {
+                "version": "Unknown",
+                "transcoding_sessions": 0,
+                "active_sessions": 0,
+            }
+
+    def get_readonly_statistics(self) -> dict:
+        """Get lightweight statistics for health monitoring without database writes.
+
+        This method provides essential server statistics for health cards
+        without triggering heavy user synchronization that can cause database locks.
+        Subclasses should override this to provide efficient readonly access.
+
+        Returns:
+            dict: Lightweight statistics with user count and server info
+        """
+        return {
+            "user_stats": {
+                "total_users": self.get_user_count(),
+                "active_sessions": 0,  # Will be populated by subclass overrides
+            },
+            "server_stats": self.get_server_info(),
+            "library_stats": {},  # Minimal for health cards
+            "content_stats": {},  # Minimal for health cards
+        }
+
+    def join(
+        self,
+        username: str,
+        password: str,
+        confirm: str,
+        email: str,
+        code: str,
+    ):
+        """Process user invitation for this media server.
+
+        This is a template method that handles notifications after successful user creation.
+        Subclasses should implement _do_join() instead of overriding this method.
+
+        Args:
+            username: Username for the new account
+            password: Password for the new account
+            confirm: Password confirmation
+            email: Email address for the new account
+            code: Invitation code being used
+
+        Returns:
+            tuple: (success: bool, message: str)
+        """
+        # Call the concrete implementation
+        success, message = self._do_join(username, password, confirm, email, code)
+
+        # Send notification on successful join
+        if success:
+            try:
+                notify(
+                    "New User",
+                    f"User {username} has joined your server! 🎉",
+                    tags="tada",
+                    event_type="user_joined",
+                )
+            except Exception as e:
+                logging.warning(f"Failed to send join notification: {e}")
+
+        return success, message
+
+    @abstractmethod
+    def _do_join(
+        self,
+        username: str,
+        password: str,
+        confirm: str,
+        email: str,
+        code: str,
+    ):
+        """Process user invitation for this media server (implementation method).
+
+        This method should be implemented by subclasses to handle the actual user creation logic.
+        Notifications are handled automatically by the public join() method.
+
+        Args:
+            username: Username for the new account
+            password: Password for the new account
+            confirm: Password confirmation
+            email: Email address for the new account
+            code: Invitation code being used
+
+        Returns:
+            tuple: (success: bool, message: str)
+        """
+        raise NotImplementedError
+
+    @abstractmethod
+    def scan_libraries(self, url: str | None = None, token: str | None = None):
+        """Scan available libraries on this media server.
+
+        Args:
+            url: Optional server URL override
+            token: Optional API token override
+
+        Returns:
+            dict: Library name -> library ID mapping
+        """
+        raise NotImplementedError
+
+    def invite_home(
+        self, email: str, sections: list[str], allow_sync: bool, allow_channels: bool
+    ):
+        """Invite a user to the home server (if supported).
+
+        Args:
+            email: Email address of the user to invite
+            sections: List of library sections to grant access to
+            allow_sync: Whether to allow syncing
+            allow_channels: Whether to allow channel access
+        """
+        raise NotImplementedError("invite_home not implemented for this server type")
+
+    def invite_friend(
+        self, email: str, sections: list[str], allow_sync: bool, allow_channels: bool
+    ):
+        """Invite a user as a friend (if supported).
+
+        Args:
+            email: Email address of the user to invite
+            sections: List of library sections to grant access to
+            allow_sync: Whether to allow syncing
+            allow_channels: Whether to allow channel access
+        """
+        raise NotImplementedError("invite_friend not implemented for this server type")
+
+
+# ---------------------------------------------------------------------------
+# Shared helpers for simple REST JSON backends
+# ---------------------------------------------------------------------------
+
+
+class RestApiMixin(MediaClient):
+    """Mixin that adds minimal HTTP helpers for JSON-based REST APIs.
+
+    Subclasses only need to implement ``_headers`` if they require
+    authentication headers beyond the defaults.  The mixin centralises
+    logging, error handling and URL joining so individual back-ends can keep
+    their method bodies small and readable.
+    """
+
+    # ------------------------------------------------------------------
+    # Customisation hooks
+    # ------------------------------------------------------------------
+
+    def _headers(self) -> dict[str, str]:
+        """Return default headers for every request (override as needed)."""
+        return {
+            "Accept": "application/json",
+        }
+
+    # ------------------------------------------------------------------
+    # Thin wrappers around ``requests`` so subclasses never import it
+    # ------------------------------------------------------------------
+
+    def _request(self, method: str, path: str, **kwargs):
+        """Make HTTP request with consistent error handling and logging.
+
+        The call uses the shared pooled session, so it reuses TCP/TLS
+        connections. A ``timeout`` keyword overrides ``self.timeout`` for this
+        call only.
+        """
+        if self.url is None:
+            raise ValueError("Media server URL is not configured")
+
+        url = f"{self.url.rstrip('/')}{path}"
+        timeout = kwargs.pop("timeout", None) or self.timeout
+
+        logging.info("%s %s", method.upper(), url)
+        try:
+            # Some clients get an auth token in _headers(). Count a failure
+            # there as a remote error too.
+            headers = {**self._headers(), **kwargs.pop("headers", {})}
+            response = get_http_session().request(
+                method, url, headers=headers, timeout=timeout, **kwargs
+            )
+            logging.info("→ %s", response.status_code)
+            response.raise_for_status()
+            return response
+        except Exception as e:
+            self.remote_errors += 1
+            logging.error("Request failed: %s", e)
+            raise
+
+    # Convenience helpers ------------------------------------------------
+
+    def get(self, path: str, **kwargs):
+        """Make GET request to API endpoint."""
+        return self._request("GET", path, **kwargs)
+
+    def post(self, path: str, **kwargs):
+        """Make POST request to API endpoint."""
+        return self._request("POST", path, **kwargs)
+
+    def patch(self, path: str, **kwargs):
+        """Make PATCH request to API endpoint."""
+        return self._request("PATCH", path, **kwargs)
+
+    def delete(self, path: str, **kwargs):
+        """Make DELETE request to API endpoint."""
+        return self._request("DELETE", path, **kwargs)
+
+    def put(self, path: str, **kwargs):
+        """Make PUT request to API endpoint."""
+        return self._request("PUT", path, **kwargs)

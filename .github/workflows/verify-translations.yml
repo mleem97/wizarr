@@ -1,0 +1,23 @@
+# .github/workflows/verify-translations.yml
+name: verify-translations
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'app/translations/**.po'
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: pyproject.toml
+
+      - name: Compile .mo
+        run: uv run pybabel compile -d app/translations

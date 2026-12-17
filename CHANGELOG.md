@@ -1,11 +1,29 @@
-## [3.5.1](https://github.com/wizarrrrr/wizarr/compare/v3.5.0...v3.5.1) (2023-11-17)
+# Changelog
+
+All notable changes to Wizarr will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project uses [Calendar Versioning](https://calver.org/).
 
 
-### Bug Fixes
 
-* 🐝 beta-ci workflow ([6044747](https://github.com/wizarrrrr/wizarr/commit/60447477eb1dc932013e986db4e91a8c827311cf))
-* 🐝 Jellyfin users now can have uppercase usernames ([1539c56](https://github.com/wizarrrrr/wizarr/commit/1539c56b617c3fce0d17877c960a73fd8e6a1aac))
-* 🔧 release branch identification logic and improve error handling ([e963e0b](https://github.com/wizarrrrr/wizarr/commit/e963e0beec90c5d476231e1e149451480342c5d7))
-* 🩹 add formkit stories ([e5cd97b](https://github.com/wizarrrrr/wizarr/commit/e5cd97ba0c7c9dcf79ab8c59d888e8e8a326671f))
-* 🩹 fix workflow issue ([268aeeb](https://github.com/wizarrrrr/wizarr/commit/268aeeb33e6e8fb79c81dfe74b0868fbb7128e1b))
-* 🚑 beta-ci workflow ([bc7d834](https://github.com/wizarrrrr/wizarr/commit/bc7d834f83736bf762cb0315c19c6badd9b2fc89))
+## [2025.9.1](https://github.com/wizarrrr/wizarr/compare/2025.9.0rc...2025.9.1) (2025-09-05)
+
+
+### 🚀 Features
+
+* ensure equal height for cards in widget grid on desktop ([b1f8b4f](https://github.com/wizarrrr/wizarr/commit/b1f8b4f8dc302a8176a970653986e1e0dd82f62b))
+
+
+### 🐛 Bug Fixes
+
+* properly extract next version in PR updates ([13c9555](https://github.com/wizarrrr/wizarr/commit/13c9555c08672d6cdfeab9b149719735529b89fe))
+
+## [2025.9.0](https://github.com/wizarrrr/wizarr/compare/2025.8.5rc...2025.9.0) (2025-09-05)
+
+
+### 🐛 Bug Fixes
+
+* disable Release-It branch requirement for automated workflow ([8cea746](https://github.com/wizarrrr/wizarr/commit/8cea746f1211012298cda1c9f6b45c4d2ab59e0e))
+* display latest invites ([f86964a](https://github.com/wizarrrr/wizarr/commit/f86964a29d3e10d904abc6f148e4de497e6ecca3))
+* improve Release-It workflow to properly create PR with changes ([1af32f9](https://github.com/wizarrrr/wizarr/commit/1af32f927f9c3986002acb876491ace25588767e))
+* Readme Kwickflix ([4996bce](https://github.com/wizarrrr/wizarr/commit/4996bce2ded3b34e1325a51d85703296d715122d))
