@@ -8,7 +8,7 @@ on:
 
 jobs:
   compile:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, homeserver]
     steps:
       - uses: actions/checkout@v7
       - name: Install uv

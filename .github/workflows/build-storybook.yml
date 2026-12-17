@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
     pre-job:
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, homeserver]
         outputs:
             should_run_server: ${{ steps.found_paths.outputs.server == 'true' || steps.should_force.outputs.should_force == 'true' }}
         steps:
@@ -36,7 +36,7 @@ jobs:
         name: Build Storybook
         needs: pre-job
         if: ${{ needs.pre-job.outputs.should_run_server == 'false' && !github.event.pull_request.head.repo.fork }}
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, homeserver]
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v2

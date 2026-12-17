@@ -7,7 +7,7 @@ on:
 
 jobs:
   pot:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, homeserver]
     # don’t run if the commit came from the Weblate bot
     if: github.actor != 'weblate'
     steps:

@@ -21,7 +21,7 @@ permissions:
 jobs:
   github-releases-to-discord:
     name: Notify Discord
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, homeserver]
     if: github.repository_owner == 'wizarrrr'
 
     steps:

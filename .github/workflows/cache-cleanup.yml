@@ -11,7 +11,7 @@ concurrency:
 jobs:
   cleanup:
     name: Cleanup
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, homeserver]
     steps:
       - name: Check out code
         uses: actions/checkout@v4

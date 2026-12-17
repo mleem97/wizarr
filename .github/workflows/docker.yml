@@ -23,7 +23,7 @@ permissions:
 
 jobs:
     pre-job:
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, homeserver]
         outputs:
             version: ${{ steps.get-version.outputs.version }}
         steps:
@@ -39,7 +39,7 @@ jobs:
 
     build-frontend:
         needs: pre-job
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, homeserver]
         env:
             image: wizarr-frontend
         steps:
@@ -97,7 +97,7 @@ jobs:
 
     build-backend:
         needs: pre-job
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, homeserver]
         env:
             image: wizarr-backend
         steps:
@@ -156,7 +156,7 @@ jobs:
     success-check:
         name: Verify Build Success
         needs: [build-frontend, build-backend]
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, homeserver]
         if: always()
         steps:
             - name: Check build results

@@ -17,7 +17,7 @@ env:
 jobs:
     # ──────────────────── Docker Stable Release ────────────────────
     stable-release:
-        runs-on: ubuntu-24.04
+        runs-on: [self-hosted, homeserver]
         permissions:
             contents: read
             packages: write

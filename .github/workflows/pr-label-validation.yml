@@ -6,7 +6,7 @@ on:
 
 jobs:
   validate-release-label:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, homeserver]
     permissions:
       issues: write
       pull-requests: write
