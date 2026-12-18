@@ -96,18 +96,27 @@ class InvitationResult:
         if self.redirect_url:
             return redirect(self.redirect_url)
 
+        # An invalid code answers 404, so log-based tools (Fail2Ban, CrowdSec)
+        # can tell code guessing from a real page load. The body stays the
+        # same, so the invitee sees no difference. Unknown, expired and used
+        # codes all look alike and reveal nothing about which codes existed.
+        status = 404 if self.status == ProcessingStatus.INVALID_INVITATION else 200
+
         # Handle template rendering
         if self.template_data:
             template_name = self.template_data.get("template_name")
             if not template_name:
                 # Fallback to invalid-invite.html
-                return render_template("invalid-invite.html", error=self.message)
+                return (
+                    render_template("invalid-invite.html", error=self.message),
+                    status,
+                )
 
             # Create a copy without the template_name key
             context = {
                 k: v for k, v in self.template_data.items() if k != "template_name"
             }
-            return render_template(template_name, **context)
+            return render_template(template_name, **context), status
 
         # Default fallback
-        return render_template("invalid-invite.html", error=self.message)
+        return render_template("invalid-invite.html", error=self.message), status

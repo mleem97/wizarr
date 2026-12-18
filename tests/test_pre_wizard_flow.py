@@ -239,7 +239,9 @@ class TestInviteLink:
 
         response = client.get(f"/j/{code}")
 
-        assert response.status_code == 200
+        # 404 for an unusable code, so Fail2Ban/CrowdSec can tell guessing
+        # from a real page load. The error page body stays the same.
+        assert response.status_code == 404
         body = response.get_data(as_text=True)
         assert error in body
         assert JOIN_FORM not in body
