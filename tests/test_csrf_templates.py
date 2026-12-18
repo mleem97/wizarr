@@ -19,7 +19,7 @@ import re
 import pytest
 from flask import url_for
 from flask_wtf.csrf import generate_csrf, validate_csrf
-from jinja2 import ChainableUndefined
+from jinja2 import ChainableUndefined, meta
 from markupsafe import Markup
 
 from app import create_app
@@ -173,7 +173,16 @@ def _lenient_url_for(endpoint, **values):
 
 def _render(csrf_app, name):
     env = csrf_app.jinja_env.overlay(undefined=_Lenient)
-    context = {"form": _FormStub(), "url_for": _lenient_url_for}
+    source = env.loader.get_source(env, name)[0]
+    # A template can use several WTForms instances (form, settings_form,
+    # review_form, ...). Give each one a stub that renders a real token.
+    form_names = {
+        var
+        for var in meta.find_undeclared_variables(env.parse(source))
+        if var == "form" or var.endswith("_form")
+    }
+    context = {form_name: _FormStub() for form_name in form_names}
+    context["url_for"] = _lenient_url_for
     csrf_app.update_template_context(context)
     return env.get_template(name).render(context)
 
