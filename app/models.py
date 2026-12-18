@@ -82,6 +82,8 @@ class Invitation(db.Model):
     __tablename__ = "invitation"
     id = db.Column(db.Integer, primary_key=True)
     code = db.Column(db.String, nullable=False, index=True)
+    # Admin-only label to tell invite codes apart. Never shown to the invitee.
+    label = db.Column(db.String, nullable=True)
     # CACHE: Derived from invitation_users / invitation_servers.
     # The source of truth for "was this invite used" is the existence of rows
     # in invitation_users.  These columns are kept in sync by mark_server_used()
