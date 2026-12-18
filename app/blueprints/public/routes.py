@@ -1,4 +1,5 @@
 import re
+import secrets
 from pathlib import Path
 from typing import Any, cast
 
@@ -80,6 +81,19 @@ def _apply_safe_media_user_policy(
 
     client.set_policy(user_id, current_policy)
     return permissions
+
+
+def _uses_emby_connect_onboarding(servers: list[MediaServer]) -> bool:
+    return bool(servers) and all(
+        server.server_type == "emby"
+        and bool(getattr(server, "emby_connect_onboarding", False))
+        for server in servers
+    )
+
+
+def _create_emby_connect_credentials(email: str) -> tuple[str, str]:
+    local_part = re.sub(r"[^a-z0-9]+", "", email.split("@", 1)[0])[:12] or "emby"
+    return f"{local_part}{secrets.token_hex(3)}", secrets.token_urlsafe(24)
 
 
 # ─── Landing “/” ──────────────────────────────────────────────────────────────
@@ -609,8 +623,9 @@ def _create_remaining_accounts(
     """Create the LDAP user and the accounts on the non-Plex servers.
 
     The caller holds the claim on the invitation. ``username`` and ``email``
-    come from the Plex user, or from the form when the Plex step failed; the
-    invitee can change the username. Returns the response.
+    come from the Plex user, from the form when the Plex step failed, or from
+    the Emby Connect onboarding; the invitee can change the username. Returns
+    the response.
     """
     # Refuse a name that is already taken before anything is created: a rejected
     # create_user is only logged, which leaves the invitee half-provisioned and
@@ -711,6 +726,12 @@ def _create_remaining_accounts(
                 permissions = _apply_safe_media_user_policy(
                     client, uid, invitation, srv
                 )
+                if (
+                    srv.server_type == "emby"
+                    and getattr(srv, "emby_connect_onboarding", False)
+                    and hasattr(client, "link_emby_connect_user")
+                ):
+                    client.link_emby_connect_user(uid, email)
             elif srv.server_type == "audiobookshelf":
                 allow_downloads = permissions["allow_downloads"]
                 uid = client.create_user(
@@ -792,6 +813,9 @@ def password_prompt(code):
         return render_template("invalid-invite.html"), 404
     invitation, plex_user, servers = step
 
+    remaining_servers = [s for s in invitation.servers if s.server_type != "plex"]
+    emby_connect_onboarding = _uses_emby_connect_onboarding(remaining_servers)
+
     # Plex assigned this name at signup; the invitee never chose it and usually
     # does not know it. It is only the default - the form lets them pick their own.
     default_username = plex_user.username if plex_user else ""
@@ -819,6 +843,7 @@ def password_prompt(code):
             plex_warning=plex_warning,
             username=request.form.get("username") or default_username,
             email=request.form.get("email") or (plex_user.email if plex_user else ""),
+            emby_connect_onboarding=emby_connect_onboarding,
         )
 
     if request.method == "POST":
@@ -830,53 +855,65 @@ def password_prompt(code):
             USERNAME_PATTERN,
         )
 
-        chosen_username = (request.form.get("username") or "").strip()
-        if chosen_username and not (
-            USERNAME_MIN_LENGTH <= len(chosen_username) <= USERNAME_MAX_LENGTH
-            and re.fullmatch(USERNAME_PATTERN, chosen_username)
-        ):
-            return render_form(
-                f"{USERNAME_LENGTH_MESSAGE} {USERNAME_ALLOWED_CHARS_MESSAGE}"
-            )
-        pw = request.form.get("password") or ""
-        # The updated form posts confirm_password; legacy clients post confirm.
-        confirm = (
-            request.form.get("confirm") or request.form.get("confirm_password") or ""
-        )
-        if pw != confirm or len(pw) < 8:
-            return render_form("Passwords do not match or too short (8 chars).")
-
-        # Fallback: generate strong password if checkbox ticked or blank
-        if request.form.get("generate") or pw.strip() == "":
-            import secrets
-            import string
-
-            pw = "".join(
-                secrets.choice(string.ascii_letters + string.digits) for _ in range(16)
-            )
-
-        # Determine username and email for all account creations
-        if plex_user:
-            username = chosen_username or plex_user.username
-            # The form may collect another local email; the Plex one is the default.
-            form_email = (request.form.get("email") or "").strip()
-            if form_email and "@" not in form_email:
-                return render_form("Please enter a valid email address.")
-            email = form_email or plex_user.email
+        if emby_connect_onboarding:
+            # Emby Connect onboarding: the invitee enters the email of their
+            # Emby Connect account. The local fallback credentials are generated.
+            email = (request.form.get("email") or "").strip().lower()
+            if not re.fullmatch(r"[^@]+@[^@]+\.[^@]+", email):
+                return render_form(
+                    "Enter the email address used for your Emby Connect account."
+                )
+            username, pw = _create_emby_connect_credentials(email)
         else:
-            # Plex details unavailable – validate the identity the form collected
-            username = chosen_username
-            email = (request.form.get("email") or "").strip()
-
-            name_len = len(username)
-            name_ok = (
-                USERNAME_MIN_LENGTH <= name_len <= USERNAME_MAX_LENGTH
-                and re.fullmatch(USERNAME_PATTERN, username)
+            chosen_username = (request.form.get("username") or "").strip()
+            if chosen_username and not (
+                USERNAME_MIN_LENGTH <= len(chosen_username) <= USERNAME_MAX_LENGTH
+                and re.fullmatch(USERNAME_PATTERN, chosen_username)
+            ):
+                return render_form(
+                    f"{USERNAME_LENGTH_MESSAGE} {USERNAME_ALLOWED_CHARS_MESSAGE}"
+                )
+            pw = request.form.get("password") or ""
+            # The updated form posts confirm_password; legacy clients post confirm.
+            confirm = (
+                request.form.get("confirm")
+                or request.form.get("confirm_password")
+                or ""
             )
-            if not name_ok:
-                return render_form("Please enter a valid username.")
-            if not email or "@" not in email:
-                return render_form("Please enter a valid email address.")
+            if pw != confirm or len(pw) < 8:
+                return render_form("Passwords do not match or too short (8 chars).")
+
+            # Fallback: generate strong password if checkbox ticked or blank
+            if request.form.get("generate") or pw.strip() == "":
+                import string
+
+                pw = "".join(
+                    secrets.choice(string.ascii_letters + string.digits)
+                    for _ in range(16)
+                )
+
+            # Determine username and email for all account creations
+            if plex_user:
+                username = chosen_username or plex_user.username
+                # The form may collect another local email; the Plex one is the default.
+                form_email = (request.form.get("email") or "").strip()
+                if form_email and "@" not in form_email:
+                    return render_form("Please enter a valid email address.")
+                email = form_email or plex_user.email
+            else:
+                # Plex details unavailable – validate the identity the form collected
+                username = chosen_username
+                email = (request.form.get("email") or "").strip()
+
+                name_len = len(username)
+                name_ok = (
+                    USERNAME_MIN_LENGTH <= name_len <= USERNAME_MAX_LENGTH
+                    and re.fullmatch(USERNAME_PATTERN, username)
+                )
+                if not name_ok:
+                    return render_form("Please enter a valid username.")
+                if not email or "@" not in email:
+                    return render_form("Please enter a valid email address.")
 
         # Only one redemption of a limited invitation may make accounts.
         invited = cast(Any, invitation.servers)

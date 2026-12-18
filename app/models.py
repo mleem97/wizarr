@@ -506,6 +506,7 @@ class MediaServer(db.Model):
     allow_downloads = db.Column(db.Boolean, default=False, nullable=False)
     allow_live_tv = db.Column(db.Boolean, default=False, nullable=False)
     allow_mobile_uploads = db.Column(db.Boolean, default=False, nullable=False)
+    emby_connect_onboarding = db.Column(db.Boolean, default=False, nullable=False)
 
     # Jellyfin only: hide the users that Wizarr creates from the login screens.
     # Jellyfin hides new users by default, so True keeps that behaviour.

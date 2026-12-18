@@ -135,6 +135,10 @@ def create_server():
         server.allow_live_tv = bool(data.get("allow_live_tv"))
         server.hide_users_from_login = bool(data.get("hide_users_from_login"))
         server.max_active_sessions = _parse_max_active_sessions(data)
+        server.allow_mobile_uploads = bool(data.get("allow_mobile_uploads"))
+        server.emby_connect_onboarding = data.get("server_type") == "emby" and bool(
+            data.get("emby_connect_onboarding")
+        )
         server.verified = True
         db.session.add(server)
         db.session.commit()
@@ -258,6 +262,10 @@ def edit_server(server_id):
         server.allow_live_tv = bool(data.get("allow_live_tv"))
         server.hide_users_from_login = bool(data.get("hide_users_from_login"))
         server.max_active_sessions = _parse_max_active_sessions(data)
+        server.allow_mobile_uploads = bool(data.get("allow_mobile_uploads"))
+        server.emby_connect_onboarding = data.get("server_type") == "emby" and bool(
+            data.get("emby_connect_onboarding")
+        )
         # update libraries
         chosen = request.form.getlist("libraries")
         if chosen:
