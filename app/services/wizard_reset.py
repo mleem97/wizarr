@@ -27,8 +27,13 @@ class WizardResetService:
         The server type can come from a form or the database. Without the
         check, a value like ``../../etc`` would leave the steps directory.
         """
+        from werkzeug.utils import secure_filename
+
         base = self.base_dir.resolve()
-        if not _SERVER_TYPE_RE.fullmatch(server_type or ""):
+        # Drei Barrieren: sichere Zeichen, Whitelist-Regex und die Pruefung,
+        # dass der aufgeloeste Pfad im Basisverzeichnis bleibt.
+        server_type = secure_filename(server_type or "")
+        if not _SERVER_TYPE_RE.fullmatch(server_type):
             raise ValueError(f"Invalid server type: {server_type!r}")
         server_dir = (base / server_type).resolve()
         if server_dir != base and base not in server_dir.parents:
