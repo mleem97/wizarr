@@ -66,6 +66,25 @@ def _get_form_list(form: Any, key: str) -> list[str]:
     return []
 
 
+# Kavita's AgeRating enum: -1 = not applicable, 0 = Unknown, 1..14 = increasingly
+# mature ratings taken from ComicInfo.xml.
+KAVITA_AGE_RATINGS = range(-1, 15)
+
+
+def _kavita_age_rating(form: Any) -> int | None:
+    """The submitted Kavita age rating, None when the field was left empty."""
+    raw = str(form.get("kavita_age_rating") or "").strip()
+    if not raw:
+        return None
+    try:
+        rating = int(raw)
+    except ValueError as exc:
+        raise ValueError("Invalid Kavita age restriction") from exc
+    if rating not in KAVITA_AGE_RATINGS:
+        raise ValueError("Invalid Kavita age restriction")
+    return rating
+
+
 def create_invite(form: Any) -> Invitation:
     """Takes a WTForms or dict-like `form` with the same keys as your old version."""
     # generate or validate provided code
@@ -169,6 +188,9 @@ def create_invite(form: Any) -> Invitation:
             and str(form.get("max_active_sessions")).strip().isdigit()
             else None
         ),
+        # Kavita-specific options (None keeps Kavita's no-restriction default)
+        kavita_age_rating=_kavita_age_rating(form),
+        kavita_include_unknowns=bool(form.get("kavita_include_unknowns")),
         **restrictions.invitation_columns(),
     )
     db.session.add(invite)

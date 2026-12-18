@@ -756,13 +756,19 @@ def _create_remaining_accounts(
                 client.apply_invite_libraries(uid, invitation, allow_downloads)
             elif srv.server_type == "kavita":
                 # Same library selection as a Kavita-only invite (KavitaClient.join)
+                from app.services.media.kavita import invite_age_restriction
+
                 library_ids = [
                     lib.external_id
                     for lib in (invitation.libraries or [])
                     if lib.server_id == srv.id
                 ]
                 uid = client.create_user(
-                    username, pw, email=email or "", library_ids=library_ids
+                    username,
+                    pw,
+                    email=email or "",
+                    library_ids=library_ids,
+                    age_restriction=invite_age_restriction(invitation),
                 )
             else:
                 uid = client.create_user(username, pw, email=email)

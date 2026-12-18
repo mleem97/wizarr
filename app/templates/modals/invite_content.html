@@ -178,6 +178,35 @@
                     {{ toggle("allow_mobile_uploads_" ~ s.id, "allow_mobile_uploads", _("Allow Mobile Uploads"), s.allow_mobile_uploads) }}
                   {% elif s.server_type in ["audiobookshelf", "komga"] %}
                     {{ toggle("allow_downloads_" ~ s.id, "allow_downloads", _("Allow Downloads"), s.allow_downloads) }}
+                  {% elif s.server_type == "kavita" %}
+                    <!-- Invitation-level setting: with several Kavita servers, the first value is used. -->
+                    <div>
+                      <label for="kavita_age_rating_{{ s.id }}" class="{{ label_class }}">{{ _("Age Restriction") }}</label>
+                      <select id="kavita_age_rating_{{ s.id }}"
+                              name="kavita_age_rating"
+                              class="{{ field_class }}">
+                        <option value="">{{ _("No restriction") }}</option>
+                        <option value="0">{{ _("Unknown") }}</option>
+                        <option value="1">{{ _("Rating Pending") }}</option>
+                        <option value="2">{{ _("Early Childhood") }}</option>
+                        <option value="3">{{ _("Everyone") }}</option>
+                        <option value="4">{{ _("G") }}</option>
+                        <option value="5">{{ _("Everyone 10+") }}</option>
+                        <option value="6">{{ _("PG") }}</option>
+                        <option value="7">{{ _("Kids to Adults") }}</option>
+                        <option value="8">{{ _("Teen") }}</option>
+                        <option value="9">{{ _("MA15+") }}</option>
+                        <option value="10">{{ _("Mature 17+") }}</option>
+                        <option value="11">{{ _("M") }}</option>
+                        <option value="12">{{ _("R18+") }}</option>
+                        <option value="13">{{ _("Adults Only 18+") }}</option>
+                        <option value="14">{{ _("X18+") }}</option>
+                      </select>
+                      <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        {{ _("Highest age rating the invited Kavita user may see. Leave empty for no restriction.") }}
+                      </p>
+                    </div>
+                    {{ toggle("kavita_include_unknowns_" ~ s.id, "kavita_include_unknowns", _("Include unrated series")) }}
                   {% endif %}
                   <!-- Library dropdown-search -->
                   <div>

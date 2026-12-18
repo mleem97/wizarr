@@ -12,6 +12,7 @@ All HTTP calls go to fakes. No test uses the network.
 from unittest.mock import patch
 
 from app.models import Invitation, Library, MediaServer
+from app.services.invites import create_invite
 from app.services.media.kavita import KavitaClient
 
 INVITE_LINK = "http://kavita.local/registration/confirm-email?token=tok"
@@ -64,6 +65,21 @@ def test_invite_sends_libraries_and_no_age_restriction():
     assert path == "/api/Account/invite"
     assert body["libraries"] == [1, 5]
     assert body["ageRestriction"] == {"ageRating": -1, "includeUnknowns": True}
+
+
+def test_invite_sends_the_configured_age_restriction():
+    client = _client()
+    posts = _fake_kavita(client)
+
+    client.create_user(
+        "sam",
+        "Password1",
+        "sam@example.com",
+        ["1"],
+        age_restriction={"ageRating": 8, "includeUnknowns": True},
+    )
+
+    assert posts[0][1]["ageRestriction"] == {"ageRating": 8, "includeUnknowns": True}
 
 
 def test_join_does_not_call_grant_access(session):
@@ -143,3 +159,72 @@ def test_join_passes_the_invite_download_setting(session):
     assert ok
     invite = next(body for path, body in posts if path == "/api/Account/invite")
     assert "Download" not in invite["roles"]
+
+
+def test_join_passes_the_invite_age_restriction(session):
+    server = MediaServer(
+        name="Kavita", server_type="kavita", url="http://kavita.local", api_key="k"
+    )
+    session.add(server)
+    session.commit()
+    library = Library(name="Comics", external_id="1", server_id=server.id)
+    session.add_all(
+        [
+            library,
+            Invitation(
+                code="KAVITA3",
+                libraries=[library],
+                kavita_age_rating=8,
+                kavita_include_unknowns=False,
+            ),
+        ]
+    )
+    session.commit()
+    client = _client()
+    client.server_id = server.id
+    posts = _fake_kavita(client)
+
+    with patch("app.services.media.kavita.is_invite_valid", return_value=(True, "")):
+        ok, _msg = client._do_join(
+            "lee", "Password1", "Password1", "lee@example.com", "KAVITA3"
+        )
+
+    assert ok
+    invite = next(body for path, body in posts if path == "/api/Account/invite")
+    assert invite["ageRestriction"] == {"ageRating": 8, "includeUnknowns": False}
+
+
+def test_create_invite_stores_kavita_age_restriction(session):
+    server = MediaServer(
+        name="Kavita", server_type="kavita", url="http://kavita.local", api_key="k"
+    )
+    session.add(server)
+    session.commit()
+
+    invite = create_invite(
+        {
+            "expires": "month",
+            "unlimited": False,
+            "server_ids": [str(server.id)],
+            "kavita_age_rating": "8",
+            "kavita_include_unknowns": "true",
+        }
+    )
+
+    assert invite.kavita_age_rating == 8
+    assert invite.kavita_include_unknowns is True
+
+
+def test_create_invite_without_kavita_age_restriction_keeps_defaults(session):
+    server = MediaServer(
+        name="Kavita", server_type="kavita", url="http://kavita.local", api_key="k"
+    )
+    session.add(server)
+    session.commit()
+
+    invite = create_invite(
+        {"expires": "month", "unlimited": False, "server_ids": [str(server.id)]}
+    )
+
+    assert invite.kavita_age_rating is None
+    assert invite.kavita_include_unknowns is False
