@@ -401,7 +401,8 @@
 
           try {
               const posterCode = {{ (code or '')|tojson }};
-              const response = await fetch(posterCode ? '/cinema-posters?code=' + encodeURIComponent(posterCode) : '/cinema-posters');
+              const cinemaPostersUrl = {{ url_for('public.cinema_posters') | tojson }};
+              const response = await fetch(posterCode ? cinemaPostersUrl + '?code=' + encodeURIComponent(posterCode) : cinemaPostersUrl);
               const posterUrls = response.ok ? await response.json() : [];
               if (Array.isArray(posterUrls) && posterUrls.length) {
                   cinemaPosters = cinemaShuffled(posterUrls);

@@ -218,7 +218,9 @@
 </div>
 <script>
     function tableCopyLink(invite_code) {
-        const url = window.location.origin + "/j/" + invite_code;
+        const invitePath = {{ url_for('public.invite', code='INVITE_CODE') | tojson }}
+            .replace('INVITE_CODE', encodeURIComponent(invite_code));
+        const url = window.location.origin + invitePath;
         copyToClipboard(url, (success) => {
             if (!success) {
                 console.error("Copy failed for invite:", invite_code);

@@ -87,7 +87,7 @@
 
       function createAnother() {
           // Reload the invite form
-          htmx.ajax('GET', '/invite', {
+          htmx.ajax('GET', {{ url_for('admin.invite') | tojson }}, {
               target: '#inviteModalContent',
               swap: 'innerHTML'
           });
