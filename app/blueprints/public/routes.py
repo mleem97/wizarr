@@ -102,12 +102,12 @@ def root():
     # check if admin_username exists
     admin_setting = Settings.query.filter_by(key="admin_username").first()
     if not admin_setting:
-        return redirect("/setup/")  # installation wizard
+        return redirect(url_for("setup.onboarding"))
     from app.services.signup import signup_enabled
 
     if signup_enabled() and not current_user.is_authenticated:
         return redirect(url_for("signup.signup"))
-    return redirect("/admin")
+    return redirect(url_for("admin.dashboard"))
 
 
 # ─── Favicon ─────────────────────────────────────────────────────────────────
@@ -539,7 +539,7 @@ def _has_account(
 ) -> bool:
     """True when the invite already has an account with this name on the server."""
     if username is None:
-        # Without a Plex user there is no name to look the account up by.
+        # Without a username there is no name to look the account up by.
         return False
     return (
         User.query.filter(
@@ -709,6 +709,7 @@ def _create_remaining_accounts(
             "audiobookshelf",
             "kavita",
             "romm",
+            "navidrome",
         ):
             continue  # unknown server type
 
@@ -841,7 +842,7 @@ def password_prompt(code):
             need_identity=need_identity,
             plex_warning=plex_warning,
             username=request.form.get("username") or default_username,
-            email=request.form.get("email", ""),
+            email=request.form.get("email") or (plex_user.email if plex_user else ""),
             emby_connect_onboarding=emby_connect_onboarding,
         )
 
@@ -873,7 +874,12 @@ def password_prompt(code):
                     f"{USERNAME_LENGTH_MESSAGE} {USERNAME_ALLOWED_CHARS_MESSAGE}"
                 )
             pw = request.form.get("password") or ""
-            confirm = request.form.get("confirm") or ""
+            # The updated form posts confirm_password; legacy clients post confirm.
+            confirm = (
+                request.form.get("confirm")
+                or request.form.get("confirm_password")
+                or ""
+            )
             if pw != confirm or len(pw) < 8:
                 return render_form("Passwords do not match or too short (8 chars).")
 
@@ -889,7 +895,11 @@ def password_prompt(code):
             # Determine username and email for all account creations
             if plex_user:
                 username = chosen_username or plex_user.username
-                email = plex_user.email
+                # The form may collect another local email; the Plex one is the default.
+                form_email = (request.form.get("email") or "").strip()
+                if form_email and "@" not in form_email:
+                    return render_form("Please enter a valid email address.")
+                email = form_email or plex_user.email
             else:
                 # Plex details unavailable – validate the identity the form collected
                 username = chosen_username

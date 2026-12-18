@@ -1,12 +1,16 @@
 // PWA Service Worker Registration - Prevent double execution
 (function() {
   'use strict';
-  
+
   // Guard against double execution
   if (window.wizarrPWALoaded) {
     return;
   }
   window.wizarrPWALoaded = true;
+
+  // Resolve the worker relative to this script so subpath deployments work.
+  var registrationScript = document.currentScript;
+  var serviceWorkerUrl = new URL('../sw.js', registrationScript.src);
 
   // Service Worker Registration
   if ('serviceWorker' in navigator) {
@@ -16,7 +20,7 @@
       // immediately after deployment.
       // The scope is /static/ and the worker has no fetch handler (see sw.js),
       // so it does not change how the app pages and HTMX requests load.
-      navigator.serviceWorker.register('/static/sw.js', { updateViaCache: 'none' })
+      navigator.serviceWorker.register(serviceWorkerUrl, { updateViaCache: 'none' })
         .then(function(registration) {
           console.log('ServiceWorker registration successful with scope: ', registration.scope);
 
@@ -45,7 +49,7 @@
     console.log('beforeinstallprompt event fired');
     e.preventDefault();
     deferredPrompt = e;
-    
+
     // Show install button/banner if needed
     showInstallPromotion();
   });

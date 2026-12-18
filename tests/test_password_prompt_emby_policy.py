@@ -105,7 +105,12 @@ def test_password_prompt_applies_safe_emby_policy(client, session):
     ):
         response = client.post(
             "/j/EMBYPOLICY/password",
-            data={"password": "password123", "confirm": "password123"},
+            data={
+                "username": "viewer",
+                "email": "viewer@example.com",
+                "password": "Password123",
+                "confirm": "Password123",
+            },
         )
 
     assert response.status_code == 302

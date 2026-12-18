@@ -58,7 +58,7 @@ class StandardizedPermissions:
 
     @classmethod
     def for_navidrome(cls, raw_user: dict) -> "StandardizedPermissions":
-        """Extract standardized permissions from Navidrome user.
+        """Map native Navidrome permissions into Wizarr's common permission model.
 
         Accepts the native API shape (``isAdmin``) and falls back to the
         legacy Subsonic shape (``adminRole``). Navidrome has no per-user

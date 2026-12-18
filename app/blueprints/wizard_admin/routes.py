@@ -326,8 +326,17 @@ def create_step():
         page_tmpl = "settings/wizard/form.html"
 
     tmpl = modal_tmpl if request.headers.get("HX-Request") else page_tmpl
+    form_action = url_for(
+        "wizard_admin.create_step",
+        **({"simple": 1, "bundle_id": bundle_id} if simple else {}),
+    )
     return render_template(
-        tmpl, form=form, action="create", bundle_id=bundle_id, has_api_key=False
+        tmpl,
+        form=form,
+        action="create",
+        bundle_id=bundle_id,
+        form_action=form_action,
+        has_api_key=False,
     )
 
 
@@ -474,7 +483,12 @@ def edit_step(step_id: int):
     )
     tmpl = modal_tmpl if request.headers.get("HX-Request") else page_tmpl
     return render_template(
-        tmpl, form=form, action="edit", step=step, has_api_key=has_api_key
+        tmpl,
+        form=form,
+        action="edit",
+        step=step,
+        form_action=url_for("wizard_admin.edit_step", step_id=step.id),
+        has_api_key=has_api_key,
     )
 
 
