@@ -3,7 +3,7 @@ admin reaches Wizarr at a different address from their users."""
 
 from urllib.parse import urlsplit
 
-from app.models import Settings
+from app.services.instance_url_resolver import get_configured_public_url
 
 
 def parse_public_url(value: str) -> str:
@@ -22,10 +22,14 @@ def parse_public_url(value: str) -> str:
 
 
 def get_public_url() -> str | None:
-    setting = Settings.query.filter_by(key="public_url").first()
-    return (setting.value if setting else None) or None
+    """The configured public address, normalized, or ``None``.
+
+    Thin alias for the canonical lookup in ``instance_url_resolver`` so both
+    modules agree on how the ``public_url`` setting is read.
+    """
+    return get_configured_public_url()
 
 
 def public_link(path: str, fallback_base: str) -> str:
     """*path* on the public address, or on *fallback_base* if there is none."""
-    return (get_public_url() or fallback_base.rstrip("/")) + path
+    return (get_configured_public_url() or fallback_base.rstrip("/")) + path

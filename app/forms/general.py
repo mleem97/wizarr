@@ -35,9 +35,14 @@ def _valid_public_url(_form: FlaskForm, field: Field) -> None:
 class GeneralSettingsForm(FlaskForm):
     server_name = StringField(str(_l("Display Name")), validators=[DataRequired()])
     public_url = StringField(
-        "Public Address",
+        str(_l("Public Wizarr URL")),
         filters=[strip_filter],
         validators=[_valid_public_url],
+        description=(
+            "The address your users open Wizarr at. Invite and password-reset "
+            "links start with it. Leave it empty to use the address you are "
+            "viewing this page at."
+        ),
     )
     wizard_acl_enabled = BooleanField(
         str(_l("Protect Wizard Access")), default=True, validators=[Optional()]

@@ -3,7 +3,6 @@ import logging
 import math
 import os
 from collections import defaultdict
-from urllib.parse import urlparse
 
 from flask import (
     Blueprint,
@@ -37,6 +36,7 @@ from app.models import (
 )
 from app.services.expiry import get_expiring_this_week_users
 from app.services.identity_linking import link_user_accounts, primary_account
+from app.services.instance_url_resolver import resolve_base_url
 from app.services.invites import create_invite
 from app.services.media.service import (
     EMAIL_RE,
@@ -199,10 +199,8 @@ def invite():
                 ldap_enabled=ldap_enabled,
             ), 400
 
-        current_url = request.headers.get("HX-Current-URL")
-        parsed_url = urlparse(current_url)
-        host_url = f"{parsed_url.scheme}://{parsed_url.netloc}"
-        link = public_link(f"/j/{invite.code}", host_url)
+        host_url = resolve_base_url()
+        link = f"{host_url}/j/{invite.code}"
 
         email_warning = None
         recipient_email = request.form.get("recipient_email", "").strip()
