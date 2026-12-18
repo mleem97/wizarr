@@ -196,11 +196,11 @@ msgstr "Chiave API eliminata con successo"
 
 #, fuzzy
 msgid "LDAP authentication is not enabled"
-msgstr "Autenticazione fallita"
+msgstr "L'autenticazione LDAP non è abilitata"
 
 #, fuzzy
 msgid "LDAP admin authentication is not allowed"
-msgstr "Autenticazione fallita"
+msgstr "L'autenticazione amministratore LDAP non è consentita"
 
 msgid ""
 "LDAP admin sign-in needs an admin group. Set the Admin Group DN in the LDAP "
@@ -221,7 +221,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Login successful"
-msgstr "Test di connessione riuscito!"
+msgstr "Accesso riuscito"
 
 #, fuzzy
 msgid "LDAP authentication failed"
@@ -297,7 +297,7 @@ msgid "API Key"
 msgstr "Chiave API"
 
 msgid "Username/Password"
-msgstr "Nome utente o password non validi"
+msgstr "Nome utente/Password"
 
 #, python-brace-format
 msgid "Missing required fields: {fields}"
@@ -323,7 +323,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Clean Expired Users"
-msgstr "Scade"
+msgstr "Pulisci utenti scaduti"
 
 #, python-brace-format
 msgid "Failed to clean expired users: {error}"
@@ -331,7 +331,7 @@ msgstr ""
 
 #, fuzzy
 msgid "LDAP configuration saved successfully"
-msgstr "Connessione aggiornata con successo!"
+msgstr "Configurazione LDAP salvata con successo!"
 
 msgid "LDAP not configured or disabled"
 msgstr ""
@@ -341,7 +341,7 @@ msgstr ""
 
 #, fuzzy
 msgid "LDAP is not configured"
-msgstr "passaggi configurati"
+msgstr "LDAP non configurato"
 
 #, python-format
 msgid "Failed to list LDAP users: %(error)s"
@@ -699,7 +699,7 @@ msgid "Choose a password for the remaining servers"
 msgstr "Scegli una password per i server rimanenti"
 
 msgid "Confirm Password"
-msgstr "Password"
+msgstr "Conferma password"
 
 msgid "Generate a strong random password instead"
 msgstr "Genera invece una password casuale forte"
@@ -817,7 +817,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Go to your media server instead"
-msgstr "Il tuo ID server Discord"
+msgstr "Vai invece al tuo server multimediale"
 
 #, python-brace-format
 msgid "Welcome back, {}!"
@@ -828,11 +828,11 @@ msgstr "Autenticati con la tua passkey per completare l'accesso."
 
 #, fuzzy
 msgid "Authentication Method"
-msgstr "Autenticazione fallita"
+msgstr "Metodo di autenticazione"
 
 #, fuzzy
 msgid "Local Account"
-msgstr "Crea un account"
+msgstr "Account locale"
 
 msgid "LDAP"
 msgstr ""
@@ -841,7 +841,7 @@ msgid "Remember me"
 msgstr "Ricordati di me"
 
 msgid "Sign in"
-msgstr "Registrati"
+msgstr "Accedi"
 
 msgid "Authenticate with Passkey"
 msgstr "Autentica con passkey"
@@ -866,11 +866,11 @@ msgstr "Autenticazione passkey fallita. Riprova o usa la tua password."
 
 #, fuzzy
 msgid "Password Reset Error"
-msgstr "Password troppo corta"
+msgstr "Errore di reimpostazione password"
 
 #, fuzzy
 msgid "Error:"
-msgstr "Errore"
+msgstr "Errore:"
 
 msgid "This password reset link is invalid."
 msgstr ""
@@ -894,7 +894,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Code:"
-msgstr "Chiudi"
+msgstr "Codice:"
 
 msgid "Common reasons for this error:"
 msgstr ""
@@ -910,15 +910,15 @@ msgstr ""
 
 #, fuzzy
 msgid "Reset Your Password"
-msgstr "La tua password"
+msgstr "Reimposta la tua password"
 
 #, fuzzy
 msgid "Choose a new password"
-msgstr "Cambia password"
+msgstr "Scegli una nuova password"
 
 #, fuzzy
 msgid "For user:"
-msgstr "Home"
+msgstr "Per l'utente:"
 
 msgid "This link expires on"
 msgstr ""
@@ -932,30 +932,30 @@ msgstr "Conferma nuova password"
 
 #, fuzzy
 msgid "Password must be:"
-msgstr "Le password devono corrispondere."
+msgstr "La password deve essere:"
 
 msgid "Between 8 and 128 characters"
 msgstr ""
 
 #, fuzzy
 msgid "Match the confirmation"
-msgstr "Importa configurazione"
+msgstr "Corrispondi alla conferma"
 
 #, fuzzy
 msgid "Reset Password"
-msgstr "Password attuale"
+msgstr "Reimposta password"
 
 #, fuzzy
 msgid "Password Reset Successful!"
-msgstr "Test di connessione riuscito!"
+msgstr "Reimpostazione password riuscita!"
 
 #, fuzzy
 msgid "The password for"
-msgstr "Nuova password"
+msgstr "La password per"
 
 #, fuzzy
 msgid "has been successfully reset."
-msgstr "I dati delle attività sono stati eliminati con successo ({} record)."
+msgstr "è stata reimpostata con successo."
 
 msgid "You can now use your new password to log in to your media server."
 msgstr ""
@@ -1164,16 +1164,16 @@ msgid "Failed to load recent content"
 msgstr "Impossibile caricare i contenuti recenti"
 
 msgid "Server Health"
-msgstr "Cambia le impostazioni del server"
+msgstr "Stato del server"
 
 msgid "Online"
-msgstr "Unisciti"
+msgstr "Online"
 
 msgid "Offline"
 msgstr "Offline"
 
 msgid "Active"
-msgstr "Salva"
+msgstr "Attivo"
 
 msgid "Transcoding"
 msgstr "Transcodifica"
@@ -1188,10 +1188,10 @@ msgid "Server is currently unreachable"
 msgstr "Il server è attualmente irraggiungibile"
 
 msgid "servers online"
-msgstr "Cambia le impostazioni del server"
+msgstr "server online"
 
 msgid "server(s) need attention"
-msgstr "Cambia le impostazioni del server"
+msgstr "server che richiedono attenzione"
 
 msgid "No servers configured"
 msgstr "Nessun server configurato"
@@ -1203,7 +1203,7 @@ msgid "Failed to load server health"
 msgstr "Impossibile caricare lo stato del server"
 
 msgid "Server Overview"
-msgstr "Cambia le impostazioni del server"
+msgstr "Panoramica server"
 
 msgid "Items"
 msgstr "Elementi"
@@ -1221,7 +1221,7 @@ msgid "User Details"
 msgstr "Dettagli utente"
 
 msgid "Joined"
-msgstr "Unisciti"
+msgstr "Iscritto"
 
 msgid "Account Details"
 msgstr "Dettagli account"
@@ -1233,10 +1233,10 @@ msgid "All libraries"
 msgstr "Librerie"
 
 msgid "Permissions"
-msgstr "Permesso negato."
+msgstr "Permessi"
 
 msgid "Downloads"
-msgstr "Scarica"
+msgstr "Download"
 
 msgid "Live TV"
 msgstr "TV in diretta"
@@ -1271,7 +1271,7 @@ msgid "Notes"
 msgstr "Note"
 
 msgid "Permission Management"
-msgstr "Nome utente"
+msgstr "Gestione permessi"
 
 msgid "Toggle downloads permission"
 msgstr "Attiva/disattiva permesso download"
@@ -1280,7 +1280,7 @@ msgid "Toggle live TV permission"
 msgstr "Attiva/disattiva permesso TV in diretta"
 
 msgid "Allow Camera Upload"
-msgstr "Scarica"
+msgstr "Consenti caricamento fotocamera"
 
 msgid "Toggle camera upload permission"
 msgstr "Attiva/disattiva permesso caricamento fotocamera"
@@ -1301,19 +1301,19 @@ msgstr ""
 "vengono salvate automaticamente."
 
 msgid "Expiry Management"
-msgstr "Nome utente"
+msgstr "Gestione scadenza"
 
 msgid "Expiry date"
-msgstr "Scade"
+msgstr "Data di scadenza"
 
 msgid "Current expiry"
 msgstr "Scadenza attuale"
 
 msgid "No expiry set"
-msgstr "Scade"
+msgstr "Nessuna scadenza impostata"
 
 msgid "User notes"
-msgstr "Utenti"
+msgstr "Note utente"
 
 msgid "Add notes about this user..."
 msgstr "Aggiungi note su questo utente..."
@@ -1328,7 +1328,7 @@ msgid "Sync"
 msgstr ""
 
 msgid "Link"
-msgstr "Accedi"
+msgstr "Collega"
 
 msgid "Unlink"
 msgstr "Rimuovi link"
@@ -1381,7 +1381,7 @@ msgid "Add New Passkey"
 msgstr "Aggiungi nuova passkey"
 
 msgid "Passkey Name"
-msgstr "Nome utente"
+msgstr "Nome passkey"
 
 msgid "e.g., My iPhone, Work Laptop"
 msgstr "ad es., Il mio iPhone, Laptop di lavoro"
@@ -1390,7 +1390,7 @@ msgid "Cancel"
 msgstr "Annulla"
 
 msgid "Create Passkey"
-msgstr "Crea un account"
+msgstr "Crea passkey"
 
 msgid "Added"
 msgstr "Aggiunto"
@@ -1503,7 +1503,7 @@ msgid "Testing connection..."
 msgstr "Test connessione..."
 
 msgid "Create Connection"
-msgstr "Crea un invito"
+msgstr "Crea connessione"
 
 msgid "Update Connection"
 msgstr "Aggiorna connessione"
@@ -1518,7 +1518,7 @@ msgid "API Key Created"
 msgstr "Chiave API creata"
 
 msgid "Create API Key"
-msgstr "Crea un account"
+msgstr "Crea chiave API"
 
 msgid "API Key Created Successfully"
 msgstr "Chiave API creata con successo"
@@ -1530,10 +1530,10 @@ msgstr ""
 "La tua chiave API è stata creata. Copiala ora perché non verrà più mostrata."
 
 msgid "Copy to clipboard"
-msgstr "Il collegamento è stato copiato negli appunti!"
+msgstr "Copia negli appunti"
 
 msgid "Name:"
-msgstr "Nome utente"
+msgstr "Nome:"
 
 msgid "Done"
 msgstr "Fatto"
@@ -1559,17 +1559,17 @@ msgstr "ID canale"
 
 #, fuzzy
 msgid "Bot Token"
-msgstr "Pulsante"
+msgstr "Token bot"
 
 #, fuzzy
 msgid "Chat ID"
 msgstr "ID canale"
 
 msgid "Username (optional)"
-msgstr "(facoltativo)"
+msgstr "Nome utente (facoltativo)"
 
 msgid "Password (optional)"
-msgstr "(facoltativo)"
+msgstr "Password (facoltativa)"
 
 msgid "Agent URL"
 msgstr "URL agente"
@@ -1578,7 +1578,7 @@ msgid "Notification Events"
 msgstr "Eventi di notifica"
 
 msgid "User Joined"
-msgstr "Unisciti"
+msgstr "Utente si è unito"
 
 msgid "Update Available"
 msgstr "Aggiornamento disponibile"
@@ -1599,7 +1599,7 @@ msgid "Edit Administrator"
 msgstr "Modifica amministratore"
 
 msgid "New Password (optional)"
-msgstr "(facoltativo)"
+msgstr "Nuova password (facoltativa)"
 
 msgid "Save"
 msgstr "Salva"
@@ -1611,10 +1611,10 @@ msgid "Nickname"
 msgstr "Soprannome"
 
 msgid "Edit Agent"
-msgstr "Crea un account"
+msgstr "Modifica agente"
 
 msgid "Name"
-msgstr "Nome utente"
+msgstr "Nome"
 
 msgid "Notification Service"
 msgstr "Servizio di notifica"
@@ -1626,7 +1626,7 @@ msgid "Edit Server"
 msgstr "Modifica server"
 
 msgid "Loading…"
-msgstr "Accedi"
+msgstr "Caricamento…"
 
 msgid "Please select at least one server for the invitation."
 msgstr "Seleziona almeno un server per l'invito."
@@ -1668,7 +1668,7 @@ msgid "Target servers"
 msgstr "Server di destinazione"
 
 msgid "Invite to Plex Home"
-msgstr "Codice d'invito"
+msgstr "Invita a Plex Home"
 
 msgid "Allow Live TV Access"
 msgstr "Consenti accesso TV in diretta"
@@ -1689,10 +1689,10 @@ msgstr ""
 "per illimitati."
 
 msgid "Select Libraries"
-msgstr "Librerie"
+msgstr "Seleziona librerie"
 
 msgid "Advanced Options"
-msgstr "Impostazioni Avanzate"
+msgstr "Opzioni avanzate"
 
 msgid "Invite Settings"
 msgstr "Impostazioni invito"
@@ -1716,11 +1716,11 @@ msgstr ""
 
 #, fuzzy
 msgid "LDAP Integration"
-msgstr "Accetta l'invito"
+msgstr "Integrazione LDAP"
 
 #, fuzzy
 msgid "Create LDAP User"
-msgstr "Crea un account"
+msgstr "Crea utente LDAP"
 
 msgid "Automatically create an LDAP user when this invitation is accepted"
 msgstr ""
@@ -1738,22 +1738,22 @@ msgid "Link has been copied to clipboard!"
 msgstr "Il collegamento è stato copiato negli appunti!"
 
 msgid "Create Another"
-msgstr "Crea un account"
+msgstr "Crea un altro"
 
 #, fuzzy
 msgid "Password Reset Link"
-msgstr "(facoltativo)"
+msgstr "Link di reimpostazione password"
 
 msgid "Generate Password Reset Link"
 msgstr ""
 
 #, fuzzy
 msgid "Password reset link for"
-msgstr "Password troppo corta"
+msgstr "Link di reimpostazione password per"
 
 #, fuzzy
 msgid "Link expires:"
-msgstr "Scade"
+msgstr "Il link scade:"
 
 msgid "Reset Link (Click to copy)"
 msgstr ""
@@ -1767,11 +1767,11 @@ msgstr ""
 
 #, fuzzy
 msgid "Security Notes:"
-msgstr "Utenti"
+msgstr "Note di sicurezza:"
 
 #, fuzzy
 msgid "This link can only be used once"
-msgstr "Questa azione non può essere annullata."
+msgstr "Questo link può essere utilizzato una sola volta"
 
 msgid "It expires in 24 hours"
 msgstr ""
@@ -1781,22 +1781,22 @@ msgstr ""
 
 #, fuzzy
 msgid "Generate a secure password reset link for"
-msgstr "Genera invece una password casuale forte"
+msgstr "Genera un link sicuro di reimpostazione password per"
 
 #, fuzzy
 msgid "Generate Reset Link"
-msgstr "Cambia le impostazioni del server"
+msgstr "Genera link di reimpostazione"
 
 msgid "The link will be valid for 24 hours and can only be used once."
 msgstr ""
 
 #, fuzzy
 msgid "Copy Link"
-msgstr "Copia link invito"
+msgstr "Copia link"
 
 #, fuzzy
 msgid "Copied!"
-msgstr "Unisciti"
+msgstr "Copiato!"
 
 #, fuzzy
 msgid "Reset link copied to clipboard!"
@@ -1818,7 +1818,7 @@ msgid "JSON files only"
 msgstr "Solo file JSON"
 
 msgid "Import Options"
-msgstr "(facoltativo)"
+msgstr "Opzioni di importazione"
 
 msgid ""
 "When checked, existing steps will be replaced. When unchecked, imported "
@@ -1854,7 +1854,7 @@ msgid "URL to your Seerr/Ombi instance"
 msgstr ""
 
 msgid "Create Step"
-msgstr "Crea un account"
+msgstr "Crea passaggio"
 
 msgid "Add..."
 msgstr "Aggiungi..."
@@ -1881,7 +1881,7 @@ msgid "Add a clickable link button"
 msgstr "Aggiungi un pulsante link cliccabile"
 
 msgid "Elements"
-msgstr "Crea un account"
+msgstr "Elementi"
 
 msgid "Card"
 msgstr "Scheda"
@@ -1890,7 +1890,7 @@ msgid "Add a styled content card"
 msgstr "Aggiungi una scheda di contenuto stilizzata"
 
 msgid "Delete API Key"
-msgstr "Predefinito"
+msgstr "Elimina chiave API"
 
 msgid "No API keys"
 msgstr "Nessuna chiave API"
@@ -1958,7 +1958,7 @@ msgid "Verified"
 msgstr "Verificato"
 
 msgid "Actions"
-msgstr "Inviti"
+msgstr "Azioni"
 
 msgid "Edit"
 msgstr "Modifica"
@@ -1979,7 +1979,7 @@ msgid "No administrators yet."
 msgstr "Nessun amministratore ancora."
 
 msgid "Add Admin"
-msgstr "Admin"
+msgstr "Aggiungi amministratore"
 
 msgid "API Keys"
 msgstr "Chiavi API"
@@ -1991,7 +1991,7 @@ msgid "Manage external service connections for automated user invitations"
 msgstr "Gestisci connessioni servizi esterni per inviti utente automatizzati"
 
 msgid "Add Connection"
-msgstr "Impostazioni Avanzate"
+msgstr "Aggiungi connessione"
 
 msgid "Connection Name"
 msgstr "Nome connessione"
@@ -2031,13 +2031,13 @@ msgid "Add Your First Connection"
 msgstr "Aggiungi la tua prima connessione"
 
 msgid "General Settings"
-msgstr "Cambia le impostazioni del server"
+msgstr "Impostazioni generali"
 
 msgid "Configure your application's basic settings and preferences"
 msgstr "Configura le impostazioni e preferenze di base dell'applicazione"
 
 msgid "Version"
-msgstr "Permesso negato."
+msgstr "Versione"
 
 msgid "Display"
 msgstr "Visualizzazione"
@@ -2060,19 +2060,19 @@ msgid "Control access to the wizard setup process"
 msgstr "Controlla l'accesso al processo di configurazione guidata"
 
 msgid "User Management"
-msgstr "Nome utente"
+msgstr "Gestione utenti"
 
 msgid "Configure how users are managed when invitations expire"
 msgstr "Configura come gli utenti vengono gestiti quando gli inviti scadono"
 
 msgid "Server Capabilities"
-msgstr "Cambia le impostazioni del server"
+msgstr "Funzionalità del server"
 
 msgid "Supports Disable:"
 msgstr "Supporta disabilitazione:"
 
 msgid "Delete Only:"
-msgstr "Crea un account"
+msgstr "Solo eliminazione:"
 
 msgid ""
 "If 'Disable User' is selected but the server does not support it, the user "
@@ -2103,7 +2103,7 @@ msgid "Loading API keys..."
 msgstr "Caricamento chiavi API..."
 
 msgid "Save Settings"
-msgstr "Cambia le impostazioni del server"
+msgstr "Salva impostazioni"
 
 msgid "Settings"
 msgstr "Impostazioni"
@@ -2121,7 +2121,7 @@ msgid "Servers"
 msgstr "Server"
 
 msgid "Activity"
-msgstr "Salva"
+msgstr "Attività"
 
 msgid "Admins"
 msgstr "Admin"
@@ -2130,15 +2130,15 @@ msgid "Wizard"
 msgstr "Procedura guidata"
 
 msgid "Audit"
-msgstr "Admin"
+msgstr "Audit"
 
 #, fuzzy
 msgid "LDAP Settings"
-msgstr "Cambia le impostazioni del server"
+msgstr "Impostazioni LDAP"
 
 #, fuzzy
 msgid "Experimental"
-msgstr "Crea un account"
+msgstr "Sperimentale"
 
 msgid "Configure LDAP for user authentication and management"
 msgstr ""
@@ -2151,29 +2151,29 @@ msgstr ""
 
 #, fuzzy
 msgid "Connection"
-msgstr "Connessioni"
+msgstr "Connessione"
 
 #, fuzzy
 msgid "LDAP server connection"
-msgstr "Aggiorna connessione"
+msgstr "Connessione al server LDAP"
 
 msgid "e.g., ldap://server:3890 or ldaps://server:6360"
 msgstr ""
 
 #, fuzzy
 msgid "Use TLS"
-msgstr "Dettagli utente"
+msgstr "Usa TLS"
 
 #, fuzzy
 msgid "Verify Cert"
-msgstr "Verificato"
+msgstr "Verifica certificato"
 
 msgid "Encrypted before storage"
 msgstr ""
 
 #, fuzzy
 msgid "User & Group Settings"
-msgstr "Cambia le impostazioni del server"
+msgstr "Impostazioni utenti e gruppi"
 
 msgid "Where to find users and groups"
 msgstr ""
@@ -2194,7 +2194,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Advanced Settings"
-msgstr "Cambia le impostazioni del server"
+msgstr "Impostazioni avanzate"
 
 msgid ""
 "Defaults are optimized for LLDAP. Only change if using a different LDAP "
@@ -2203,7 +2203,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Manage all users - both LDAP and local authentication"
-msgstr "Gestisci le tue passkey per l'autenticazione senza password."
+msgstr "Gestisci tutti gli utenti - sia autenticazione LDAP che locale"
 
 msgid "Sync from LDAP"
 msgstr ""
@@ -2215,7 +2215,7 @@ msgstr ""
 
 #, fuzzy
 msgid "Admin Authentication"
-msgstr "Nessuna autenticazione 2FA in sospeso"
+msgstr "Autenticazione amministratore"
 
 msgid "Allow administrators to log in using LDAP"
 msgstr ""
@@ -2238,16 +2238,16 @@ msgid "Configure notification services to alert you about important events"
 msgstr "Configura servizi di notifica per avvisarti di eventi importanti"
 
 msgid "Add Agent"
-msgstr "Crea un account"
+msgstr "Aggiungi agente"
 
 msgid "Edit agent"
-msgstr "Crea un account"
+msgstr "Modifica agente"
 
 msgid "Are you sure you want to delete"
 msgstr "Sei sicuro di voler eliminare"
 
 msgid "Delete agent"
-msgstr "Crea un account"
+msgstr "Elimina agente"
 
 msgid "Status"
 msgstr "Stato"
@@ -2262,7 +2262,7 @@ msgid "Get started by creating your first notification agent"
 msgstr "Inizia creando il tuo primo agente di notifica"
 
 msgid "Unverified"
-msgstr "Illimitato"
+msgstr "Non verificato"
 
 msgid "Checking..."
 msgstr "Controllo..."
@@ -2308,7 +2308,7 @@ msgid "API key from your external service settings"
 msgstr "Chiave API dalle impostazioni del servizio esterno"
 
 msgid "Default Steps"
-msgstr "Predefinito"
+msgstr "Passaggi predefiniti"
 
 msgid "Custom Bundles"
 msgstr "Pacchetti personalizzati"
@@ -2372,7 +2372,7 @@ msgid "No pre-invite steps configured"
 msgstr "Nessun passaggio pre-invito configurato"
 
 msgid "After Invite Acceptance"
-msgstr "Codice d'invito"
+msgstr "Dopo l'accettazione dell'invito"
 
 msgid "Steps shown to users after they accept the invitation"
 msgstr "Passaggi mostrati agli utenti dopo che accettano l'invito"
@@ -2509,13 +2509,13 @@ msgid "Get started by creating your first wizard step"
 msgstr "Inizia creando il tuo primo passaggio procedura guidata"
 
 msgid "Server"
-msgstr "URL del Server"
+msgstr "Server"
 
 msgid "steps configured"
 msgstr "passaggi configurati"
 
 msgid "Untitled Step"
-msgstr "Usi illimitati"
+msgstr "Passaggio senza titolo"
 
 msgid "Step"
 msgstr "Passaggio"
@@ -2524,7 +2524,7 @@ msgid "Edit step"
 msgstr "Modifica passaggio"
 
 msgid "Delete step"
-msgstr "Predefinito"
+msgstr "Elimina passaggio"
 
 msgid "No steps found."
 msgstr "Nessun passaggio trovato."
@@ -2617,7 +2617,7 @@ msgstr "Modifica utente"
 
 #, fuzzy
 msgid "Reset password"
-msgstr "Password attuale"
+msgstr "Reimposta password"
 
 msgid "Remove user"
 msgstr "Rimuovi utente"
