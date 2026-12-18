@@ -83,14 +83,16 @@ class ReverseProxyFix:
             if path_info.startswith(effective_prefix):
                 environ["PATH_INFO"] = path_info[len(effective_prefix) :] or "/"
 
-        # Handle X-Forwarded-Proto for HTTPS detection
-        forwarded_proto = environ.get("HTTP_X_FORWARDED_PROTO", "")
-        if forwarded_proto:
-            environ["wsgi.url_scheme"] = forwarded_proto
+        # X-Forwarded-Proto and X-Forwarded-Host are client-controlled unless a
+        # proxy overwrites them, so honour them only when the deployment says
+        # the proxy is trusted (ProxyFix applies the same rule above).
+        if self.flask_app.config.get("TRUST_PROXY_HEADERS"):
+            forwarded_proto = environ.get("HTTP_X_FORWARDED_PROTO", "")
+            if forwarded_proto:
+                environ["wsgi.url_scheme"] = forwarded_proto
 
-        # Handle X-Forwarded-Host
-        forwarded_host = environ.get("HTTP_X_FORWARDED_HOST", "")
-        if forwarded_host:
-            environ["HTTP_HOST"] = forwarded_host
+            forwarded_host = environ.get("HTTP_X_FORWARDED_HOST", "")
+            if forwarded_host:
+                environ["HTTP_HOST"] = forwarded_host
 
         return self.wsgi_app(environ, start_response)

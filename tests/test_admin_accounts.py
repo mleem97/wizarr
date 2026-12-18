@@ -4,7 +4,8 @@ def test_admin_login(client, admin_user):
         "/login", data={"username": "testadmin", "password": "TestPass123"}
     )
     assert resp.status_code == 302
-    assert resp.headers["Location"].endswith("/")
+    # Signed-in admins land on the admin dashboard, also under a subpath.
+    assert resp.headers["Location"].endswith("/admin")
 
 
 def test_admin_login_rejects_a_wrong_password(client, admin_user):
