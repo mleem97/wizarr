@@ -268,6 +268,7 @@ def join():
     if server_type == "plex":
         plex_user = None
         # run Plex OAuth invite immediately (blocking – we need the DB row afterwards)
+        plex_failed = False
         if token and code:
             if invitation is None:
                 return render_template("invalid-invite.html"), 404
@@ -302,6 +303,7 @@ def join():
                         _("This invitation is being used right now. Try again later."),
                         409,
                     )
+                plex_user_ids: list[int] = []
                 try:
                     # The User rows and the share use the code as the invitation
                     # stores it, whatever case the invitee typed.
@@ -312,21 +314,16 @@ def join():
                     structlog.get_logger().error(
                         "Plex invitation failed", code=code, error=e.message
                     )
-                    return _plex_login_error(code, setup_error)
+                    plex_failed = True
                 except Exception as e:
                     structlog.get_logger().error(
                         "Unexpected error during Plex OAuth", code=code, error=str(e)
                     )
-                    return _plex_login_error(code, setup_error)
+                    plex_failed = True
                 finally:
                     release_invitation(invitation, plex_server_ids, claim)
                 if plex_user_ids:
                     plex_user = db.session.get(User, plex_user_ids[0])
-
-        if plex_user is None:
-            # No Plex sign-in: nothing was shared, so the next steps stay closed.
-            plex_join.forget()
-            return redirect(url_for("public.invite", code=code))
 
         # Determine if there are additional servers attached to the invite
         extra = [
@@ -335,11 +332,37 @@ def join():
             if s.server_type != "plex"
         ]
 
+        if plex_failed and not extra:
+            # Plex is the only server – surface the error
+            name_setting = Settings.query.filter_by(key="server_name").first()
+            server_name = name_setting.value if name_setting else None
+            return render_template(
+                "user-plex-login.html",
+                server_name=server_name,
+                code=code,
+                code_error=_(
+                    "There was an issue setting up your Plex access. Please contact your server admin."
+                ),
+            )
+
+        # If Plex failed but the invite has other servers, fall through: the
+        # password step can still provision them and collects the identity.
+        if plex_user is None and not plex_failed:
+            # No Plex sign-in: nothing was shared, so the next steps stay closed.
+            plex_join.forget()
+            return redirect(url_for("public.invite", code=code))
+
         if extra:
             # Stash the token & email lookup hint in session so we can provision others later
             session["invite_code"] = code
             session["invite_token"] = token
-            plex_join.record(invitation.code if invitation else code or "", plex_user)
+            invite_code = invitation.code if invitation else code or ""
+            if plex_user is not None:
+                plex_join.record(invite_code, plex_user)
+            else:
+                # Plex failed, but the other servers can still be provisioned.
+                # The password step then collects the username and email.
+                plex_join.record_failure(invite_code)
             return redirect(url_for("public.password_prompt", code=code))
 
         # No other servers → continue to wizard as before
@@ -352,6 +375,7 @@ def join():
         "romm",
         "kavita",
         "komga",
+        "aurral",
     ):
         from app.forms.join import JoinForm
         from app.services.invitation_flow.workflows import _get_server_colors
@@ -495,8 +519,13 @@ def _server_used(invitation: Invitation, server: MediaServer) -> bool:
     )
 
 
-def _has_account(invitation: Invitation, server: MediaServer, plex_user: User) -> bool:
+def _has_account(
+    invitation: Invitation, server: MediaServer, plex_user: User | None
+) -> bool:
     """True when the Plex user already has an account on the server from this invite."""
+    if plex_user is None:
+        # Without a Plex user there is no name to look the account up by.
+        return False
     return (
         User.query.filter(
             User.server_id == server.id,
@@ -509,12 +538,13 @@ def _has_account(invitation: Invitation, server: MediaServer, plex_user: User) -
 
 def _password_step(
     code: str,
-) -> tuple[tuple[Invitation, User, list[MediaServer]] | None, str | None]:
+) -> tuple[tuple[Invitation, User | None, list[MediaServer]] | None, str | None]:
     """Check that this browser may use the password step of this invite.
 
     Returns ``((invitation, plex_user, servers), None)`` when it may, where
-    ``servers`` are the non-Plex servers still to provision. Otherwise returns
-    ``(None, reason)``.
+    ``servers`` are the non-Plex servers still to provision. ``plex_user`` is
+    None when the Plex step failed; the form then collects the identity.
+    Otherwise returns ``(None, reason)``.
     """
     valid, message = is_invite_valid(code)
     if not valid:
@@ -524,7 +554,8 @@ def _password_step(
     ).first()
 
     plex_user = plex_join.recorded_user(invitation)
-    if plex_user is None:
+    plex_failed = plex_user is None and plex_join.failure_recorded(invitation)
+    if plex_user is None and not plex_failed:
         return None, "No Plex sign-in for this invite in this session"
 
     servers = [
@@ -542,18 +573,19 @@ def _password_step(
 def _create_remaining_accounts(
     code: str,
     invitation: Invitation,
-    plex_user: User,
+    plex_user: User | None,
     servers: list[MediaServer],
     pw: str,
+    username: str,
+    email: str,
+    render_form,
 ):
     """Create the LDAP user and the accounts on the non-Plex servers.
 
-    The caller holds the claim on the invitation. Returns the response.
+    The caller holds the claim on the invitation. ``username`` and ``email``
+    come from the Plex user, or from the form when the Plex step failed.
+    Returns the response.
     """
-    # The accounts use the name and email of this session's Plex user
-    username = plex_user.username
-    email = plex_user.email
-
     # Create LDAP user if configured
     from app.services.ldap.invitation_ldap import InvitationLDAPHandler
 
@@ -562,21 +594,19 @@ def _create_remaining_accounts(
 
     # A retry after a failed server keeps the LDAP user of the first attempt.
     if is_ldap_user and not plex_join.flag("ldap_user_created"):
-        # An existing directory account stays as it is. The name comes from
-        # Plex, so the invitee cannot choose another one here.
+        # An existing directory account stays as it is, whatever name the
+        # invitee chose here.
         if ldap_handler.user_exists(username):
             structlog.get_logger().warning(
                 "Invite password step: LDAP user exists already",
                 code=code,
                 username=username,
             )
-            return render_template(
-                "choose-password.html",
-                code=code,
-                error=_(
+            return render_form(
+                _(
                     "Your Plex username is already used by another account on "
                     "this server. Ask the server admin for help."
-                ),
+                )
             )
 
         ldap_success, ldap_result = ldap_handler.create_ldap_user(
@@ -594,13 +624,11 @@ def _create_remaining_accounts(
                 username=username,
                 error=ldap_result,
             )
-            return render_template(
-                "choose-password.html",
-                code=code,
-                error=_(
+            return render_form(
+                _(
                     "Your account could not be created. Contact the server "
                     "administrator."
-                ),
+                )
             )
         plex_join.set_flag("ldap_user_created", True)
 
@@ -614,7 +642,13 @@ def _create_remaining_accounts(
     failed = []
     created = 0
     for srv in servers:
-        if srv.server_type not in ("jellyfin", "emby", "audiobookshelf", "romm"):
+        if srv.server_type not in (
+            "jellyfin",
+            "emby",
+            "audiobookshelf",
+            "kavita",
+            "romm",
+        ):
             continue  # unknown server type
 
         # Check again just before the account is created: on an unlimited
@@ -636,6 +670,16 @@ def _create_remaining_accounts(
                     username, pw, email=email, allow_downloads=allow_downloads
                 )
                 client.apply_invite_libraries(uid, invitation, allow_downloads)
+            elif srv.server_type == "kavita":
+                # Same library selection as a Kavita-only invite (KavitaClient.join)
+                library_ids = [
+                    lib.external_id
+                    for lib in (invitation.libraries or [])
+                    if lib.server_id == srv.id
+                ]
+                uid = client.create_user(
+                    username, pw, email=email or "", library_ids=library_ids
+                )
             else:
                 uid = client.create_user(username, pw, email=email)
 
@@ -674,13 +718,11 @@ def _create_remaining_accounts(
         if not created and ldap_handler.remove_created_user():
             plex_join.set_flag("ldap_user_created", False)
         # Keep the Plex step, so that the invitee can try again.
-        return render_template(
-            "choose-password.html",
-            code=code,
-            error=_(
+        return render_form(
+            _(
                 "Wizarr could not create your account on %(servers)s. Try again.",
                 servers=", ".join(failed),
-            ),
+            )
         )
 
     # The Plex step allows one password step only
@@ -703,15 +745,36 @@ def password_prompt(code):
         return render_template("invalid-invite.html"), 404
     invitation, plex_user, servers = step
 
+    # No Plex user means Plex provisioning failed (or never ran), so there is
+    # no username/email to copy – the form must collect them instead.
+    plex_server = next((s for s in invitation.servers if s.server_type == "plex"), None)
+    need_identity = plex_user is None
+    plex_warning = (
+        _(
+            "Your Plex access could not be set up. You can still create your "
+            "account on the remaining servers below – please contact your "
+            "server admin about Plex."
+        )
+        if plex_server and not plex_user
+        else None
+    )
+
+    def render_form(error=None):
+        return render_template(
+            "choose-password.html",
+            code=code,
+            error=error,
+            need_identity=need_identity,
+            plex_warning=plex_warning,
+            username=request.form.get("username", ""),
+            email=request.form.get("email", ""),
+        )
+
     if request.method == "POST":
         pw = request.form.get("password") or ""
         confirm = request.form.get("confirm") or ""
         if pw != confirm or len(pw) < 8:
-            return render_template(
-                "choose-password.html",
-                code=code,
-                error="Passwords do not match or too short (8 chars).",
-            )
+            return render_form("Passwords do not match or too short (8 chars).")
 
         # Fallback: generate strong password if checkbox ticked or blank
         if request.form.get("generate") or pw.strip() == "":
@@ -721,6 +784,33 @@ def password_prompt(code):
             pw = "".join(
                 secrets.choice(string.ascii_letters + string.digits) for _ in range(16)
             )
+
+        # Determine username and email for all account creations
+        if plex_user:
+            username = plex_user.username
+            email = plex_user.email
+        else:
+            # Plex details unavailable – validate the identity the form collected
+            import re
+
+            from app.forms.validators import (
+                USERNAME_MAX_LENGTH,
+                USERNAME_MIN_LENGTH,
+                USERNAME_PATTERN,
+            )
+
+            username = (request.form.get("username") or "").strip()
+            email = (request.form.get("email") or "").strip()
+
+            name_len = len(username)
+            name_ok = (
+                USERNAME_MIN_LENGTH <= name_len <= USERNAME_MAX_LENGTH
+                and re.match(USERNAME_PATTERN, username)
+            )
+            if not name_ok:
+                return render_form("Please enter a valid username.")
+            if not email or "@" not in email:
+                return render_form("Please enter a valid email address.")
 
         # Only one redemption of a limited invitation may make accounts.
         invited = cast(Any, invitation.servers)
@@ -737,12 +827,21 @@ def password_prompt(code):
                 409,
             )
         try:
-            return _create_remaining_accounts(code, invitation, plex_user, servers, pw)
+            return _create_remaining_accounts(
+                code,
+                invitation,
+                plex_user,
+                servers,
+                pw,
+                username=username,
+                email=email,
+                render_form=render_form,
+            )
         finally:
             release_invitation(invitation, server_ids, claim)
 
     # GET request – show form
-    return render_template("choose-password.html", code=code)
+    return render_form()
 
 
 # Proxied images are posters and artwork, which seldom change. A long browser

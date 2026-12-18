@@ -218,10 +218,16 @@
 </div>
 <script>
     function tableCopyLink(invite_code) {
-        const invitePath = {{ url_for('public.invite', code='INVITE_CODE') | tojson }}
+        const url = {{ (public_url or none)|tojson }} || window.location.origin;
+        let invitePath = {{ url_for('public.invite', code='INVITE_CODE') | tojson }}
             .replace('INVITE_CODE', encodeURIComponent(invite_code));
-        const url = window.location.origin + invitePath;
-        copyToClipboard(url, (success) => {
+        // The public URL can already end with the application root, and
+        // url_for() adds it too. Strip it once to avoid a doubled subpath.
+        const scriptRoot = {{ request.script_root | tojson }};
+        if (scriptRoot && url.endsWith(scriptRoot)) {
+            invitePath = invitePath.slice(scriptRoot.length);
+        }
+        copyToClipboard(url + invitePath, (success) => {
             if (!success) {
                 console.error("Copy failed for invite:", invite_code);
                 return;

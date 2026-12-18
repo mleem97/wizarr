@@ -63,12 +63,19 @@
     }
 
     function tableCopyLink(invite_code) {
-        const invitePath = {{ url_for('public.invite', code='INVITE_CODE') | tojson }}
+        var url = {{ (public_url or none)|tojson }} || window.location.origin;
+        var invitePath = {{ url_for('public.invite', code='INVITE_CODE') | tojson }}
             .replace('INVITE_CODE', encodeURIComponent(invite_code));
+        // The public URL can already end with the application root, and
+        // url_for() adds it too. Strip it once to avoid a doubled subpath.
+        var scriptRoot = {{ request.script_root | tojson }};
+        if (scriptRoot && url.endsWith(scriptRoot)) {
+            invitePath = invitePath.slice(scriptRoot.length);
+        }
         var icon = document.getElementById("icon_" + invite_code);
 
         // Copy the invite link using the fallback-enabled function
-        copyToClipboard(window.location.origin + invitePath, (success) => {
+        copyToClipboard(url + invitePath, (success) => {
             if (success) {
                 // Add class="text-green-500" to icon
                 icon.classList.add("text-green-500");

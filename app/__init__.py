@@ -37,6 +37,11 @@ def create_app(config_object=DevelopmentConfig):
     # Configure app to handle reverse proxy subpath
     app.config["PREFERRED_URL_SCHEME"] = os.getenv("PREFERRED_URL_SCHEME", "http")
 
+    # Audit trail of changes to people's accounts (the wizarr.audit logger)
+    from app.services import audit
+
+    audit.register()
+
     # Apply ProxyFix if configured
     if app.config.get("TRUST_PROXY_HEADERS"):
         app.wsgi_app = ProxyFix(
