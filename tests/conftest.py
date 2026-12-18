@@ -24,6 +24,10 @@ os.environ["no_proxy"] = "*"
 _TEST_DB_DIR = tempfile.mkdtemp(prefix="wizarr-tests-")
 atexit.register(shutil.rmtree, _TEST_DB_DIR, ignore_errors=True)
 
+# The SERVER_NAME the app was created with, before pytest-flask's live_server
+# rewrites it for the rest of the session (see _restore_server_name).
+_ORIGINAL_SERVER_NAME: str | None = None
+
 
 class TestConfig(BaseConfig):
     TESTING = True
@@ -42,6 +46,7 @@ class TestConfig(BaseConfig):
 
 @pytest.fixture(scope="session")
 def app():
+    global _ORIGINAL_SERVER_NAME
     # Clean up any existing test database files (including WAL files)
     for ext in ["", "-wal", "-shm"]:
         db_file = TestConfig._temp_db_path + ext
@@ -50,6 +55,7 @@ def app():
                 os.unlink(db_file)
 
     app = create_app(TestConfig)  # type: ignore
+    _ORIGINAL_SERVER_NAME = app.config.get("SERVER_NAME")
     with app.app_context():
         # Use the Alembic migrations, not db.create_all(), so that the test
         # schema is the same as in production.
@@ -95,6 +101,23 @@ def _upgrade():
 @pytest.fixture
 def client(app):
     return app.test_client()
+
+
+@pytest.fixture(autouse=True)
+def _restore_server_name(request):
+    """Undo the SERVER_NAME rewrite of pytest-flask's live_server.
+
+    ``live_server`` is session-scoped and sets ``app.config["SERVER_NAME"]``
+    to the live address. Its teardown restores the value only at the end of
+    the session - and, when SERVER_NAME was unset, restores the literal
+    "localhost.localdomain" instead of None. Every later test would then
+    file its session cookie under that domain (so ``client.get_cookie(
+    "session")`` misses) and build ``request.url_root`` links from it.
+    """
+    yield
+    if "app" not in request.fixturenames:
+        return
+    request.getfixturevalue("app").config["SERVER_NAME"] = _ORIGINAL_SERVER_NAME
 
 
 def _delete_test_data():
