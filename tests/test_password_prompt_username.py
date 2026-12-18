@@ -7,6 +7,7 @@ assigned by Plex at signup, so it is only a default - the invitee picks the fina
 
 from unittest.mock import patch
 
+from app.blueprints.public.routes import PLEX_JOIN_SESSION_KEY
 from app.models import Invitation, MediaServer, User
 
 
@@ -38,7 +39,7 @@ class UsernameCapturingClient:
         self.policies.append(policy)
 
 
-def _invite(session, code="PLEXUSER1", plex_username="plexh104"):
+def _invite(session, client, code="PLEXUSER1", plex_username="plexh104"):
     plex = MediaServer(
         name="Plex", server_type="plex", url="http://plex.local", api_key="plex-key"
     )
@@ -53,16 +54,24 @@ def _invite(session, code="PLEXUSER1", plex_username="plexh104"):
     session.add_all([plex, jellyfin, invitation])
     session.commit()
 
-    session.add(
-        User(
-            username=plex_username,
-            email="invitee@example.com",
-            token="plex-user-token",
-            code=code,
-            server_id=plex.id,
-        )
+    plex_user = User(
+        username=plex_username,
+        email="invitee@example.com",
+        token="plex-user-token",
+        code=code,
+        server_id=plex.id,
     )
+    session.add(plex_user)
     session.commit()
+
+    # The Plex step of the invite records this user in the browser session.
+    with client.session_transaction() as sess:
+        sess[PLEX_JOIN_SESSION_KEY] = {
+            "code": code,
+            "user_id": plex_user.id,
+            "username": plex_user.username,
+            "email": plex_user.email,
+        }
     return invitation
 
 
@@ -75,7 +84,7 @@ def _post(client, media_client, data):
 
 
 def test_invitee_can_pick_the_username_for_the_other_servers(client, session):
-    _invite(session)
+    _invite(session, client)
     media_client = UsernameCapturingClient()
 
     response = _post(
@@ -89,7 +98,7 @@ def test_invitee_can_pick_the_username_for_the_other_servers(client, session):
 
 
 def test_plex_username_stays_the_default_when_none_is_given(client, session):
-    _invite(session)
+    _invite(session, client)
     media_client = UsernameCapturingClient()
 
     response = _post(
@@ -101,7 +110,7 @@ def test_plex_username_stays_the_default_when_none_is_given(client, session):
 
 
 def test_username_with_spaces_is_rejected(client, session):
-    _invite(session)
+    _invite(session, client)
     media_client = UsernameCapturingClient()
 
     response = _post(
@@ -116,7 +125,7 @@ def test_username_with_spaces_is_rejected(client, session):
 
 
 def test_the_form_shows_the_default_username(client, session):
-    _invite(session)
+    _invite(session, client)
 
     response = client.get("/j/PLEXUSER1/password")
 
@@ -126,7 +135,7 @@ def test_the_form_shows_the_default_username(client, session):
 
 
 def test_username_already_taken_is_rejected_before_anything_is_created(client, session):
-    _invite(session)
+    _invite(session, client)
     media_client = UsernameCapturingClient(existing=["joey"])
 
     response = _post(
@@ -146,7 +155,7 @@ def test_an_existing_default_name_is_reported_too(client, session):
     That is exactly the silent failure this guards against - previously the
     create_user error was only logged and the invite still claimed success.
     """
-    _invite(session)
+    _invite(session, client)
     media_client = UsernameCapturingClient(existing=["plexh104"])
 
     response = _post(
