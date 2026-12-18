@@ -78,6 +78,28 @@ Make sure disabled buttons don't get the pointer cursor.
          dark:hover:bg-gray-700 dark:hover:text-white cursor-default;
 }
 
+/*
+  Markdown links as buttons: `[Text](url){.btn}` (documented in
+  docs/using-wizarr/customise-steps.md and used by bundled wizard steps).
+  The anchor lives inside `.prose`, so the selector must be more specific
+  than the typography plugin's own link styling.
+*/
+.btn,
+.prose a.btn {
+  @apply inline-flex items-center justify-center m-1 px-6 py-3 text-base font-medium
+         text-white bg-primary rounded-lg no-underline transition-colors duration-200;
+}
+
+.btn:hover,
+.prose a.btn:hover {
+  @apply bg-primary_hover text-white;
+}
+
+.btn:focus-visible,
+.prose a.btn:focus-visible {
+  @apply outline-none ring-4 ring-primary/30;
+}
+
 .tab-btn {
   @apply text-sm font-medium py-2 bg-gray-100 dark:bg-gray-700
          rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600
