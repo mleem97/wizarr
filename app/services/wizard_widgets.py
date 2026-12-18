@@ -333,7 +333,7 @@ class ButtonWidget(WizardWidget):
             return f'''
 <div class="flex justify-center w-full my-6">
 <div class="inline-flex">
-    <a href="{escaped_url}" class="inline-flex items-center px-6 py-3 text-base font-medium text-white bg-primary rounded-lg hover:bg-primary-hover focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary dark:focus:ring-primary-800 transition-colors duration-200" style="text-decoration: none;" target="_blank" rel="noopener noreferrer">
+    <a href="{escaped_url}" class="inline-flex items-center px-6 py-3 text-base font-medium text-white bg-primary rounded-lg hover:bg-primary_hover focus:ring-4 focus:ring-primary/30 dark:bg-primary dark:hover:bg-primary_hover dark:focus:ring-primary/30 transition-colors duration-200" style="text-decoration: none;" target="_blank" rel="noopener noreferrer">
         {escaped_text}
     </a>
 </div>
