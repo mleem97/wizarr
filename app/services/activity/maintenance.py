@@ -43,8 +43,13 @@ class ActivityMaintenanceService:
 
         The service deletes ``batch_size`` sessions (and their snapshots) per
         transaction, so that it holds the write lock for a short time only.
+        ``retention_days`` of ``0`` (or less) keeps the history forever.
         """
         if db is None:
+            return 0
+
+        if retention_days <= 0:
+            self.logger.info("Activity history retention is off; nothing deleted")
             return 0
 
         deleted_count = 0

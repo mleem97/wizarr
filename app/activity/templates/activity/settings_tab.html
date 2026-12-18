@@ -113,6 +113,38 @@
               </div>
             </div>
 
+            <!-- History Retention -->
+            <form method="POST"
+                  action="{{ url_for('activity.activity_settings') }}"
+                  hx-post="{{ url_for('activity.activity_settings') }}"
+                  hx-target="#tab-body"
+                  hx-swap="innerHTML"
+                  class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+              <input type="hidden" name="action" value="set_retention">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="flex-1">
+                  <label for="activity-retention-days" class="text-sm font-medium text-gray-900 dark:text-white">{{ _("History Retention (days)") }}</label>
+                  <p id="activity-retention-description" class="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                    {{ _("The daily cleanup deletes activity older than this. 0 keeps the history forever. Default: 90 days; ACTIVITY_HISTORY_KEEP_FOR sets it until a value is saved here.") }}
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input id="activity-retention-days"
+                         type="number"
+                         name="retention_days"
+                         min="0"
+                         step="1"
+                         value="{{ retention_days }}"
+                         aria-describedby="activity-retention-description"
+                         class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-24 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+                  <button type="submit"
+                          class="inline-flex items-center justify-center px-4 py-2 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg text-sm focus:ring-4 focus:ring-primary/20 transition-colors">
+                    {{ _("Save") }}
+                  </button>
+                </div>
+              </div>
+            </form>
+
             <!-- Delete Live Data -->
             <div class="bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

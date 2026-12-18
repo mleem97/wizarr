@@ -38,6 +38,10 @@ except ImportError:
 
 
 from app.activity.domain.models import ActivityQuery
+from app.activity.retention import (
+    get_activity_history_retention_days,
+    set_activity_history_retention_days,
+)
 from app.activity.tracking import (
     is_activity_tracking_enabled,
     set_activity_tracking_enabled,
@@ -134,6 +138,7 @@ def _render_activity_settings(
         template,
         status=status,
         media_servers=media_servers,
+        retention_days=get_activity_history_retention_days(),
         error=error,
         success=success,
         selected_server_id=selected_server_id,
@@ -643,6 +648,25 @@ def activity_settings():
                     ).format(state=state)
                 )
 
+            if action == "set_retention":
+                try:
+                    retention_days = int(request.form.get("retention_days", ""))
+                except (TypeError, ValueError):
+                    return _settings_action_response(
+                        error=_(
+                            "Enter a whole number of days (0 keeps the history forever)."
+                        )
+                    )
+
+                retention_days = set_activity_history_retention_days(retention_days)
+                if retention_days == 0:
+                    success = _("Activity history is now kept forever.")
+                else:
+                    success = _(
+                        "Activity history is now kept for {days} days."
+                    ).format(days=retention_days)
+                return _settings_action_response(success=success)
+
             if action == "restart_monitoring":
                 monitor = current_app.extensions.get("activity_monitor")
                 if monitor:
@@ -657,7 +681,22 @@ def activity_settings():
 
             if action == "cleanup_old_data":
                 activity_service = ActivityService()
-                retention_days = int(request.form.get("retention_days", 90))
+                raw_retention = request.form.get("retention_days")
+                if raw_retention in (None, ""):
+                    retention_days = get_activity_history_retention_days()
+                else:
+                    retention_days = int(raw_retention)
+
+                if retention_days <= 0:
+                    return jsonify(
+                        {
+                            "success": True,
+                            "message": _(
+                                "Activity history is kept forever; nothing was deleted."
+                            ),
+                        }
+                    )
+
                 deleted_count = activity_service.cleanup_old_activity(retention_days)
                 return jsonify(
                     {
