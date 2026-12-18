@@ -469,7 +469,10 @@ def test_failed_plex_step_releases_the_claim(client, session, fake_plex, monkeyp
 
     monkeypatch.setattr(plex_service, "_invite_user", refuse_share)
     failed = client.post("/join", data={"code": "MIXED10", "token": "token-alice"})
-    assert failed.status_code == 200
+    # Plex failed, but the other server can still be provisioned: the invitee
+    # is sent to the password step that collects the identity.
+    assert failed.status_code == 302
+    assert failed.headers["Location"] == "/j/MIXED10/password"
     assert _pair(invitation, "plex") == (False, None)
 
     monkeypatch.setattr(plex_service, "_invite_user", lambda *args: None)
