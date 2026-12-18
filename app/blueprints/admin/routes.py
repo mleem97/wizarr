@@ -3,7 +3,6 @@ import logging
 import math
 import os
 from collections import defaultdict
-from urllib.parse import urlparse
 
 from flask import (
     Blueprint,
@@ -37,6 +36,7 @@ from app.models import (
 )
 from app.services.expiry import get_expiring_this_week_users
 from app.services.identity_linking import link_user_accounts, primary_account
+from app.services.instance_url_resolver import resolve_base_url
 from app.services.invites import create_invite
 from app.services.media.service import (
     EMAIL_RE,
@@ -45,6 +45,7 @@ from app.services.media.service import (
     scan_libraries_for_server,
     upsert_scanned_libraries,
 )
+from app.services.public_url import get_public_url, public_link
 from app.services.update_check import (
     check_update_available,
     get_manifest_last_fetch,
@@ -198,15 +199,28 @@ def invite():
                 ldap_enabled=ldap_enabled,
             ), 400
 
-        current_url = request.headers.get("HX-Current-URL")
-        parsed_url = urlparse(current_url)
-        host_url = f"{parsed_url.scheme}://{parsed_url.netloc}"
+        host_url = resolve_base_url()
         link = f"{host_url}/j/{invite.code}"
+
+        email_warning = None
+        recipient_email = request.form.get("recipient_email", "").strip()
+        if recipient_email:
+            from app.services.email import EmailSendError, send_invite_email
+
+            try:
+                send_invite_email(recipient_email, link, invite.code)
+            except EmailSendError as exc:
+                email_warning = _(
+                    "Invitation created, but the email could not be sent: %(error)s",
+                    error=str(exc),
+                )
+                logging.warning("Invite email to %s failed: %s", recipient_email, exc)
 
         invitations = Invitation.query.order_by(Invitation.created.desc()).all()
         return render_template(
             "modals/invite.html",
             link=link,
+            email_warning=email_warning,
             invitations=invitations,
             server_type=server_type,
             allow_downloads=allow_downloads,
@@ -240,7 +254,9 @@ def invites():
     if not request.headers.get("HX-Request"):
         return redirect(url_for(".dashboard"))
     servers = MediaServer.query.order_by(MediaServer.name).all()
-    return render_template("admin/invites.html", servers=servers)
+    return render_template(
+        "admin/invites.html", servers=servers, public_url=get_public_url()
+    )
 
 
 @admin_bp.route("/invite/table", methods=["POST"])
@@ -464,6 +480,7 @@ def invite_table():
         total_pages=total_pages,
         start_index=offset + 1 if invites else 0,
         end_index=offset + len(invites),
+        public_url=get_public_url(),
     )
 
 
@@ -684,6 +701,7 @@ def user_detail(db_id: int):
                 )
             else:
                 user.expires = None
+            user.expiry_reminder_sent_at = None
 
         # Update notes only if present in form
         if "notes" in request.form:
@@ -966,8 +984,13 @@ def invite_scan_libraries():
 
         # Flush so the temporary changes are visible for listing
         db.session.flush()
+        # Only offer libraries the admin has enabled in the server's settings —
+        # disabled libraries are intentionally excluded from Wizarr entirely,
+        # not just unchecked by default.
         server_libs[server.id] = (
-            Library.query.filter_by(server_id=server.id).order_by(Library.name).all()
+            Library.query.filter_by(server_id=server.id, enabled=True)
+            .order_by(Library.name)
+            .all()
         )
 
     db.session.commit()
@@ -1179,7 +1202,7 @@ def reset_password_modal(user_id: int):
     if existing_token and existing_token.is_valid():
         # Token exists and is valid - show it
         reset_path = f"/reset/{existing_token.code}"
-        reset_url = request.url_root.rstrip("/") + reset_path
+        reset_url = public_link(reset_path, request.url_root)
         expires_at = existing_token.expires_at.strftime("%Y-%m-%d %H:%M UTC")
 
         return render_template(
@@ -1222,7 +1245,7 @@ def generate_reset_link(user_id: int):
 
         # Generate the full reset URL
         reset_path = f"/reset/{token.code}"
-        reset_url = request.url_root.rstrip("/") + reset_path
+        reset_url = public_link(reset_path, request.url_root)
 
         # Format expiry time
         expires_at = token.expires_at.strftime("%Y-%m-%d %H:%M UTC")
