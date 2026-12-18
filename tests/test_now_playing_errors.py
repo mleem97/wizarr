@@ -31,6 +31,7 @@ class _Response:
         self._payload = payload
         self.status_code = status_code
         self._invalid_json = invalid_json
+        self.headers = {}
 
     def raise_for_status(self):
         if self.status_code >= 400:
@@ -74,6 +75,7 @@ def _client(cls):
     client = cls.__new__(cls)
     client.url = "http://media.local"
     client.token = ADMIN_TOKEN
+    client.username = "admin"
     client.server_id = None
     return client
 

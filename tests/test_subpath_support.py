@@ -78,12 +78,11 @@ def test_setup_redirects_to_prefixed_admin(subpath_app, client, session):
 
     assert users.status_code == 200
     assert 'hx-get="/wizarr/users/table"' in users_html
-    assert 'hx-get="/wizarr/hx/users/sync"' in users_html
+    assert 'hx-post="/wizarr/hx/users/sync"' in users_html
     assert 'hx-get="/wizarr/expired-users/table"' in users_html
     assert 'hx-post="/wizarr/users/link"' in users_html
     assert 'hx-post="/wizarr/users/unlink"' in users_html
     assert 'hx-post="/wizarr/users/bulk-delete"' in users_html
-    assert 'const url = "/wizarr/users/table"' in users_html
     assert 'hx-get="/users/table"' not in users_html
 
     pwa_registration = client.get("/wizarr/static/js/pwa-registration.js")

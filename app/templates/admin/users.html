@@ -124,7 +124,7 @@
         <!-- Manual sync: always gets fresh data from the media servers -->
         <button type="button"
                 id="sync_users_btn"
-                hx-post="/hx/users/sync?force=1"
+                hx-post="{{ url_for('admin.sync_users', force=1) }}"
                 hx-include="#server_filter"
                 hx-swap="none"
                 hx-disabled-elt="this"
