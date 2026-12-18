@@ -41,16 +41,23 @@ class NavidromeClient(RestApiMixin):
     """
 
     @classmethod
-    def check_connection(cls, url: str, token: str) -> tuple[bool, str]:
+    def check_connection(
+        cls, url: str, token: str, username: str | None = None
+    ) -> tuple[bool, str]:
         from app.services.servers import check_navidrome
 
-        return check_navidrome(url, token)
+        if username is None:
+            return check_navidrome(url, token)
+        return check_navidrome(url, token, username=username)
 
     #: API prefix for Subsonic/OpenSubsonic endpoints
     API_PREFIX = "/rest"
 
     #: API prefix for Navidrome's native REST endpoints
     NATIVE_API_PREFIX = "/api"
+
+    #: Stable client identifier Navidrome expects on native API calls.
+    NATIVE_CLIENT_ID = "f2a3c48b-3d8f-4a71-9b6e-2c5d7f8a1043"
 
     #: Username used for admin API access. The Subsonic layer has always
     #: hardcoded ``u=admin`` with the configured API key as its password, so
@@ -67,9 +74,13 @@ class NavidromeClient(RestApiMixin):
         # Cached native-API bearer token (JWT from /auth/login)
         self._native_token: str | None = None
 
-        # Normalize URL
+        # Normalize URL and retain the per-server administrator username.
         if self.url:
             self.url = self.url.rstrip("/")
+        server_row = getattr(self, "server_row", None)
+        self.username = (
+            getattr(server_row, "server_username", None) or self.ADMIN_USERNAME
+        )
 
     def _generate_auth_params(self) -> dict[str, str]:
         """Generate authentication parameters for Subsonic API calls.
@@ -86,7 +97,7 @@ class NavidromeClient(RestApiMixin):
         token_hash = hashlib.md5((self.token + salt).encode()).hexdigest()  # noqa: S324  # Required by Subsonic API specification
 
         return {
-            "u": "admin",  # Default username for API access
+            "u": getattr(self, "username", None) or "admin",
             "t": token_hash,
             "s": salt,
             "v": "1.16.1",  # Supported API version
@@ -126,9 +137,10 @@ class NavidromeClient(RestApiMixin):
 
         response = self.post(
             "/auth/login",
-            json={"username": self.ADMIN_USERNAME, "password": self.token},
+            json={"username": self.username, "password": self.token},
             headers={"Content-Type": "application/json"},
         )
+        response.raise_for_status()
         token = response.json().get("token")
         if not isinstance(token, str) or not token:
             raise ValueError("Navidrome login did not return a token")
@@ -146,7 +158,8 @@ class NavidromeClient(RestApiMixin):
         for attempt in range(2):
             token = getattr(self, "_native_token", None) or self._native_login()
             headers = {
-                "x-nd-authorization": f"Bearer {token}",
+                "X-ND-Authorization": f"Bearer {token}",
+                "X-ND-Client-Unique-Id": self.NATIVE_CLIENT_ID,
                 "Accept": "application/json",
                 "Content-Type": "application/json",
             }
@@ -164,6 +177,9 @@ class NavidromeClient(RestApiMixin):
                     self._native_token = None
                     continue
                 raise
+            refreshed = response.headers.get("X-ND-Authorization")
+            if refreshed:
+                self._native_token = refreshed.removeprefix("Bearer ").strip()
             try:
                 return response.json()
             except ValueError:
@@ -446,7 +462,7 @@ class NavidromeClient(RestApiMixin):
             payload = {
                 "userName": username,
                 "name": username,
-                "email": email,
+                "email": email or "",
                 "password": password,
                 "isAdmin": is_admin,
             }
@@ -482,6 +498,8 @@ class NavidromeClient(RestApiMixin):
                 body["email"] = payload["email"]
             if "is_admin" in payload:
                 body["isAdmin"] = bool(payload["is_admin"])
+            if "name" in payload:
+                body["name"] = payload["name"]
             if payload.get("password"):
                 body["password"] = payload["password"]
 

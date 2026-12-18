@@ -1,5 +1,8 @@
+import hashlib
 import logging
+import random
 import re
+import string
 
 from flask_babel import _
 from plexapi.exceptions import PlexApiException
@@ -246,7 +249,9 @@ def check_kavita(url: str, token: str) -> tuple[bool, str]:
         return handle_connection_error(e, _("Kavita"))
 
 
-def check_navidrome(url: str, token: str) -> tuple[bool, str]:
+def check_navidrome(
+    url: str, token: str, username: str | None = None
+) -> tuple[bool, str]:
     """Quick connectivity check for a Navidrome instance.
 
     We perform a lightweight request to the ``/rest/ping`` endpoint which is
@@ -254,13 +259,9 @@ def check_navidrome(url: str, token: str) -> tuple[bool, str]:
     When *token* (password) is provided, we authenticate using the salted hash method.
     """
     try:
-        import hashlib
-        import random
-        import string
-
         # Build Subsonic API authentication parameters
         params = {
-            "u": "admin",  # Default username for API access
+            "u": username.strip() if username and username.strip() else "admin",
             "v": "1.16.1",  # Supported API version
             "c": "wizarr",  # Client identifier
             "f": "json",  # Response format
@@ -272,6 +273,7 @@ def check_navidrome(url: str, token: str) -> tuple[bool, str]:
 
             # The Subsonic token is md5(password + salt). Navidrome accepts no
             # other hash and answers error 40 for any password if it gets one.
+            # Keep this in sync with NavidromeClient._generate_auth_params().
             token_hash = hashlib.md5((token + salt).encode()).hexdigest()  # noqa: S324  # Required by Subsonic API specification
 
             params.update(
@@ -301,8 +303,6 @@ def check_navidrome(url: str, token: str) -> tuple[bool, str]:
         return True, ""
     except Exception as e:
         return handle_connection_error(e, _("Navidrome"))
-
-
 def check_drop(url: str, token: str) -> tuple[bool, str]:
     """Quick connectivity check for a Drop instance.
 
