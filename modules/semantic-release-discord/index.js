@@ -23,7 +23,15 @@ const success = (pluginConfig, context) => {
     const url = `https://github.com/wizarrrrr/wizarr/releases/tag/${version}`;
 
     const parseNotes = (markdownText) => {
-        const headerIndex = markdownText.search(/#+\s/);
+        // Erste Markdown-Ueberschrift linear suchen (kein ReDoS-anfaelliges Regex)
+        let headerIndex = -1;
+        for (let i = 0; i < markdownText.length; i++) {
+            if (markdownText[i] !== '#') continue;
+            let j = i;
+            while (markdownText[j] === '#') j++;
+            if (markdownText[j] && /\s/.test(markdownText[j])) { headerIndex = i; break; }
+            i = j - 1;
+        }
         // Alles vor der ersten Ueberschrift abschneiden (ohne ReDoS-anfaelliges Regex)
         const firstHeader = markdownText.indexOf('##');
         if (firstHeader > 0) {
