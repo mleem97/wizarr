@@ -24,6 +24,7 @@ down_revision = (
     "20261201_admin_session_token",
     "a1c2d3e4f5a6",
     "20261022_navidrome_admin_username",
+    "20260713_emby_connect",
 )
 branch_labels = None
 depends_on = None
