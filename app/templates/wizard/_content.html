@@ -10,6 +10,21 @@
   <div class="prose prose-slate dark:prose-invert text-gray-800 dark:text-gray-200 max-w-none prose-sm md:prose-base">
     {{ body_html|safe }}
   </div>
+  {% if login_accounts and idx == max_idx %}
+    <div class="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm dark:border-gray-700 dark:bg-gray-800">
+      <p class="mb-2 font-semibold text-gray-900 dark:text-white">{{ _("Your login details") }}</p>
+      <ul class="space-y-1 text-gray-600 dark:text-gray-300">
+        {% for account in login_accounts %}
+          <li>
+            {{ account.server }}: <span class="font-mono font-semibold text-gray-900 dark:text-white">{{ account.username }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+        {{ _("Sign in with this username, not your email address.") }}
+      </p>
+    </div>
+  {% endif %}
   {% if server_url and idx == max_idx %}
     <div class="mt-6 flex justify-center">
       <a href="{{ external_url or server_url }}"

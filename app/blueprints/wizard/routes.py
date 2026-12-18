@@ -108,15 +108,18 @@ def _get_server_context(server_type: str) -> dict[str, str | None]:
     # Priority: 1) From invitation servers, 2) First server of this type
 
     server = None
+    invitation = None
 
     # 1️⃣ Check if we have an invitation with specific servers
     inv_code = session.get("wizard_access")
     if inv_code:
-        inv = Invitation.query.filter_by(code=inv_code).first()
-        if inv and inv.servers:
+        invitation = Invitation.query.filter(
+            db.func.lower(Invitation.code) == inv_code.lower()
+        ).first()
+        if invitation and invitation.servers:
             # Find the server of the requested type
             server = next(
-                (s for s in inv.servers if s.server_type == server_type), None
+                (s for s in invitation.servers if s.server_type == server_type), None
             )
 
     # 2️⃣ Fallback to first server of this type
@@ -141,7 +144,67 @@ def _get_server_context(server_type: str) -> dict[str, str | None]:
         context["server_name"] = ""
         context["server_type"] = server_type
 
+    # The name the invitee has to type at the media server's login. Jellyfin
+    # and Emby do not accept the email address there.
+    context["username"] = ""
+    if (
+        server is not None
+        and invitation is not None
+        and server.server_type == server_type
+    ):
+        user = (
+            User.query.filter(
+                User.server_id == server.id,
+                db.func.lower(User.code) == invitation.code.lower(),
+            )
+            .order_by(User.id.desc())
+            .first()
+        )
+        if user is not None:
+            context["username"] = user.username or ""
+
     return context
+
+
+def _login_accounts(code: str | None = None) -> list[dict[str, str]]:
+    """The accounts an invitation made, as server name and login name.
+
+    The invitee has to type the username at the media server's login, and the
+    email address does not work there. Repeat it here, after the accounts
+    exist: the password step is the only place it was shown before.
+    """
+    code = code or session.get("wizard_access") or InviteCodeManager.get_invite_code()
+    if not code:
+        return []
+
+    invitation = Invitation.query.filter(
+        db.func.lower(Invitation.code) == code.lower()
+    ).first()
+    if invitation is None:
+        return []
+
+    servers = list(invitation.servers) or (
+        [invitation.server] if invitation.server else []
+    )
+    plex_ids = {s.id for s in servers if s.server_type == "plex"}
+    accounts: list[dict[str, str]] = []
+    seen: set[int] = set()
+    # Newest first: on an unlimited invite, the rows of the last redemption
+    # belong to the invitee who is finishing the wizard now.
+    users = (
+        User.query.filter(db.func.lower(User.code) == code.lower())
+        .order_by(User.id.desc())
+        .all()
+    )
+    for user in users:
+        server = user.server
+        if server is None or server.id in plex_ids or server.id in seen:
+            continue
+        seen.add(server.id)
+        accounts.append(
+            {"server": server.name or server.server_type, "username": user.username}
+        )
+    return accounts
 
 
 def _settings() -> dict[str, str | None]:
@@ -472,6 +535,7 @@ def _serve_wizard(
         server_url=server_ctx.get("server_url", ""),
         external_url=server_ctx.get("external_url", ""),
         server_name=server_ctx.get("server_name", ""),
+        login_accounts=_login_accounts(),
         gate_locked=gate_locked,
     )
 
@@ -1443,6 +1507,7 @@ def combo(category: str, idx: int = 0):
         server_url=server_ctx.get("server_url", ""),
         external_url=server_ctx.get("external_url", ""),
         server_name=server_ctx.get("server_name", ""),
+        login_accounts=_login_accounts(),
         gate_locked=gate_locked,
     )
 
@@ -1672,6 +1737,7 @@ def bundle_view(idx: int):
         server_url=server_ctx.get("server_url", ""),
         external_url=server_ctx.get("external_url", ""),
         server_name=server_ctx.get("server_name", ""),
+        login_accounts=_login_accounts(),
         gate_locked=gate_locked,
     )
 
@@ -1844,6 +1910,7 @@ def bundle_preview(bundle_id: int, idx: int):
         server_url=server_ctx.get("server_url", ""),
         external_url=server_ctx.get("external_url", ""),
         server_name=server_ctx.get("server_name", ""),
+        login_accounts=_login_accounts(),
         gate_locked=gate_locked,
     )
 
