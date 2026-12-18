@@ -66,6 +66,22 @@ def _invite(session, code="PLEXUSER1", plex_username="plexh104"):
     return invitation
 
 
+def _record_plex_sign_in(client, code="PLEXUSER1"):
+    """Put the session in the state that the Plex step (/join) leaves."""
+    user = (
+        User.query.join(MediaServer)
+        .filter(User.code == code, MediaServer.server_type == "plex")
+        .one()
+    )
+    with client.session_transaction() as sess:
+        sess["invite_plex_user"] = {
+            "code": code,
+            "user_id": user.id,
+            "username": user.username,
+            "email": user.email,
+        }
+
+
 def _post(client, media_client, data):
     with patch(
         "app.services.media.service.get_client_for_media_server",
@@ -76,6 +92,7 @@ def _post(client, media_client, data):
 
 def test_invitee_can_pick_the_username_for_the_other_servers(client, session):
     _invite(session)
+    _record_plex_sign_in(client)
     media_client = UsernameCapturingClient()
 
     response = _post(
@@ -90,6 +107,7 @@ def test_invitee_can_pick_the_username_for_the_other_servers(client, session):
 
 def test_plex_username_stays_the_default_when_none_is_given(client, session):
     _invite(session)
+    _record_plex_sign_in(client)
     media_client = UsernameCapturingClient()
 
     response = _post(
@@ -102,6 +120,7 @@ def test_plex_username_stays_the_default_when_none_is_given(client, session):
 
 def test_username_with_spaces_is_rejected(client, session):
     _invite(session)
+    _record_plex_sign_in(client)
     media_client = UsernameCapturingClient()
 
     response = _post(
@@ -117,6 +136,7 @@ def test_username_with_spaces_is_rejected(client, session):
 
 def test_the_form_shows_the_default_username(client, session):
     _invite(session)
+    _record_plex_sign_in(client)
 
     response = client.get("/j/PLEXUSER1/password")
 
@@ -127,6 +147,7 @@ def test_the_form_shows_the_default_username(client, session):
 
 def test_username_already_taken_is_rejected_before_anything_is_created(client, session):
     _invite(session)
+    _record_plex_sign_in(client)
     media_client = UsernameCapturingClient(existing=["joey"])
 
     response = _post(
@@ -147,6 +168,7 @@ def test_an_existing_default_name_is_reported_too(client, session):
     create_user error was only logged and the invite still claimed success.
     """
     _invite(session)
+    _record_plex_sign_in(client)
     media_client = UsernameCapturingClient(existing=["plexh104"])
 
     response = _post(
