@@ -83,6 +83,21 @@ RUN mkdir -p /.cache
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
 
+# OCI metadata for the published image. This stage is based on the uv image,
+# which ships its own org.opencontainers.image labels (title "uv", its source
+# URL, version and so on). Labels are inherited, so set every one of them here
+# to replace uv's values. CI can pass VCS_REF and BUILD_DATE at build time.
+ARG VCS_REF=""
+ARG BUILD_DATE=""
+LABEL org.opencontainers.image.title="Wizarr" \
+      org.opencontainers.image.description="Automatic user invitation and management for media servers" \
+      org.opencontainers.image.url="https://github.com/wizarrrr/wizarr" \
+      org.opencontainers.image.source="https://github.com/wizarrrr/wizarr" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.revision="${VCS_REF}" \
+      org.opencontainers.image.created="${BUILD_DATE}"
+
 # Set Flask environment to production
 ENV FLASK_ENV=production
 
