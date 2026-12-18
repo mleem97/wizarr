@@ -136,7 +136,7 @@
               For the best experience, please open this page in your default browser
             </p>
             <a
-              href="${link}"
+              data-escape-link
               target="_blank"
               class="inline-flex items-center px-4 py-2 text-sm font-medium text-blue-600 bg-white rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300"
             >
@@ -184,6 +184,12 @@
     }
 
     banner.innerHTML = bannerContent;
+
+    // The link is set via the DOM, so a crafted URL cannot break out of the
+    // href attribute (the string comes from the current location).
+    banner.querySelectorAll('a[data-escape-link]').forEach((a) => {
+      a.setAttribute('href', link);
+    });
 
     // Add animation styles
     const style = document.createElement('style');

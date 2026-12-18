@@ -24,9 +24,13 @@ const success = (pluginConfig, context) => {
 
     const parseNotes = (markdownText) => {
         const headerIndex = markdownText.search(/#+\s/);
-        markdownText = markdownText.replace(/.*?##/s, '##');
-        markdownText = markdownText.substring(headerIndex);
-        markdownText = markdownText.replace(/^\s*\n/gm, '');
+        // Alles vor der ersten Ueberschrift abschneiden (ohne ReDoS-anfaelliges Regex)
+        const firstHeader = markdownText.indexOf('##');
+        if (firstHeader > 0) {
+            markdownText = markdownText.substring(firstHeader);
+        }
+        markdownText = markdownText.substring(Math.max(headerIndex, 0));
+        markdownText = markdownText.replace(/^[ \t]*\r?\n/gm, '');
         markdownText = markdownText.replace(/^(#+)\s*(.*?)\s*$/gm, '*$2*');
         return markdownText;
     }

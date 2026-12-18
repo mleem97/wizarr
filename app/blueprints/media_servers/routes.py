@@ -384,10 +384,10 @@ def get_server_statistics(server_id):
 
         return jsonify(stats)
 
-    except Exception as e:
+    except Exception:
         return jsonify(
             {
-                "error": f"Failed to get statistics: {e!s}",
+                "error": "Failed to get statistics",
                 "server_name": server.name,
                 "server_type": server.server_type,
                 "server_id": server.id,
@@ -421,10 +421,10 @@ def get_server_health(server_id):
 
         return jsonify(stats)
 
-    except Exception as e:
+    except Exception:
         return jsonify(
             {
-                "error": f"Failed to get health statistics: {e!s}",
+                "error": "Failed to get health statistics",
                 "server_name": server.name,
                 "server_type": server.server_type,
                 "server_id": server.id,
@@ -468,9 +468,9 @@ def get_all_statistics():
                     "server_type": server_data["server_type"],
                     "server_id": server_data["id"],
                 }
-        except Exception as e:
+        except Exception:
             all_stats[server_data["id"]] = {
-                "error": f"Failed to get statistics: {e!s}",
+                "error": "Failed to get statistics",
                 "server_name": server_data["name"],
                 "server_type": server_data["server_type"],
                 "server_id": server_data["id"],
@@ -515,9 +515,9 @@ def get_statistics_by_type(server_type):
                     "server_type": server_data["server_type"],
                     "server_id": server_data["id"],
                 }
-        except Exception as e:
+        except Exception:
             type_stats[server_data["id"]] = {
-                "error": f"Failed to get statistics: {e!s}",
+                "error": "Failed to get statistics",
                 "server_name": server_data["name"],
                 "server_type": server_data["server_type"],
                 "server_id": server_data["id"],

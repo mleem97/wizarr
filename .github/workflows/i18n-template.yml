@@ -1,5 +1,8 @@
 # .github/workflows/i18n-template.yml
 name: refresh-pot
+
+permissions:
+  contents: write
 on:
   schedule:
     - cron: '13 03 * * *'   # once a night

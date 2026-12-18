@@ -253,7 +253,16 @@ def _steps(server: str, _cfg: dict, category: str = "post_invite"):
     # ─── 2) Fallback to bundled markdown files ─────────────────────────────
     # Legacy markdown files are always treated as post_invite only
     if category == "post_invite":
-        files = sorted((BASE_DIR / server).glob("*.md"))
+        from werkzeug.utils import secure_filename
+
+        base = BASE_DIR.resolve()
+        server_dir = (base / secure_filename(server)).resolve()
+        if server_dir != base and base not in server_dir.parents:
+            current_app.logger.warning(
+                "Refusing wizard step path outside %s: %r", base, server
+            )
+            return []
+        files = sorted(server_dir.glob("*.md"))
         return [frontmatter.load(str(f)) for f in files]
 
     # No pre_invite steps in legacy files
