@@ -330,6 +330,23 @@ def list_users_for_server(server: MediaServer):
     return users
 
 
+def _delete_orphaned_identity(identity_id: int | None) -> None:
+    """Delete the Identity row once its last account is gone.
+
+    The unlink route already does this for accounts it detaches. Deleting a
+    user or removing it from one server leaves the Identity behind otherwise:
+    invisible in the UI, kept in the database for good, with its nickname.
+    """
+    if identity_id is None:
+        return
+    # The query flushes the pending account delete, so it already counts.
+    if User.query.filter_by(identity_id=identity_id).count():
+        return
+    identity = db.session.get(Identity, identity_id)
+    if identity is not None:
+        db.session.delete(identity)
+
+
 def delete_user(
     db_id: int,
     *,
@@ -358,6 +375,7 @@ def delete_user(
     user_username = user.username
     user_email = user.email
     user_expires = user.expires
+    identity_id = user.identity_id
     server_name = user.server.name if user.server else None
 
     # Delete from the media server first, so a required delete that fails
@@ -414,6 +432,7 @@ def delete_user(
 
     # Delete the user - SQLite handles all foreign key cascades automatically
     db.session.delete(user)
+    _delete_orphaned_identity(identity_id)
     if commit:
         db.session.commit()
     else:
@@ -482,6 +501,7 @@ def remove_user_from_server(
     user_username = user.username
     user_email = user.email
     user_expires = user.expires
+    identity_id = user.identity_id
     server_name = server.name
 
     # Remove from remote media server
@@ -519,6 +539,7 @@ def remove_user_from_server(
         _delete_from_companion_apps(user)
 
     db.session.delete(user)
+    _delete_orphaned_identity(identity_id)
     db.session.commit()
 
     server_for_email = SimpleNamespace(name=server_name)
