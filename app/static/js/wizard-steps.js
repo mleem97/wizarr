@@ -27,6 +27,10 @@ function showToast(message, type = 'info') {
 }
 
 function attachSortableLists(root = document) {
+  // Only the wizard editor pages load Sortable.js. The public wizard pages
+  // use this file only for the interaction gating below.
+  if (typeof Sortable === 'undefined') return;
+
   root.querySelectorAll('.wizard-steps, .bundle-steps').forEach(container => {
     if (container.dataset.sortableAttached) return;
 
@@ -330,7 +334,8 @@ function attachInteractionGating(root = document) {
   function enableAllButtons() {
     nextButtons.forEach(next => {
       // Restore HTMX capability first
-      if (next.dataset.savedHxGet != null) {
+      const restoredHxGet = next.dataset.savedHxGet != null;
+      if (restoredHxGet) {
         next.setAttribute('hx-get', next.dataset.savedHxGet);
         delete next.dataset.savedHxGet;
       }
@@ -351,6 +356,13 @@ function attachInteractionGating(root = document) {
         next.removeEventListener('keydown', next._keyBlocker, true);
         delete next._keyBlocker;
       }
+
+      // htmx loads with "defer". On a full page load, htmx processes the
+      // button after the gating removed hx-get, so htmx did not bind it.
+      // Process the button again, so that htmx reads the restored hx-get.
+      if (restoredHxGet && window.htmx) {
+        htmx.process(next);
+      }
     });
 
     // Remove content listener
@@ -364,8 +376,11 @@ function attachInteractionGating(root = document) {
   // Single interaction handler for the content area
   function handler(ev) {
     const t = ev.target;
-    if (!t) return;
-    if (t.closest && t.closest('a,button') !== null) enableAllButtons();
+    if (!t || !t.closest) return;
+    // Opt-out rather than opt-in: every existing step relies on any link or
+    // button unlocking Next, so only marked controls are excluded.
+    if (t.closest('[data-wizard-no-unlock]')) return;
+    if (t.closest('a,button') !== null) enableAllButtons();
   }
 
   // Listen for any click within the content that bubbles/captures from links/buttons
@@ -374,7 +389,16 @@ function attachInteractionGating(root = document) {
     content.addEventListener('click', handler, true);
     content._interactionHandler = handler; // Store for cleanup
   }
+
+  window.unlockWizardNavButtons = enableAllButtons;
 }
+
+// Fired by the api-check endpoint (HX-Trigger) the moment a gate passes.
+document.body.addEventListener('wizard:gate-passed', () => {
+  if (typeof window.unlockWizardNavButtons === 'function') {
+    window.unlockWizardNavButtons();
+  }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   attachSortableLists();

@@ -13,7 +13,8 @@ const assets = [
     { src: 'node_modules/flowbite/dist/flowbite.min.js', dest: 'js/vendor/flowbite.min.js' },
     { src: 'node_modules/htmx.org/dist/htmx.min.js', dest: 'js/vendor/htmx.min.js' },
     { src: 'node_modules/htmx-ext-preload/dist/preload.min.js', dest: 'js/vendor/htmx-preload.min.js' },
-    { src: 'node_modules/animate.css/animate.min.css', dest: 'css/vendor/animate.min.css' },
+    { src: 'node_modules/animejs/dist/bundles/anime.umd.min.js', dest: 'js/vendor/anime.min.js' },
+    // Only user-plex-login.html uses bowser (Plex OAuth headers).
     { src: 'node_modules/bowser/bundled.js', dest: 'js/vendor/bowser.min.js' },
     { src: 'node_modules/inapp-spy/dist/index.global.js', dest: 'js/vendor/inapp-spy.min.js' }
 ];
@@ -43,7 +44,15 @@ assets.forEach(asset => {
     }
 
     try {
-        fs.copyFileSync(srcPath, destPath);
+        if (destPath.endsWith('.js')) {
+            // Some packages end with a sourceMappingURL comment, but the .map
+            // file is not copied. The comment only makes the browser request
+            // a map that does not exist.
+            const code = fs.readFileSync(srcPath, 'utf8');
+            fs.writeFileSync(destPath, code.replace(/\n?\/\/# sourceMappingURL=\S+\s*$/, '\n'));
+        } else {
+            fs.copyFileSync(srcPath, destPath);
+        }
         console.log(`✓ Copied ${asset.src} -> ${asset.dest}`);
     } catch (err) {
         console.error(`❌ Failed to copy ${asset.src}:`, err);

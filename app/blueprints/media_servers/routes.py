@@ -1,4 +1,5 @@
 import base64
+import logging
 
 from flask import (
     Blueprint,
@@ -28,47 +29,57 @@ from app.models import (
     invitation_servers,
     invitation_users,
 )
-from app.services.media.service import list_users_for_server, scan_libraries_for_server
-from app.services.servers import (
-    check_audiobookshelf,
-    check_drop,
-    check_emby,
-    check_jellyfin,
-    check_kavita,
-    check_komga,
-    check_navidrome,
-    check_plex,
-    check_romm,
+from app.services.media.service import (
+    HEALTH_TIMEOUT,
+    check_server_connection,
+    get_all_server_health,
+    invalidate_server_caches,
+    list_users_for_server,
+    scan_libraries_for_server,
+    server_type_choices,
+    upsert_scanned_libraries,
 )
 
 media_servers_bp = Blueprint("media_servers", __name__, url_prefix="/settings/servers")
 
 
+def _parse_max_active_sessions(data: dict) -> int | None:
+    value = data.get("max_active_sessions")
+    return int(value.strip()) if value and str(value).strip().isdigit() else None
+
+
 def _check_connection(data: dict):
-    stype = data["server_type"]
-    if stype == "plex":
-        return check_plex(data["server_url"], data["api_key"])
-    if stype == "emby":
-        return check_emby(data["server_url"], data["api_key"])
-    if stype == "audiobookshelf":
-        return check_audiobookshelf(data["server_url"], data["api_key"])
-    if stype == "drop":
-        return check_drop(data["server_url"], data["api_key"])
-    if stype == "romm":
+    if data["server_type"] == "romm":
         username = data.get("server_username", "").strip()
         password = data.get("server_password", "").strip()
         if username and password:
             data["api_key"] = base64.b64encode(
                 f"{username}:{password}".encode()
             ).decode()
-        return check_romm(data["server_url"], data["api_key"])
-    if stype == "komga":
-        return check_komga(data["server_url"], data["api_key"])
-    if stype == "kavita":
-        return check_kavita(data["server_url"], data["api_key"])
-    if stype == "navidrome":
-        return check_navidrome(data["server_url"], data["api_key"])
-    return check_jellyfin(data["server_url"], data["api_key"])
+    if data["server_type"] == "navidrome":
+        return check_server_connection(
+            data["server_type"],
+            data["server_url"],
+            data.get("api_key") or "",
+            username=data.get("navidrome_username") or data.get("server_username"),
+        )
+    return check_server_connection(
+        data["server_type"], data["server_url"], data.get("api_key") or ""
+    )
+
+
+def _typed_values() -> dict[str, str]:
+    """Return the server form values that the admin typed, without the password.
+
+    A server modal that renders again after a failed connection test shows
+    these values, so that the admin does not have to type them again.
+    """
+    values = request.form.to_dict()
+    values.pop("server_password", None)
+    # API keys can be credentials too (Navidrome uses its admin password here).
+    # Never echo credentials back into HTML after a failed connection check.
+    values.pop("api_key", None)
+    return values
 
 
 @media_servers_bp.route("", methods=["GET"])  # list all
@@ -99,7 +110,12 @@ def create_server():
         if not ok:
             # Re-render modal with error
             resp = make_response(
-                render_template("modals/create-server.html", error=error_msg)
+                render_template(
+                    "modals/create-server.html",
+                    error=error_msg,
+                    values=_typed_values(),
+                    server_types=server_type_choices(),
+                )
             )
             resp.headers["HX-Retarget"] = "#create-server-modal"
             return resp
@@ -108,10 +124,21 @@ def create_server():
         server.server_type = data["server_type"]
         server.url = data["server_url"]
         server.api_key = data.get("api_key")
+        server.server_username = (
+            data.get("navidrome_username", "").strip() or "admin"
+            if data["server_type"] == "navidrome"
+            else None
+        )
         server.external_url = data.get("external_url")
         # Universal options (work for all server types)
         server.allow_downloads = bool(data.get("allow_downloads"))
         server.allow_live_tv = bool(data.get("allow_live_tv"))
+        server.hide_users_from_login = bool(data.get("hide_users_from_login"))
+        server.max_active_sessions = _parse_max_active_sessions(data)
+        server.allow_mobile_uploads = bool(data.get("allow_mobile_uploads"))
+        server.emby_connect_onboarding = data.get("server_type") == "emby" and bool(
+            data.get("emby_connect_onboarding")
+        )
         server.verified = True
         db.session.add(server)
         db.session.commit()
@@ -133,6 +160,10 @@ def create_server():
                     db.session.add(lib)
             db.session.commit()
 
+        # A new server can reuse the id of a deleted one. Forget any state
+        # that is kept for that id.
+        invalidate_server_caches(server.id)
+
         # Automatically sync users from the newly added server
         try:
             list_users_for_server(server)
@@ -144,7 +175,9 @@ def create_server():
 
         return redirect(url_for("media_servers.list_servers"))
     # GET
-    return render_template("modals/create-server.html", error="")
+    return render_template(
+        "modals/create-server.html", error="", server_types=server_type_choices()
+    )
 
 
 @media_servers_bp.post("/<int:server_id>/scan-libraries")
@@ -152,61 +185,23 @@ def create_server():
 def scan_server_libraries(server_id):
     server = MediaServer.query.get_or_404(server_id)
     try:
-        items = scan_libraries_for_server(server)
+        items, authoritative = scan_libraries_for_server(server)
     except Exception as exc:
-        error_message = str(exc) if str(exc) else "Library scan failed"
-        flash(f"Library scan failed: {exc}", "error")
+        # The error text can contain text from the upstream reply, so it goes
+        # to the log only.
+        logging.warning("Library scan failed for server %s: %s", server.id, exc)
+        error_message = "Library scan failed. Check the server URL and API key."
+        flash(error_message, "error")
         return (
             f"<div class='text-red-500 p-3 border border-red-300 rounded-lg bg-red-50 dark:bg-red-900 dark:border-red-700'><strong>Error:</strong> {error_message}</div>",
             500,
         )
 
-    # items may be dict or list[str]
-    pairs = (
-        items.items() if isinstance(items, dict) else [(name, name) for name in items]
-    )
-
-    # Upsert libraries: update existing rows, insert new ones, and preserve invite associations.
-    from app.models import invite_libraries
-
-    # Load existing libraries for this server keyed by external_id
-    existing_libs = {
-        lib.external_id: lib
-        for lib in Library.query.filter_by(server_id=server.id).all()
-    }
-
-    incoming_ids: set[str] = set()
-    for fid, name in pairs:
-        fid_key = str(fid)
-        incoming_ids.add(fid_key)
-        if fid_key in existing_libs:
-            # Update existing row (preserve primary key so invites keep referencing it)
-            lib = existing_libs[fid_key]
-            lib.name = name
-            lib.enabled = True
-        else:
-            # New library - insert
-            lib = Library(
-                external_id=fid,
-                name=name,
-                server_id=server.id,
-                enabled=True,
-            )
-            db.session.add(lib)
-
-    # Handle libraries that used to exist but weren't returned by the server
-    for ext, lib in existing_libs.items():
-        if str(ext) not in incoming_ids:
-            # If this library is referenced by any invitation, disable it to preserve associations
-            referenced = db.session.execute(
-                invite_libraries.select().where(invite_libraries.c.library_id == lib.id)
-            ).first()
-            if referenced:
-                lib.enabled = False
-            else:
-                # Safe to remove since no invites reference it
-                db.session.delete(lib)
-
+    # Upsert scanned libraries, preserving each row's enabled flag and invite
+    # associations. `enabled` is the admin's saved selection and this scan runs
+    # when the edit form OPENS, so resetting it would wipe the checkboxes being
+    # rendered.
+    upsert_scanned_libraries(server, items, authoritative=authoritative)
     db.session.commit()
 
     # Render checkboxes partial (reuse existing partials)
@@ -229,11 +224,25 @@ def edit_server(server_id):
                     f"{username}:{password}".encode()
                 ).decode()
 
+        # Navidrome's password field is intentionally blank in the edit form.
+        # Reuse the saved credential when editing an existing Navidrome server
+        # without changing its password.
+        if (
+            data.get("server_type") == "navidrome"
+            and server.server_type == "navidrome"
+            and not data.get("api_key")
+        ):
+            data["api_key"] = server.api_key or ""
+
         ok, error_msg = _check_connection(data)
         if not ok:
             resp = make_response(
                 render_template(
-                    "modals/edit-server.html", server=server, error=error_msg
+                    "modals/edit-server.html",
+                    server=server,
+                    error=error_msg,
+                    values=_typed_values(),
+                    server_types=server_type_choices(server.server_type),
                 )
             )
             resp.headers["HX-Retarget"] = "#create-server-modal"
@@ -242,19 +251,38 @@ def edit_server(server_id):
         server.server_type = data["server_type"]
         server.url = data["server_url"]
         server.api_key = data.get("api_key")
+        server.server_username = (
+            data.get("navidrome_username", "").strip() or "admin"
+            if data["server_type"] == "navidrome"
+            else None
+        )
         server.external_url = data.get("external_url")
         # Universal options (work for all server types)
         server.allow_downloads = bool(data.get("allow_downloads"))
         server.allow_live_tv = bool(data.get("allow_live_tv"))
+        server.hide_users_from_login = bool(data.get("hide_users_from_login"))
+        server.max_active_sessions = _parse_max_active_sessions(data)
+        server.allow_mobile_uploads = bool(data.get("allow_mobile_uploads"))
+        server.emby_connect_onboarding = data.get("server_type") == "emby" and bool(
+            data.get("emby_connect_onboarding")
+        )
         # update libraries
         chosen = request.form.getlist("libraries")
         if chosen:
             for lib in Library.query.filter_by(server_id=server.id):
                 lib.enabled = lib.external_id in chosen
         db.session.commit()
+        # The URL or key can have changed: the next sync and health check
+        # must use the new values.
+        invalidate_server_caches(server.id)
         return redirect(url_for("media_servers.list_servers"))
     # GET → modal
-    return render_template("modals/edit-server.html", server=server, error="")
+    return render_template(
+        "modals/edit-server.html",
+        server=server,
+        error="",
+        server_types=server_type_choices(server.server_type),
+    )
 
 
 @media_servers_bp.route("/", methods=["DELETE"])
@@ -328,6 +356,7 @@ def delete_server():
             # Database CASCADE constraints handle all dependent records automatically
             db.session.delete(server)
             db.session.commit()
+            invalidate_server_caches(server_id)
     if request.headers.get("HX-Request"):
         servers = MediaServer.query.order_by(MediaServer.name).all()
         return render_template("settings/servers.html", servers=servers)
@@ -350,6 +379,12 @@ def ping_server(server_id):
             "server_type": server.server_type,
             "server_url": server.url,
             "api_key": server.api_key,
+            # Pass the Navidrome credential under the exact field consumed by
+            # _check_connection, with a safe legacy default for older records.
+            "navidrome_username": (server.server_username or "admin")
+            if server.server_type == "navidrome"
+            else None,
+            "server_username": server.server_username,
         }
     )
 
@@ -427,7 +462,9 @@ def get_server_health(server_id):
                 {"error": f"No client available for server type: {server.server_type}"}
             ), 400
 
-        # Use the new lightweight readonly statistics method
+        # Use the new lightweight readonly statistics method, with short
+        # timeouts so that an offline server fails fast.
+        client.timeout = HEALTH_TIMEOUT
         stats = client.get_readonly_statistics()
         stats["server_name"] = server.name
         stats["server_type"] = server.server_type
@@ -543,50 +580,9 @@ def get_statistics_by_type(server_type):
 @media_servers_bp.get("/health/all")
 @login_required
 def get_all_health():
-    """Return lightweight health statistics for all servers without triggering user sync."""
-    servers = MediaServer.query.all()
-    all_health = {}
+    """Return lightweight health statistics for all servers without triggering user sync.
 
-    for server in servers:
-        # Extract server data before making client calls to avoid session corruption
-        server_data = {
-            "id": server.id,
-            "name": server.name,
-            "server_type": server.server_type,
-        }
-
-        try:
-            from app.services.media.service import get_media_client
-
-            client = get_media_client(server_data["server_type"], media_server=server)
-            if client:
-                # Use lightweight readonly statistics instead of full statistics
-                stats = client.get_readonly_statistics()
-                stats["server_name"] = server_data["name"]
-                stats["server_type"] = server_data["server_type"]
-                stats["server_id"] = server_data["id"]
-                all_health[server_data["id"]] = stats
-            else:
-                all_health[server_data["id"]] = {
-                    "error": f"No client available for server type: {server_data['server_type']}",
-                    "server_name": server_data["name"],
-                    "server_type": server_data["server_type"],
-                    "server_id": server_data["id"],
-                    "user_stats": {"total_users": 0, "active_sessions": 0},
-                    "server_stats": {"version": "Unknown", "transcoding_sessions": 0},
-                    "library_stats": {},
-                    "content_stats": {},
-                }
-        except Exception as e:
-            all_health[server_data["id"]] = {
-                "error": f"Failed to get health: {e!s}",
-                "server_name": server_data["name"],
-                "server_type": server_data["server_type"],
-                "server_id": server_data["id"],
-                "user_stats": {"total_users": 0, "active_sessions": 0},
-                "server_stats": {"version": "Unknown", "transcoding_sessions": 0},
-                "library_stats": {},
-                "content_stats": {},
-            }
-
-    return jsonify(all_health)
+    The servers are checked in parallel, and the results are cached for a
+    short time (see ``get_all_server_health``).
+    """
+    return jsonify(get_all_server_health())

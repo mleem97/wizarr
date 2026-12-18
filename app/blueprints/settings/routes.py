@@ -15,20 +15,16 @@ from flask import (
 from flask_babel import _
 from flask_login import login_required
 
+from app.services import outbound
+from app.services.email import get_smtp_settings, save_smtp_settings
 from app.services.expiry import disable_or_delete_user_if_expired
 from app.services.media.service import scan_libraries as scan_media
 
 from ...extensions import db
-from ...forms.general import GeneralSettingsForm
+from ...forms.general import GeneralSettingsForm, MailingSettingsForm
 from ...forms.settings import SettingsForm
 from ...models import Library, MediaServer, Settings
-from ...services.servers import (
-    check_audiobookshelf,
-    check_emby,
-    check_jellyfin,
-    check_plex,
-    check_romm,
-)
+from ...services.media.service import check_server_connection
 
 settings_bp = Blueprint("settings", __name__, url_prefix="/settings")
 
@@ -38,7 +34,12 @@ def _load_settings() -> dict:
     settings = {s.key: s.value for s in Settings.query.all()}
 
     # Convert specific boolean fields from strings to booleans
-    boolean_fields = ["allow_downloads", "allow_live_tv", "wizard_acl_enabled"]
+    boolean_fields = [
+        "allow_downloads",
+        "allow_live_tv",
+        "emby_connect_onboarding",
+        "wizard_acl_enabled",
+    ]
     for field in boolean_fields:
         if field in settings and settings[field] is not None:
             settings[field] = str(settings[field]).lower() == "true"
@@ -69,23 +70,14 @@ def _save_settings(data: dict) -> None:
 
 
 def _check_server_connection(data: dict) -> tuple[bool, str]:
-    stype = data["server_type"]
-    if stype == "plex":
-        return check_plex(data["server_url"], data["api_key"])
-    if stype == "emby":
-        return check_emby(data["server_url"], data["api_key"])
-    if stype == "audiobookshelf":
-        return check_audiobookshelf(data["server_url"], data["api_key"])
-    if stype == "romm":
+    token = data.get("api_key") or ""
+    if data["server_type"] == "romm" and not token:
         # Derive token from supplied credentials if api_key missing
-        token = data.get("api_key")
-        if not token:
-            username = data.get("server_username", "").strip()
-            password = data.get("server_password", "").strip()
-            if username and password:
-                token = base64.b64encode(f"{username}:{password}".encode()).decode()
-        return check_romm(data["server_url"], token or "")
-    return check_jellyfin(data["server_url"], data["api_key"])
+        username = data.get("server_username", "").strip()
+        password = data.get("server_password", "").strip()
+        if username and password:
+            token = base64.b64encode(f"{username}:{password}".encode()).decode()
+    return check_server_connection(data["server_type"], data["server_url"], token)
 
 
 @settings_bp.get("")
@@ -122,8 +114,9 @@ def server_settings():
 
         ok, error_msg = _check_server_connection(data)
         if not ok:
-            # Add the error message to the form
-            form.server_url.errors = [error_msg]
+            # Add the error message to the form. WTForms declares errors as
+            # tuple(), but validate_on_submit() has already set a list here.
+            form.server_url.errors = [error_msg]  # ty: ignore[invalid-assignment]
             # HTMX‐render of the same form with errors
             return render_template(
                 "settings/partials/server_form.html",
@@ -144,6 +137,10 @@ def server_settings():
             existing_server.external_url = data.get("external_url")
             existing_server.allow_downloads = bool(data.get("allow_downloads"))
             existing_server.allow_live_tv = bool(data.get("allow_live_tv"))
+            existing_server.emby_connect_onboarding = (
+                data.get("server_type") == "emby"
+                and bool(data.get("emby_connect_onboarding"))
+            )
             existing_server.verified = True
             db.session.commit()
         else:
@@ -156,6 +153,9 @@ def server_settings():
             server.external_url = data.get("external_url")
             server.allow_downloads = bool(data.get("allow_downloads"))
             server.allow_live_tv = bool(data.get("allow_live_tv"))
+            server.emby_connect_onboarding = data.get("server_type") == "emby" and bool(
+                data.get("emby_connect_onboarding")
+            )
             server.verified = True
             db.session.add(server)
             db.session.commit()
@@ -225,19 +225,32 @@ def scan_libraries():
         )
         return f"<div class='text-red-500 p-3 border border-red-300 rounded-lg bg-red-50 dark:bg-red-900 dark:border-red-700'><strong>{_('Error')}:</strong> {error_message}</div>"
 
+    if problem := outbound.url_error(url):
+        return f"<div class='text-red-500 p-3 border border-red-300 rounded-lg bg-red-50 dark:bg-red-900 dark:border-red-700'><strong>{_('Error')}:</strong> {problem}</div>"
+
     # 2) fetch upstream libraries
     try:
-        raw = scan_media(url=url, token=key, server_type=stype)
+        raw = scan_media(
+            url=url,
+            token=key,
+            server_type=stype,
+            username=request.form.get("navidrome_username"),
+        )
         # unify into list of (external_id, display_name)
         items = raw.items() if isinstance(raw, dict) else [(name, name) for name in raw]
     except Exception as exc:
+        # The error text can contain text from the upstream reply, so it goes
+        # to the log only.
         logging.warning("Library scan failed: %s", exc)
-        error_message = str(exc) if str(exc) else _("Library scan failed")
+        error_message = _("Library scan failed")
         return f"<div class='text-red-500 p-3 border border-red-300 rounded-lg bg-red-50 dark:bg-red-900 dark:border-red-700'><strong>{_('Error')}:</strong> {error_message}</div>"
 
-    # 3) Delete all old libraries and insert fresh ones
-    # Note: This assumes single-server legacy setup (settings route)
-    Library.query.delete()
+    # 3) Replace the rows this legacy route owns and insert fresh ones.
+    # Scoped to server_id IS NULL: this route predates multi-server support and
+    # creates unbound rows, so an unscoped delete would also destroy libraries
+    # belonging to real MediaServers and orphan the invite_libraries rows that
+    # reference them.
+    Library.query.filter_by(server_id=None).delete()
     db.session.flush()
 
     # Insert fresh libraries with correct external IDs
@@ -276,6 +289,32 @@ def general_settings():
     if request.headers.get("HX-Request"):
         return render_template(
             "settings/general.html", form=form, app_version=app_version
+        )
+    return redirect(url_for("settings.page"))
+
+
+@settings_bp.route("/mailing", methods=["GET", "POST"])
+@login_required
+def mailing_settings():
+    current = get_smtp_settings(include_password=True)
+    form = MailingSettingsForm(
+        formdata=request.form if request.method == "POST" else None, data=current
+    )
+    has_saved_password = bool(current.get("smtp_password"))
+
+    if form.validate_on_submit():
+        data = form.data.copy()
+        save_smtp_settings(data)
+        flash(_("Mailing settings saved successfully!"), "success")
+        current = get_smtp_settings(include_password=True)
+        form = MailingSettingsForm(data=current)
+        has_saved_password = bool(current.get("smtp_password"))
+
+    if request.headers.get("HX-Request"):
+        return render_template(
+            "settings/mailing.html",
+            form=form,
+            has_saved_password=has_saved_password,
         )
     return redirect(url_for("settings.page"))
 
@@ -395,6 +434,7 @@ def ldap_settings():
         config.user_base_dn = form.user_base_dn.data
         config.user_search_filter = form.user_search_filter.data
         config.user_object_class = form.user_object_class.data
+        config.user_sync_filter = form.user_sync_filter.data or None
         config.username_attribute = form.username_attribute.data
         config.email_attribute = form.email_attribute.data
         config.group_base_dn = form.group_base_dn.data
@@ -417,6 +457,7 @@ def ldap_settings():
         form.user_base_dn.data = config.user_base_dn
         form.user_search_filter.data = config.user_search_filter
         form.user_object_class.data = config.user_object_class
+        form.user_sync_filter.data = config.user_sync_filter
         form.username_attribute.data = config.username_attribute
         form.email_attribute.data = config.email_attribute
         form.group_base_dn.data = config.group_base_dn
@@ -463,6 +504,106 @@ def test_ldap_connection():
     success, message = client.test_connection()
 
     level = "success" if success else "error"
+    return render_template("_partials/ldap_alert.html", level=level, message=message)
+
+
+@settings_bp.route("/smtp", methods=["GET", "POST"])
+@login_required
+def smtp_settings():
+    """SMTP configuration page."""
+    from app.forms.smtp import SMTPSettingsForm, SMTPTestEmailForm
+    from app.models import SMTPConfiguration
+    from app.services.ldap.encryption import encrypt_credential
+
+    config = SMTPConfiguration.query.first()
+    form = SMTPSettingsForm()
+    test_form = SMTPTestEmailForm()
+
+    if form.validate_on_submit():
+        if not config:
+            config = SMTPConfiguration()
+            db.session.add(config)
+
+        config.enabled = form.enabled.data
+        config.host = form.host.data
+        config.port = form.port.data
+        config.encryption = form.encryption.data
+        config.username = form.username.data or None
+
+        # Only update password if provided; blank keeps the existing one.
+        if form.password.data:
+            config.password_encrypted = encrypt_credential(form.password.data)
+
+        config.from_email = form.from_email.data
+        config.from_name = form.from_name.data or None
+        config.reminder_days_before = form.reminder_days_before.data
+
+        db.session.commit()
+        flash(_("SMTP configuration saved successfully"), "success")
+        return render_template(
+            "settings/smtp.html", form=form, test_form=test_form, config=config
+        )
+
+    if config and request.method == "GET":
+        form.enabled.data = config.enabled
+        form.host.data = config.host
+        form.port.data = config.port
+        form.encryption.data = config.encryption
+        form.username.data = config.username
+        form.from_email.data = config.from_email
+        form.from_name.data = config.from_name
+        form.reminder_days_before.data = config.reminder_days_before
+        # password field intentionally left blank on GET
+
+    return render_template(
+        "settings/smtp.html", form=form, test_form=test_form, config=config
+    )
+
+
+@settings_bp.route("/smtp/test", methods=["POST"])
+@login_required
+def test_smtp_connection():
+    """Send a test email using the posted (not-yet-saved) SMTP settings."""
+    from app.forms.smtp import SMTPSettingsForm, SMTPTestEmailForm
+    from app.models import SMTPConfiguration
+    from app.services.email import EmailSendError, send_test_email
+    from app.services.ldap.encryption import encrypt_credential
+
+    existing_config = SMTPConfiguration.query.first()
+    form = SMTPSettingsForm()
+    test_form = SMTPTestEmailForm()
+
+    if not test_form.test_recipient_email.data:
+        return render_template(
+            "_partials/ldap_alert.html",
+            level="error",
+            message=_("Enter a recipient address for the test email."),
+        )
+
+    config = SMTPConfiguration()
+    config.host = form.host.data
+    config.port = form.port.data
+    config.encryption = form.encryption.data
+    config.username = form.username.data or None
+    config.from_email = form.from_email.data
+    config.from_name = form.from_name.data or None
+
+    # Use the new password if provided, otherwise fall back to the stored one.
+    if form.password.data:
+        config.password_encrypted = encrypt_credential(form.password.data)
+    elif existing_config:
+        config.password_encrypted = existing_config.password_encrypted
+
+    try:
+        send_test_email(test_form.test_recipient_email.data, config)
+        level = "success"
+        message = _(
+            "Test email sent to %(email)s", email=test_form.test_recipient_email.data
+        )
+    except EmailSendError as exc:
+        level = "error"
+        message = _("Failed to send test email: %(error)s", error=str(exc))
+
     return render_template("_partials/ldap_alert.html", level=level, message=message)
 
 
@@ -536,8 +677,12 @@ def sync_all_ldap_users():
     This imports all new LDAP users that don't exist in Wizarr yet,
     then returns the updated unified user list.
     """
-    from app.models import LDAPConfiguration, User
-    from app.services.ldap.user_sync import import_ldap_user, list_ldap_users
+    from app.models import LDAPConfiguration
+    from app.services.ldap.user_sync import (
+        find_local_user,
+        import_ldap_user,
+        list_ldap_users,
+    )
 
     ldap_config = LDAPConfiguration.query.filter_by(enabled=True).first()
     if not ldap_config:
@@ -547,9 +692,9 @@ def sync_all_ldap_users():
             message=_("LDAP is not configured"),
         )
 
-    # Get all LDAP users
+    # Get all LDAP users. On failure, result is the error message.
     success, result = list_ldap_users()
-    if not success:
+    if not success or isinstance(result, str):
         return render_template(
             "_partials/ldap_alert.html",
             level="error",
@@ -567,7 +712,7 @@ def sync_all_ldap_users():
         username = ldap_user["username"]
 
         # Check if user already exists
-        existing = User.query.filter_by(username=username).first()
+        existing = find_local_user(username)
         if existing:
             skipped_count += 1
             continue
@@ -584,4 +729,111 @@ def sync_all_ldap_users():
         imported_count=imported_count,
         skipped_count=skipped_count,
         errors=errors,
+    )
+
+
+# ────────────────────────────────────────────────────────────────────────────
+# OIDC Settings Routes (2026-09) - admin panel SSO
+# ────────────────────────────────────────────────────────────────────────────
+
+
+@settings_bp.route("/oidc", methods=["GET", "POST"])
+@login_required
+def oidc_settings():
+    """OIDC (admin-panel SSO) configuration page."""
+    from app.forms.oidc import OIDCSettingsForm
+    from app.models import OIDCConfiguration
+    from app.services.ldap.encryption import encrypt_credential
+
+    config = OIDCConfiguration.query.first()
+    form = OIDCSettingsForm()
+
+    if form.validate_on_submit():
+        if not config:
+            config = OIDCConfiguration()
+            db.session.add(config)
+
+        config.enabled = form.enabled.data
+        config.display_name = form.display_name.data or "SSO"
+        config.discovery_url = form.discovery_url.data
+        config.client_id = form.client_id.data
+
+        # Only update the secret if a new value was provided -- an empty
+        # field on an edit means "keep the existing secret", matching the
+        # LDAP service-account-password pattern.
+        if form.client_secret.data:
+            config.client_secret_encrypted = encrypt_credential(
+                form.client_secret.data
+            )
+
+        config.scopes = form.scopes.data
+        config.username_claim = form.username_claim.data
+        config.admin_claim = form.admin_claim.data or None
+        config.admin_claim_values = form.admin_claim_values.data or None
+
+        db.session.commit()
+        flash(_("OIDC configuration saved successfully"), "success")
+        return render_template("settings/oidc.html", form=form, config=config)
+
+    # Populate form with existing config
+    if config and request.method == "GET":
+        form.enabled.data = config.enabled
+        form.display_name.data = config.display_name
+        form.discovery_url.data = config.discovery_url
+        form.client_id.data = config.client_id
+        form.scopes.data = config.scopes
+        form.username_claim.data = config.username_claim
+        form.admin_claim.data = config.admin_claim
+        form.admin_claim_values.data = config.admin_claim_values
+        # client_secret is intentionally left blank -- it's write-only
+
+    return render_template("settings/oidc.html", form=form, config=config)
+
+
+@settings_bp.route("/oidc/test", methods=["POST"])
+@login_required
+def test_oidc_connection():
+    """Verify the discovery URL is reachable and looks like an OIDC
+    provider (HTMX endpoint). Does not exercise the full login flow."""
+    from app.forms.oidc import OIDCSettingsForm
+
+    form = OIDCSettingsForm()
+    discovery_url = form.discovery_url.data
+
+    if not discovery_url:
+        return render_template(
+            "_partials/ldap_alert.html",
+            level="error",
+            message=_("Enter a Discovery URL first"),
+        )
+
+    try:
+        import requests
+
+        resp = requests.get(discovery_url, timeout=10)
+        resp.raise_for_status()
+        metadata = resp.json()
+    except Exception as exc:
+        return render_template(
+            "_partials/ldap_alert.html",
+            level="error",
+            message=_("Could not fetch discovery document: %(error)s", error=str(exc)),
+        )
+
+    required_keys = ("authorization_endpoint", "token_endpoint", "issuer")
+    missing = [k for k in required_keys if k not in metadata]
+    if missing:
+        return render_template(
+            "_partials/ldap_alert.html",
+            level="error",
+            message=_(
+                "Discovery document is missing required field(s): %(fields)s",
+                fields=", ".join(missing),
+            ),
+        )
+
+    return render_template(
+        "_partials/ldap_alert.html",
+        level="success",
+        message=_("Found OIDC provider: %(issuer)s", issuer=metadata["issuer"]),
     )

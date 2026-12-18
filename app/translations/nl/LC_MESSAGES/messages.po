@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-05 06:49+0000\n"
-"PO-Revision-Date: 2025-11-03 20:08+0000\n"
-"Last-Translator: Ben Avermate <weblate@benavermate.be>\n"
+"POT-Creation-Date: 2026-12-17 09:51+0000\n"
+"PO-Revision-Date: 2026-09-25 07:09+0000\n"
+"Last-Translator: Jelmer Houtman <jelmerhout15@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/wizarr/wizarr-"
 "universal/nl/>\n"
 "Language: nl\n"
@@ -17,114 +17,117 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.1-dev\n"
+"X-Generator: Weblate 2026.10.dev0\n"
 "Generated-By: Babel 2.17.0\n"
 
-#, fuzzy
 msgid "Failed to load settings"
-msgstr "Mislukt om statistieken te laden"
+msgstr "Instellingen laden is mislukt"
 
-#, fuzzy
 msgid "Failed to load dashboard data"
-msgstr "Kan de server status niet laden"
+msgstr "Dashboardgegevens laden is mislukt"
 
-#, fuzzy
 msgid "Failed to load history data"
-msgstr "Kan de server status niet laden"
+msgstr "Geschiedenis gegevens laden mislukt"
 
-#, fuzzy
 msgid "Failed to load activity data"
-msgstr "Kan de server status niet laden"
+msgstr "Activiteitsgegevens laden is mislukt"
 
-#, fuzzy
 msgid "Failed to load activity summary"
-msgstr "Kan de server status niet laden"
+msgstr "Het laden van het activiteitenoverzicht is mislukt"
 
-#, fuzzy
 msgid "Failed to get activity statistics"
-msgstr "Mislukt om statistieken te laden"
+msgstr "Activiteitsstatistieken ophalen is mislukt"
 
 msgid "Database not available"
-msgstr ""
+msgstr "Database niet beschikbaar"
 
-#, fuzzy
 msgid "Failed to get session details"
-msgstr "Mislukt om passkeys opnieuw in te stellen"
+msgstr "Sessiedetails ophalen is mislukt"
 
 msgid "Failed to export activity data"
-msgstr ""
+msgstr "Activiteitsgegevens exporteren is mislukt"
 
-#, fuzzy
+msgid "enabled"
+msgstr "ingeschakeld"
+
+msgid "disabled"
+msgstr "uitgeschakeld"
+
+#, python-brace-format
+msgid "Activity tracking is {state}. The change can take up to 15 seconds."
+msgstr ""
+"Het volgen van beweging is {state}. De aanpassing kan tot 15 seconden duren."
+
 msgid "Monitoring restarted"
-msgstr "Beheerder aangemaakt"
+msgstr "Monitoring opnieuw gestart"
 
 msgid "Monitor not available"
-msgstr ""
+msgstr "Monitor niet beschikbaar"
 
 #, python-brace-format
 msgid "Cleaned up {} old activity records"
-msgstr ""
+msgstr "{} oude activiteitsrecords opgeschoond"
 
 #, python-brace-format
 msgid "Ended {} stale sessions"
-msgstr ""
+msgstr "{} verlopen sessies beëindigd"
 
-#, fuzzy
 msgid "Unknown action"
-msgstr "Onbekende verbindingstype"
+msgstr "Onbekende handeling"
 
-#, fuzzy
 msgid "Failed to update settings"
-msgstr "Mislukt om statistieken te laden"
+msgstr "Instellingen wijzigen niet gelukt"
 
 #, python-brace-format
 msgid "Activity data has been successfully deleted ({} records)."
-msgstr ""
+msgstr "Activiteitsgegevens zijn succesvol verwijderd ({} records)."
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to delete activity data: {}"
-msgstr "Mislukt om passkey te verwijderen"
+msgstr "Activiteitsgegevens verwijderen is mislukt: {}"
 
-#, fuzzy
 msgid "Please select a media server."
-msgstr "Selecteer op zn minst een server voor de uitnodiging."
+msgstr "Kies een mediaserver."
 
-#, fuzzy
 msgid "Media server not found."
-msgstr "Media Server"
+msgstr "Mediaserver niet gevonden."
 
 msgid ""
 "Historical data import is currently only supported for Plex, Jellyfin, Emby, "
 "and AudiobookShelf servers."
 msgstr ""
+"Historische gegevens importeren wordt momenteel alleen ondersteund voor "
+"Plex-, Jellyfin-, Emby- en AudiobookShelf-servers."
 
 #, python-brace-format
 msgid ""
 "Historical import job #{job_id} started for {server} (last {days} days)."
 msgstr ""
+"Historische importtaak #{job_id} gestart voor {server} (laatste {days} "
+"dagen)."
 
 #, python-brace-format
 msgid "Failed to import historical data: {}"
-msgstr ""
+msgstr "Historische gegevens importeren is mislukt: {}"
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Successfully cleared {} historical entries."
-msgstr "Succesvol geïmporteerd {} items"
+msgstr "{} historische items succesvol verwijderd."
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear historical data: {}"
-msgstr "Mislukt om statistieken te laden"
+msgstr "Historische gegevens wissen is mislukt: {}"
 
-#, fuzzy
 msgid "Unknown error"
 msgstr "Er is een onbekende fout opgetreden"
 
 msgid "Cannot remove a job that is still queued or running."
 msgstr ""
+"Kan een taak die nog in de wachtrij staat of nog wordt uitgevoerd niet "
+"verwijderen."
 
-#, fuzzy
 msgid "An internal error has occurred."
-msgstr "Er is een onbekende fout opgetreden"
+msgstr "Er is een interne fout opgetreden."
 
 msgid "Unknown"
 msgstr "Onbekend"
@@ -153,11 +156,22 @@ msgstr "in %(n)d m"
 msgid "soon"
 msgstr "binnenkort"
 
+msgid "Enter a valid email address, or leave the field empty."
+msgstr ""
+
 msgid "Admin created"
 msgstr "Beheerder aangemaakt"
 
 msgid "Admin updated"
 msgstr "Beheerder bijgewerkt"
+
+msgid "You cannot delete the last admin account."
+msgstr ""
+
+msgid ""
+"Other data, such as API keys, still belongs to this admin account. Remove it "
+"first, then delete the account."
+msgstr ""
 
 #, python-brace-format
 msgid "All passkeys for {} have been reset"
@@ -171,10 +185,11 @@ msgid ""
 "No admin account found. Please set up a proper admin account before creating "
 "API keys."
 msgstr ""
+"Geen beheerdersaccount gevonden. Stel een geldig beheerdersaccount in "
+"voordat je API-sleutels aanmaakt."
 
-#, fuzzy
 msgid "Failed to create API key due to a database error."
-msgstr "Niet gelukt om de passkeys voor {} opnieuw in te stellen"
+msgstr "Kan API-sleutel niet aanmaken door een databasefout."
 
 msgid ""
 "API key created successfully. Please copy it now as it won't be shown again."
@@ -185,36 +200,40 @@ msgstr ""
 msgid "API key deleted successfully"
 msgstr "API sleutel succesvol verwijderd"
 
-#, fuzzy
 msgid "LDAP authentication is not enabled"
-msgstr "Authenticatie gefaald"
+msgstr "LDAP-authenticatie is niet geactiveerd"
 
-#, fuzzy
 msgid "LDAP admin authentication is not allowed"
-msgstr "Authenticatie gefaald"
+msgstr "LDAP-administrator-authenticatie is niet toegestaan"
+
+msgid ""
+"LDAP admin sign-in needs an admin group. Set the Admin Group DN in the LDAP "
+"settings."
+msgstr ""
 
 msgid "Invalid LDAP credentials"
-msgstr ""
+msgstr "Ongeldige LDAP-inloggegevens"
 
 msgid "User DN not found in LDAP response"
-msgstr ""
+msgstr "Gebruikers-DN niet gevonden in LDAP-response"
 
 msgid "User is not authorized as an administrator"
+msgstr "Gebruiker is niet gemachtigd als beheerder"
+
+msgid "Passkey required"
 msgstr ""
 
-#, fuzzy
 msgid "Login successful"
-msgstr "Verbinding test succesvol!"
+msgstr "Succesvol ingelogd!"
 
-#, fuzzy
 msgid "LDAP authentication failed"
-msgstr "Authenticatie gefaald"
+msgstr "LDAP-authenticatie mislukt"
+
+msgid "Sign in through Cloudflare Access to reach the admin pages."
+msgstr ""
 
 msgid "Invalid username or password"
 msgstr "Ongeldige gebruikersnaam of wachtwoord"
-
-msgid "No pending 2FA authentication"
-msgstr "Geen openstaande 2FA authenicatie"
 
 msgid "Authentication failed"
 msgstr "Authenticatie gefaald"
@@ -251,6 +270,26 @@ msgstr "Ongeldige formuliergegevens: %(errors)s"
 msgid ""
 "There was an issue setting up your access. Please contact your server admin."
 msgstr ""
+"Er is een probleem opgetreden bij het instellen van je toegang. Neem contact "
+"op met je serverbeheerder."
+
+msgid "This invitation has already been used."
+msgstr ""
+
+msgid "This invitation is being used right now. Try again later."
+msgstr ""
+
+msgid ""
+"Your Plex username is already used by another account on this server. Ask "
+"the server admin for help."
+msgstr ""
+
+msgid "Your account could not be created. Contact the server administrator."
+msgstr ""
+
+#, python-format
+msgid "Wizarr could not create your account on %(servers)s. Try again."
+msgstr ""
 
 msgid "Settings saved successfully!"
 msgstr "Instellingen succesvol opgeslagen!"
@@ -276,43 +315,45 @@ msgstr "Bibliotheek scan mislukt"
 
 #, python-brace-format
 msgid "Successfully cleaned {count} expired user(s)."
-msgstr ""
+msgstr "{count} verlopen gebruiker(s) succesvol opgeschoond."
 
-#, fuzzy
 msgid "No expired users found to clean."
-msgstr "Geen wizard stappen gevonden"
+msgstr "Geen ongebruikte gebruikers gevonden om op te ruimen."
 
-#, fuzzy
 msgid ""
 "Are you sure you want to clean all expired users? This action cannot be "
 "undone."
-msgstr "Weet je zeker dat je deze bundel wilt verwijderen?"
+msgstr ""
+"Weet u zeker dat u ongebruikte gebruikers wilt verwijderen? Deze actie kan "
+"niet ongedaan gemaakt worden."
 
-#, fuzzy
 msgid "Clean Expired Users"
-msgstr "Geen vervaldatum ingesteld"
+msgstr "Verwijder ongebruikte gebruikers"
 
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clean expired users: {error}"
-msgstr "Niet gelukt om de passkeys voor {} opnieuw in te stellen"
+msgstr "Ongebruikte gebruikers konden niet verwijderd worden: {error}"
 
-#, fuzzy
 msgid "LDAP configuration saved successfully"
-msgstr "Verbinding succesvol aangepast!"
+msgstr "LDAP-instellingen succesvol opgeslagen"
 
 msgid "LDAP not configured or disabled"
-msgstr ""
+msgstr "LDAP is niet geconfigureerd of uitgeschakeld"
 
 msgid "No groups found in LDAP"
-msgstr ""
+msgstr "Geen groepen gevonden in LDAP"
 
-#, fuzzy
 msgid "LDAP is not configured"
-msgstr "stappen geconfigureerd"
+msgstr "LDAP is niet ingesteld"
 
 #, fuzzy, python-format
 msgid "Failed to list LDAP users: %(error)s"
 msgstr "Niet gelukt om de passkeys voor {} opnieuw in te stellen"
+
+msgid ""
+"This Wizarr instance has no admin account. On the server, run the recovery "
+"tool and choose option 4 to create one."
+msgstr ""
 
 msgid "Admin account created – welcome!"
 msgstr "Beheerder account aangemaakt - welkom!"
@@ -321,14 +362,18 @@ msgid ""
 "Your invitation has expired or is no longer valid. Please request a new "
 "invitation."
 msgstr ""
+"Je uitnodiging is verlopen of niet meer geldig. Vraag een nieuwe uitnodiging "
+"aan."
 
 msgid "Error Loading Step"
-msgstr ""
+msgstr "Fout bij laden van stap"
 
 msgid ""
 "This step could not be loaded. Please contact the administrator or skip to "
 "the next step."
 msgstr ""
+"Deze stap kon niet worden geladen. Neem contact op met de beheerder of ga "
+"door naar de volgende stap."
 
 #, fuzzy
 msgid "Invalid or expired invitation"
@@ -338,23 +383,24 @@ msgid ""
 "No media servers are configured. Please contact the administrator to set up "
 "a media server."
 msgstr ""
+"Er zijn geen mediaservers geconfigureerd. Neem contact op met de beheerder "
+"om een mediaserver in te stellen."
 
 msgid "Unable to load wizard steps. Proceeding to invitation acceptance."
 msgstr ""
+"Wizardstappen kunnen niet worden geladen. We gaan verder met de uitnodiging."
 
 #, fuzzy
 msgid "Continue to Invite"
 msgstr "Nieuwe uitnodiging"
 
-msgid "Please log in to continue"
-msgstr ""
-
 msgid ""
 "Unable to load wizard steps. Setup complete! Welcome to your media server."
 msgstr ""
+"Kan wizardstappen niet laden. Installatie voltooid! Welkom op je mediaserver."
 
 msgid "Setup complete! Welcome to your media server."
-msgstr ""
+msgstr "Installatie voltooid! Welkom op je mediaserver."
 
 #, fuzzy
 msgid "Unable to load wizard configuration. Please try again."
@@ -369,6 +415,11 @@ msgid "Unable to load wizard steps. Please try again."
 msgstr "Kan nu afspelen niet laden"
 
 msgid "This bundle has no steps to preview."
+msgstr "Deze bundel heeft geen stappen om te bekijken."
+
+msgid ""
+"Cannot save the change because it conflicts with other wizard data. Refresh "
+"the page and try again."
 msgstr ""
 
 #, python-brace-format
@@ -431,19 +482,21 @@ msgstr "Foutieve JSON bestand"
 
 #, python-brace-format
 msgid "Reset {} steps for {} (deleted {}, imported {})"
-msgstr ""
+msgstr "{} stappen gereset voor {} (verwijderd {}, geïmporteerd {})"
 
 #, fuzzy, python-brace-format
 msgid "Failed to reset steps: {}"
 msgstr "Niet gelukt om de passkeys voor {} opnieuw in te stellen"
 
 msgid "Password must be at least 8 characters."
-msgstr ""
+msgstr "Wachtwoord moet minimaal uit 8 tekens bestaan."
 
 msgid ""
 "Password must contain at least one uppercase letter, one lowercase letter, "
 "and one number."
 msgstr ""
+"Wachtwoord moet minimaal één hoofdletter, één kleine letter en één cijfer "
+"bevatten."
 
 msgid "Username"
 msgstr "Gebruikersnaam"
@@ -464,6 +517,18 @@ msgstr "Nieuwe Wachtwoord"
 #, fuzzy
 msgid "Please confirm the new password."
 msgstr "Bevestig Nieuwe Wachtwoord"
+
+#, python-format
+msgid ""
+"This LDAP filter is not valid. Enter one complete filter in parentheses, for "
+"example %(example)s."
+msgstr ""
+
+msgid "User Sync Filter"
+msgstr ""
+
+msgid "Choose an admin group to allow admin login via LDAP."
+msgstr ""
 
 #, fuzzy
 msgid "Server Type"
@@ -491,7 +556,7 @@ msgstr "Downloads Toestaan"
 msgid "Allow Live TV"
 msgstr "Live TV Toegang Toestaan"
 
-msgid "Overseerr/Ombi URL"
+msgid "Seerr/Ombi URL"
 msgstr ""
 
 #, fuzzy
@@ -503,6 +568,35 @@ msgid "Discord ID"
 msgstr "Je Discord server ID"
 
 msgid "External URL"
+msgstr "Externe URL"
+
+msgid ""
+"This page is out of date or your session expired. Reload the page and try "
+"again."
+msgstr ""
+
+#, python-format
+msgid "Too many attempts. Wait %(seconds)s seconds and try again."
+msgstr ""
+
+msgid ""
+"Wizarr does not connect to link-local or cloud metadata addresses "
+"(169.254.x.x, fe80::/10, fd00:ec2::254, 100.100.100.200). Use the LAN "
+"address or the host name of the server."
+msgstr ""
+
+msgid "The URL is not valid."
+msgstr ""
+
+msgid "The URL must start with http:// or https://."
+msgstr ""
+
+msgid "The URL must include a host name or an IP address."
+msgstr ""
+
+msgid ""
+"The server redirected to a different host or port. Wizarr does not follow "
+"it. Enter the address that the server redirects to."
 msgstr ""
 
 #, python-format
@@ -568,11 +662,8 @@ msgstr "Kavita"
 msgid "Navidrome"
 msgstr "Navidrome"
 
-msgid "Invalid API token or insufficient permissions."
-msgstr "Ongeldige API sleutel of onvoldoende rechten."
-
-msgid "API token lacks required permissions."
-msgstr "API sleutel mist vereiste rechten."
+msgid "Invalid API token, or the token does not have the 'user:read' ACL."
+msgstr ""
 
 msgid "Could not connect to Drop server."
 msgstr "Kan niet verbinden met Drop server."
@@ -590,8 +681,26 @@ msgstr "Drop"
 msgid "No default steps found for server type: {}"
 msgstr "Geen stappen gevonden voor server type: {}"
 
+msgid "This username is already taken. Choose another username."
+msgstr ""
+
+msgid "Please correct the highlighted fields."
+msgstr ""
+
 msgid "Admin"
 msgstr "Administrator"
+
+msgid ""
+"Wizarr receives requests through a reverse proxy, but TRUST_PROXY_HEADERS is "
+"off. The rate limits then count all visitors together. Set "
+"TRUST_PROXY_HEADERS=true when only the proxy can reach Wizarr."
+msgstr ""
+
+msgid "Read more"
+msgstr ""
+
+msgid "Close"
+msgstr "Sluiten"
 
 msgid "Profile"
 msgstr "Profiel"
@@ -613,6 +722,19 @@ msgstr "Genereer in plaats daarvan een sterk willekeurig wachtwoord"
 
 msgid "Continue"
 msgstr "Doorgaan"
+
+msgid "Invitation Code"
+msgstr "Uitnodigingscode"
+
+#, fuzzy
+msgid "Wizarr"
+msgstr "Wizard"
+
+msgid "Enter Code to Continue"
+msgstr "Voer code in om door te gaan"
+
+msgid "Enter your code"
+msgstr "Voer code in"
 
 msgid "Complete your account setup for local servers"
 msgstr "Voltooi uw accountconfiguratie voor lokale servers"
@@ -695,16 +817,13 @@ msgstr "Wachtwoord sterkte: Sterk"
 msgid "Passwords do not match"
 msgstr "Wachtwoorden komen niet overeen"
 
-#, fuzzy
-msgid "Wizarr"
-msgstr "Wizard"
-
 msgid "Invalid Invitation"
 msgstr "Ongeldige Uitnodiging"
 
 msgid ""
 "This invitation link is no longer valid. Please request a new invitation."
 msgstr ""
+"Deze uitnodigingslink is niet meer geldig. Vraag een nieuwe uitnodiging aan."
 
 msgid "Two-Factor Authentication"
 msgstr "Twee-Factor Authenticatie"
@@ -713,7 +832,7 @@ msgid "Login"
 msgstr "Inloggen"
 
 msgid "This is the administrator login page."
-msgstr ""
+msgstr "Dit is de inlogpagina voor beheerders."
 
 #, fuzzy
 msgid "Go to your media server instead"
@@ -735,7 +854,7 @@ msgid "Local Account"
 msgstr "Maak Account"
 
 msgid "LDAP"
-msgstr ""
+msgstr "LDAP"
 
 msgid "Remember me"
 msgstr "Onthoud mij"
@@ -774,40 +893,43 @@ msgid "Error:"
 msgstr "Fout"
 
 msgid "This password reset link is invalid."
-msgstr ""
+msgstr "Deze link om je wachtwoord opnieuw in te stellen is ongeldig."
 
 msgid "This password reset link has already been used."
-msgstr ""
+msgstr "Deze link om je wachtwoord opnieuw in te stellen is al gebruikt."
 
 msgid "This password reset link has expired."
-msgstr ""
+msgstr "Deze link om je wachtwoord opnieuw in te stellen is verlopen."
 
 msgid "This password reset link is malformed."
 msgstr ""
+"Deze link om je wachtwoord opnieuw in te stellen is ongeldig opgebouwd."
 
 msgid "This password reset link is no longer valid."
-msgstr ""
+msgstr "Deze link om je wachtwoord opnieuw in te stellen is niet meer geldig."
 
 msgid ""
 "Please contact your server administrator to request a new password reset "
 "link."
 msgstr ""
+"Neem contact op met je serverbeheerder om een nieuwe wachtwoordresetlink aan "
+"te vragen."
 
 #, fuzzy
 msgid "Code:"
 msgstr "Sluiten"
 
 msgid "Common reasons for this error:"
-msgstr ""
+msgstr "Veelvoorkomende oorzaken van deze fout:"
 
 msgid "The link has already been used"
-msgstr ""
+msgstr "De link is al gebruikt"
 
 msgid "The link has expired (24 hour limit)"
-msgstr ""
+msgstr "De link is verlopen (limiet van 24 uur)"
 
 msgid "The link was not copied correctly"
-msgstr ""
+msgstr "De link is niet correct gekopieerd"
 
 #, fuzzy
 msgid "Reset Your Password"
@@ -822,10 +944,10 @@ msgid "For user:"
 msgstr "Verwijder gebruiker"
 
 msgid "This link expires on"
-msgstr ""
+msgstr "Deze link verloopt op"
 
 msgid "Enter new password (8-128 characters)"
-msgstr ""
+msgstr "Voer een nieuw wachtwoord in (8-128 tekens)"
 
 #, fuzzy
 msgid "Confirm new password"
@@ -836,7 +958,7 @@ msgid "Password must be:"
 msgstr "Wachtwoorden komen niet overeen"
 
 msgid "Between 8 and 128 characters"
-msgstr ""
+msgstr "Tussen 8 en 128 tekens"
 
 #, fuzzy
 msgid "Match the confirmation"
@@ -859,13 +981,43 @@ msgid "has been successfully reset."
 msgstr "API sleutel succesvol verwijderd"
 
 msgid "You can now use your new password to log in to your media server."
-msgstr ""
+msgstr "Je kunt nu met je nieuwe wachtwoord inloggen op je mediaserver."
 
 #, fuzzy
 msgid "What's next?"
 msgstr "Wat gebeurt er daarna?"
 
 msgid "Log in to your media server with your username and new password."
+msgstr "Log in op je mediaserver met je gebruikersnaam en nieuwe wachtwoord."
+
+msgid "Signing you in"
+msgstr ""
+
+msgid "Finishing up with Plex. This only takes a moment."
+msgstr ""
+
+msgid "Back to your invitation"
+msgstr ""
+
+msgid "Nothing to finish"
+msgstr ""
+
+msgid "Open your invitation link again to sign in with Plex."
+msgstr ""
+
+msgid "All set"
+msgstr ""
+
+msgid "Taking you to the next step..."
+msgstr ""
+
+msgid "Sign-in failed"
+msgstr ""
+
+msgid "That took too long"
+msgstr ""
+
+msgid "We did not hear back from Plex. Please try signing in again."
 msgstr ""
 
 msgid "Administrator"
@@ -894,22 +1046,22 @@ msgid "To join"
 msgstr "Lid worden"
 
 msgid "Join the ultimate media server experience."
-msgstr "Wordt lid van de ultieme media server ervaring."
-
-msgid "Enter Code to Continue"
-msgstr "Voer Code in om door te gaan"
-
-msgid "Invitation Code"
-msgstr "Uitnodigingscode"
-
-msgid "Enter your code"
-msgstr "Voer code in"
+msgstr "Word lid van de ultieme media server ervaring."
 
 msgid "Join Server"
-msgstr "Deelnemen Server"
+msgstr "Word lid van de server"
 
 msgid "Secure invitation system powered by Wizarr"
 msgstr "Veilig uitnodigingssysteem aangestuurd door Wizarr"
+
+msgid "Pop-up blocked. Allow pop-ups for this site and try again."
+msgstr "Pop-up geblokkeerd. Sta pop-ups voor deze site toe en probeer opnieuw."
+
+msgid "Sign-in cancelled. Hit Join Server to try again."
+msgstr ""
+
+msgid "Plex sign-in failed. Try again, or contact your server admin."
+msgstr ""
 
 msgid "Invite User"
 msgstr "Gebruiker uitnodigen"
@@ -954,7 +1106,7 @@ msgid "Recently joined"
 msgstr "Recent lid geworden"
 
 msgid "Showing"
-msgstr ""
+msgstr "Toont"
 
 msgid "of"
 msgstr "of"
@@ -1118,9 +1270,6 @@ msgstr "Camera Upload"
 msgid "Basic Access"
 msgstr "Basis toegang"
 
-msgid "Close"
-msgstr "Sluiten"
-
 #, fuzzy
 msgid "Edit User"
 msgstr "Wijzig Server"
@@ -1128,12 +1277,20 @@ msgstr "Wijzig Server"
 msgid "Close modal"
 msgstr "Sluiten modaal"
 
+msgid "Update"
+msgstr "Update"
+
+msgid ""
+"Wizarr keeps this address for the Jellyfin, Emby and local accounts of this "
+"user. Wizarr does not send it to the media server."
+msgstr ""
+
 #, fuzzy
 msgid "Tabs"
 msgstr "Status"
 
 msgid "Local"
-msgstr ""
+msgstr "Lokaal"
 
 msgid "Notes"
 msgstr "Notities"
@@ -1143,17 +1300,17 @@ msgid "Permission Management"
 msgstr "API Sleutel Beheer"
 
 msgid "Toggle downloads permission"
-msgstr ""
+msgstr "Downloadrechten in-/uitschakelen"
 
 msgid "Toggle live TV permission"
-msgstr ""
+msgstr "Live-tv-rechten in-/uitschakelen"
 
 #, fuzzy
 msgid "Allow Camera Upload"
 msgstr "Camera Upload"
 
 msgid "Toggle camera upload permission"
-msgstr ""
+msgstr "Camera-uploadrechten in-/uitschakelen"
 
 #, fuzzy
 msgid "Library Access"
@@ -1165,9 +1322,13 @@ msgstr "Geen bibliotheken gevonden"
 
 msgid "Scan libraries from the invitation page to enable library restrictions"
 msgstr ""
+"Scan bibliotheken vanaf de uitnodigingspagina om bibliotheekbeperkingen in "
+"te schakelen"
 
 msgid "Click to toggle library access. Updates save automatically."
 msgstr ""
+"Klik om bibliotheektoegang in of uit te schakelen. Wijzigingen worden "
+"automatisch opgeslagen."
 
 #, fuzzy
 msgid "Expiry Management"
@@ -1175,9 +1336,6 @@ msgstr "API Sleutel Beheer"
 
 msgid "Expiry date"
 msgstr "Vervaldatum"
-
-msgid "Update"
-msgstr "Update"
 
 msgid "Current expiry"
 msgstr "Huidige vervaldatum"
@@ -1194,6 +1352,12 @@ msgstr "Voeg notities toe over deze gebruiker..."
 
 msgid "Update Notes"
 msgstr "Update Notities"
+
+msgid "Sync users from media servers"
+msgstr ""
+
+msgid "Sync"
+msgstr ""
 
 msgid "Link"
 msgstr "Koppel"
@@ -1299,6 +1463,12 @@ msgstr "Mislukt om passkey te registreren"
 msgid "Failed to complete passkey registration"
 msgstr "Registratie van passkey is mislukt"
 
+msgid "Request refused."
+msgstr ""
+
+msgid "Go back"
+msgstr ""
+
 msgid "Permission denied."
 msgstr "Toegang geweigerd."
 
@@ -1310,6 +1480,9 @@ msgstr "Er ontbreekt iets."
 
 msgid "Sorry, we can't find that page. It doesn't seem to exist!"
 msgstr "Sorry, we kunnen deze pagina niet vinden. Deze lijkt niet te bestaan!"
+
+msgid "Slow down."
+msgstr ""
 
 msgid "Internal Server Error."
 msgstr "Interne serverfout."
@@ -1335,26 +1508,26 @@ msgstr "Toevoegen Nieuwe Verbinding"
 msgid "Edit Connection"
 msgstr "Wijzig Verbinding"
 
-msgid "Overseerr/Jellyseerr Information"
-msgstr "Overseerr/Jellyseerr Informatie"
+msgid "Seerr Information"
+msgstr ""
 
 msgid ""
-"Overseerr and Jellyseerr automatically import new users by default. No API "
-"connection is required for Wizarr integration."
+"Seerr creates an account the first time someone signs in, so by default an "
+"invited user has no account there until they visit and log in themselves. "
+"Overseerr and Jellyseerr, which merged into Seerr, work the same way."
 msgstr ""
-"Overseerr and Jellyseer kunnen standaard automatisch gebruikers importeren. "
-"Geen API verbinding nodig voor Wizarr intergratie."
-
-msgid "To enable auto-import:"
-msgstr "Om automatisch importeren in te schakelen:"
 
 msgid ""
-"Go to your Overseerr/Jellyseerr Settings → Users → Enable 'Auto-approve new "
-"users' and 'Import Jellyfin/Plex users'"
+"Set the Service URL and turn on account creation below, and Wizarr signs "
+"them in during the invite so their account exists before they arrive. This "
+"uses the service's own sign-in route rather than an API key, so it needs "
+"'Enable New Plex Sign-In' under its Settings → Users."
 msgstr ""
-"Ga naar je Overseerr/Jellyseerr Instelling → Gebruikers → Schakel "
-"'Automatisch goedkeuren nieuwe gebruikers' en 'Importeer Jellyfin/Plex "
-"gebruikers' in"
+
+msgid ""
+"Must be https if the service has CSRF protection enabled, which sets its "
+"cookies Secure."
+msgstr ""
 
 msgid "Testing connection..."
 msgstr "Verbinding testen..."
@@ -1407,11 +1580,17 @@ msgstr ""
 msgid "New Agent"
 msgstr "Nieuwe Agent"
 
+msgid "User Key"
+msgstr ""
+
+msgid "API Token"
+msgstr ""
+
 msgid "Channel ID"
 msgstr "Kanaal ID"
 
 msgid "Bot Token"
-msgstr ""
+msgstr "Bot-token"
 
 #, fuzzy
 msgid "Chat ID"
@@ -1435,13 +1614,16 @@ msgid "User Joined"
 msgstr "Lid geworden"
 
 msgid "Update Available"
-msgstr ""
+msgstr "Update beschikbaar"
 
 msgid "Test & Create Agent"
 msgstr "Test & Creëer Agent"
 
 msgid "Add Server"
 msgstr "Toevoegen Server"
+
+msgid "Hide new users from login screens"
+msgstr ""
 
 msgid "Test & Add"
 msgstr "Test & Toevoegen"
@@ -1479,6 +1661,12 @@ msgstr "Test & Creëer Agent"
 msgid "Edit Server"
 msgstr "Wijzig Server"
 
+msgid "Loading…"
+msgstr "Laden…"
+
+msgid "Please select at least one server for the invitation."
+msgstr "Selecteer op zn minst een server voor de uitnodiging."
+
 msgid "Create Invitation"
 msgstr "Maak Uitnodiging"
 
@@ -1512,6 +1700,33 @@ msgstr "Wizard bundel"
 msgid "Automatic"
 msgstr "Automatisch"
 
+msgid "Target servers"
+msgstr "Doel servers"
+
+msgid "Invite to Plex Home"
+msgstr "Uitnodiging voor Plex Home"
+
+msgid "Allow Live TV Access"
+msgstr "Live TV Toegang Toestaan"
+
+msgid "Allow Mobile Uploads"
+msgstr "Mobiele Uploads Toestaan"
+
+#, fuzzy
+msgid "Max Active Sessions"
+msgstr "Actieve sessies"
+
+msgid "simultaneous devices"
+msgstr "gelijktijdige apparaten"
+
+msgid ""
+"Number of devices that can stream simultaneously. Set to 0 for unlimited."
+msgstr ""
+"Aantal apparaten dat gelijktijdig mag streamen. Stel in op 0 voor onbeperkt."
+
+msgid "Select Libraries"
+msgstr "Selecteer Bibliotheken"
+
 msgid "Advanced Options"
 msgstr "Geadvanceerde Opties"
 
@@ -1526,9 +1741,6 @@ msgstr "Duur"
 
 msgid "in days"
 msgstr "in dagen"
-
-msgid "Show Information"
-msgstr "Toon Informatie"
 
 msgid ""
 "When set, invited user(s) will be removed from the Plex server after a "
@@ -1547,35 +1759,8 @@ msgstr "Aanmaken API Sleutel"
 
 msgid "Automatically create an LDAP user when this invitation is accepted"
 msgstr ""
-
-msgid "Target servers"
-msgstr "Doel servers"
-
-msgid "Invite to Plex Home"
-msgstr "Uitnodiging voor Plex Home"
-
-msgid "Allow Live TV Access"
-msgstr "Live TV Toegang Toestaan"
-
-msgid "Allow Mobile Uploads"
-msgstr "Mobiele Uploads Toestaan"
-
-#, fuzzy
-msgid "Max Active Sessions"
-msgstr "Actieve sessies"
-
-msgid "simultaneous devices"
-msgstr ""
-
-msgid ""
-"Number of devices that can stream simultaneously. Set to 0 for unlimited."
-msgstr ""
-
-msgid "Select Libraries"
-msgstr "Selecteer Bibliotheken"
-
-msgid "Loading…"
-msgstr "Laden…"
+"Maak automatisch een LDAP-gebruiker aan wanneer deze uitnodiging wordt "
+"geaccepteerd"
 
 msgid "Successfully generated an Invitation!"
 msgstr "Uitnodiging succesvol gegenereerd!"
@@ -1592,15 +1777,12 @@ msgstr "De link is gekopieerd naar het klembord!"
 msgid "Create Another"
 msgstr "Maak nog een"
 
-msgid "Please select at least one server for the invitation."
-msgstr "Selecteer op zn minst een server voor de uitnodiging."
-
 #, fuzzy
 msgid "Password Reset Link"
 msgstr "Wachtwoord (optioneel)"
 
 msgid "Generate Password Reset Link"
-msgstr ""
+msgstr "Wachtwoordresetlink genereren"
 
 #, fuzzy
 msgid "Password reset link for"
@@ -1611,14 +1793,16 @@ msgid "Link expires:"
 msgstr "Verloopt"
 
 msgid "Reset Link (Click to copy)"
-msgstr ""
+msgstr "Resetlink (klik om te kopiëren)"
 
 msgid ""
 "Send this link to the user. They can use it once to reset their password."
 msgstr ""
+"Stuur deze link naar de gebruiker. De link kan één keer worden gebruikt om "
+"het wachtwoord opnieuw in te stellen."
 
 msgid "Reset Code"
-msgstr ""
+msgstr "Resetcode"
 
 #, fuzzy
 msgid "Security Notes:"
@@ -1629,10 +1813,10 @@ msgid "This link can only be used once"
 msgstr "Deze actie kan niet ongedaan worden gemaakt."
 
 msgid "It expires in 24 hours"
-msgstr ""
+msgstr "Verloopt na 24 uur"
 
 msgid "Send it securely (email, message, etc.)"
-msgstr ""
+msgstr "Verstuur deze veilig, bijvoorbeeld via e-mail of bericht"
 
 #, fuzzy
 msgid "Generate a secure password reset link for"
@@ -1643,7 +1827,7 @@ msgid "Generate Reset Link"
 msgstr "Algemene Instellingen"
 
 msgid "The link will be valid for 24 hours and can only be used once."
-msgstr ""
+msgstr "De link is 24 uur geldig en kan maar één keer worden gebruikt."
 
 #, fuzzy
 msgid "Copy Link"
@@ -1658,7 +1842,7 @@ msgid "Reset link copied to clipboard!"
 msgstr "De link is gekopieerd naar het klembord!"
 
 msgid "Please manually copy the link"
-msgstr ""
+msgstr "Kopieer de link handmatig"
 
 msgid "Import Wizard Steps"
 msgstr "Importeer Wizard Stappen"
@@ -1700,13 +1884,13 @@ msgid "Add Preset Wizard Step"
 msgstr "Toevoegen Vooringesteld Wizard Stap"
 
 msgid "Choose when this step should be shown to users"
-msgstr ""
+msgstr "Kies wanneer deze stap aan gebruikers wordt getoond"
 
 msgid "Your Discord server ID"
 msgstr "Je Discord server ID"
 
-msgid "URL to your Overseerr/Ombi instance"
-msgstr "ULR naar je Overseerr/Ombi omgeving"
+msgid "URL to your Seerr/Ombi instance"
+msgstr ""
 
 msgid "Create Step"
 msgstr "Creëer Stap"
@@ -1716,7 +1900,7 @@ msgid "Add..."
 msgstr "Toevoegen"
 
 msgid "Widgets"
-msgstr ""
+msgstr "Widgets"
 
 #, fuzzy
 msgid "Recently Added Media"
@@ -1726,11 +1910,17 @@ msgstr "Recent toegevoegd"
 msgid "Show recent content"
 msgstr "Geen recente content gevonden"
 
-msgid "Button"
+msgid "Collection Media"
 msgstr ""
 
-msgid "Add a clickable link button"
+msgid "Show media from a Plex collection"
 msgstr ""
+
+msgid "Button"
+msgstr "Knop"
+
+msgid "Add a clickable link button"
+msgstr "Klikbare knop met link toevoegen"
 
 #, fuzzy
 msgid "Elements"
@@ -1741,7 +1931,7 @@ msgid "Card"
 msgstr "Wizard"
 
 msgid "Add a styled content card"
-msgstr ""
+msgstr "Opgemaakte contentkaart toevoegen"
 
 msgid "Delete API Key"
 msgstr "Verwijder API Sleutel"
@@ -1751,6 +1941,53 @@ msgstr "Geen API sleutels"
 
 msgid "Get started by creating a new API key."
 msgstr "Begin met het maken van een nieuwe API-sleutel."
+
+msgid "Content Restrictions"
+msgstr ""
+
+msgid ""
+"Plex hides content from the invited user with these filters. Separate values "
+"with commas. Leave a field empty for no filter. Requires Plex Pass."
+msgstr ""
+
+msgid "Movies"
+msgstr ""
+
+msgid "E.g. G, PG, PG-13"
+msgstr ""
+
+msgid "E.g. R, NC-17"
+msgstr ""
+
+msgid "TV Shows"
+msgstr ""
+
+msgid "E.g. TV-Y, TV-G"
+msgstr ""
+
+msgid "E.g. TV-MA"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Exclude labels"
+msgstr ""
+
+msgid "E.g. private"
+msgstr ""
+
+msgid "Allow only labels"
+msgstr ""
+
+msgid "E.g. kids"
+msgstr ""
+
+msgid "Allow only ratings"
+msgstr ""
+
+msgid "Exclude ratings"
+msgstr ""
 
 msgid "Media Servers"
 msgstr "Media Servers"
@@ -1807,8 +2044,11 @@ msgstr "Verbinding Naam"
 msgid "Media Server"
 msgstr "Media Server"
 
-msgid "Overseerr (Info)"
-msgstr "Overseerr (Info)"
+msgid "Seerr"
+msgstr ""
+
+msgid "Seerr (Info)"
+msgstr ""
 
 msgid "Ombi"
 msgstr "Ombi"
@@ -1851,6 +2091,11 @@ msgstr "Weergave"
 msgid "Configure how your application appears to users"
 msgstr "Configureer hoe de applicatie voor gebruikers wordt weergegeven"
 
+msgid ""
+"Which server's posters fill the background of the public join page. 'The "
+"server the invite is for' shows nothing without a valid invite."
+msgstr ""
+
 msgid "Access Control"
 msgstr "Toegangsbeheer"
 
@@ -1865,14 +2110,14 @@ msgid "User Management"
 msgstr "API Sleutel Beheer"
 
 msgid "Configure how users are managed when invitations expire"
-msgstr ""
+msgstr "Stel in hoe gebruikers worden beheerd wanneer uitnodigingen verlopen"
 
 #, fuzzy
 msgid "Server Capabilities"
 msgstr "servers online"
 
 msgid "Supports Disable:"
-msgstr ""
+msgstr "Ondersteunt uitschakelen:"
 
 #, fuzzy
 msgid "Delete Only:"
@@ -1882,12 +2127,16 @@ msgid ""
 "If 'Disable User' is selected but the server does not support it, the user "
 "will be deleted instead."
 msgstr ""
+"Als ‘Gebruiker uitschakelen’ is geselecteerd maar de server dit niet "
+"ondersteunt, wordt de gebruiker in plaats daarvan verwijderd."
 
 msgid "Choose what happens to users when their invitation expires"
-msgstr ""
+msgstr "Kies wat er met gebruikers gebeurt wanneer hun uitnodiging verloopt"
 
 msgid "Immediately process all expired users based on the expiry action above"
 msgstr ""
+"Verwerk alle verlopen gebruikers direct op basis van de bovenstaande "
+"verloopactie"
 
 msgid "API Key Management"
 msgstr "API Sleutel Beheer"
@@ -1945,13 +2194,13 @@ msgid "Experimental"
 msgstr "Verwijder Agent"
 
 msgid "Configure LDAP for user authentication and management"
-msgstr ""
+msgstr "Configureer LDAP voor gebruikersauthenticatie en -beheer"
 
 msgid "Enable LDAP"
-msgstr ""
+msgstr "LDAP inschakelen"
 
 msgid "Turn on LDAP integration"
-msgstr ""
+msgstr "LDAP-integratie inschakelen"
 
 #, fuzzy
 msgid "Connection"
@@ -1962,7 +2211,7 @@ msgid "LDAP server connection"
 msgstr "Bijwerken verbinding"
 
 msgid "e.g., ldap://server:3890 or ldaps://server:6360"
-msgstr ""
+msgstr "bijv. ldap://server:3890 of ldaps://server:6360"
 
 #, fuzzy
 msgid "Use TLS"
@@ -1973,23 +2222,28 @@ msgid "Verify Cert"
 msgstr "Geverifieerd"
 
 msgid "Encrypted before storage"
-msgstr ""
+msgstr "Versleuteld vóór opslag"
 
 #, fuzzy
 msgid "User & Group Settings"
 msgstr "Instellingen Opslaan"
 
 msgid "Where to find users and groups"
+msgstr "Waar gebruikers en groepen gevonden worden"
+
+msgid ""
+"Optional. User sync imports only the users that match this filter and the "
+"user object class. Login does not use this filter."
 msgstr ""
 
 msgid "Optional - only needed for admin group restriction"
-msgstr ""
+msgstr "Optioneel — alleen nodig voor beperking tot beheerdersgroep"
 
 msgid "Sync Groups"
-msgstr ""
+msgstr "Groepen synchroniseren"
 
 msgid "Sync LDAP groups to populate admin group selection"
-msgstr ""
+msgstr "Synchroniseer LDAP-groepen om de beheerdersgroepselectie te vullen"
 
 #, fuzzy
 msgid "Advanced Settings"
@@ -1999,33 +2253,39 @@ msgid ""
 "Defaults are optimized for LLDAP. Only change if using a different LDAP "
 "server."
 msgstr ""
+"De standaardwaarden zijn geoptimaliseerd voor LLDAP. Wijzig dit alleen als "
+"je een andere LDAP-server gebruikt."
 
 #, fuzzy
 msgid "Manage all users - both LDAP and local authentication"
 msgstr "Beheer je passkeys voor wachtwoordloos authenticatie."
 
 msgid "Sync from LDAP"
-msgstr ""
+msgstr "Synchroniseren vanuit LDAP"
 
 msgid ""
 "Users can authenticate via LDAP or locally. Sync automatically imports new "
 "users from LDAP."
 msgstr ""
+"Gebruikers kunnen inloggen via LDAP of lokaal. Synchronisatie importeert "
+"automatisch nieuwe gebruikers vanuit LDAP."
 
 #, fuzzy
 msgid "Admin Authentication"
 msgstr "Geen openstaande 2FA authenicatie"
 
 msgid "Allow administrators to log in using LDAP"
-msgstr ""
+msgstr "Beheerders toestaan om via LDAP in te loggen"
 
 msgid "Allow Admin Login via LDAP"
-msgstr ""
+msgstr "Beheerderslogin via LDAP toestaan"
 
 msgid "Enable admin login using LDAP credentials"
-msgstr ""
+msgstr "Inloggen als beheerder met LDAP-inloggegevens inschakelen"
 
-msgid "Optional: Restrict admin access to members of this LDAP group"
+msgid ""
+"Required for admin login via LDAP: only members of this LDAP group can sign "
+"in as admins"
 msgstr ""
 
 msgid "Notification Agents"
@@ -2086,17 +2346,22 @@ msgid "Which media server should trigger invitations to this external service"
 msgstr ""
 "Welke mediaserver moet uitnodigingen voor deze externe service activeren"
 
-msgid "Open your Overseerr/Jellyseerr admin panel"
-msgstr "Open je Overseerr/Jellyseer beheer paneel"
+msgid "To have Wizarr create the account instead:"
+msgstr ""
 
-msgid "Navigate to Settings → Users"
-msgstr "Navigeer naar Instellingen → Gebruikers"
+msgid "Set the Service URL below"
+msgstr ""
 
-msgid "Enable 'Auto-approve new users'"
-msgstr "Inschakelen 'Automatisch goedkeuren nieuwe gebruikers'"
+msgid "Turn on account creation below"
+msgstr ""
 
-msgid "Enable 'Import Jellyfin/Plex users'"
-msgstr "Inschakelen 'Importeren Jellyfin/Plex gebruikers'"
+msgid "In the service, enable Settings → Users → 'Enable New Plex Sign-In'"
+msgstr ""
+
+msgid ""
+"This uses the service's own sign-in route, so there is no API key to "
+"configure."
+msgstr ""
 
 msgid "The full URL to your external service instance"
 msgstr "De volledige URL van je externe service omgeving"
@@ -2130,7 +2395,7 @@ msgid "Add Step to Bundle"
 msgstr "Toevoegen stappen aan bundel"
 
 msgid "No bundles available yet"
-msgstr ""
+msgstr "Er zijn nog geen bundels beschikbaar"
 
 msgid "Add Preset"
 msgstr "Voorinstelling Toevoegen"
@@ -2163,6 +2428,8 @@ msgstr "Geen recente uitnodigingen geaccepteerd"
 
 msgid "Steps shown to users before they accept the invitation"
 msgstr ""
+"Stappen die aan gebruikers worden getoond voordat ze de uitnodiging "
+"accepteren"
 
 msgid "Are you sure you want to delete this step?"
 msgstr "Weet je zeker dat je deze stap wilt verwijderen?"
@@ -2177,16 +2444,17 @@ msgstr "Vul je uitnodigingscode in"
 
 msgid "Steps shown to users after they accept the invitation"
 msgstr ""
+"Stappen die aan gebruikers worden getoond nadat ze de uitnodiging accepteren"
 
 #, fuzzy
 msgid "No post-invite steps configured"
 msgstr "Geen servers geconfigureerd"
 
 msgid "Additional Categories"
-msgstr ""
+msgstr "Extra categorieën"
 
 msgid "Steps that use custom categories keep their order here."
-msgstr ""
+msgstr "Stappen met aangepaste categorieën behouden hier hun volgorde."
 
 #, fuzzy
 msgid "Orphaned Steps"
@@ -2196,6 +2464,8 @@ msgid ""
 "These entries no longer have an associated step. Remove them to keep the "
 "bundle tidy."
 msgstr ""
+"Deze items zijn niet meer gekoppeld aan een stap. Verwijder ze om de bundel "
+"overzichtelijk te houden."
 
 msgid "Step deleted (orphaned)"
 msgstr "Stap verwijderd (verweesd)"
@@ -2329,6 +2599,9 @@ msgid ""
 "Are you sure you want to reset all steps for %(server)s to defaults? This "
 "will delete all custom steps and reimport the default ones."
 msgstr ""
+"Weet je zeker dat je alle stappen voor %(server)s wilt terugzetten naar de "
+"standaardinstellingen? Hiermee worden alle aangepaste stappen verwijderd en "
+"worden de standaardstappen opnieuw geïmporteerd."
 
 #, fuzzy, python-format
 msgid "Reset %(server)s Steps to Defaults"
@@ -2343,6 +2616,12 @@ msgstr "Configureer Wizarr"
 
 msgid "Create an account"
 msgstr "Maak een account"
+
+msgid "Pagination"
+msgstr ""
+
+msgid "Show more"
+msgstr ""
 
 msgid "Unlimited"
 msgstr "Ongelimiteerd"
@@ -2413,6 +2692,25 @@ msgstr "Huidige Wachtwoord"
 msgid "Remove user"
 msgstr "Verwijder gebruiker"
 
+msgid "Setup Guide"
+msgstr ""
+
+msgid "Select your server to open its setup guide."
+msgstr ""
+
+#, python-format
+msgid "Open the setup guide for %(name)s"
+msgstr ""
+
+msgid ""
+"This page is for invited users. Open the link from your invitation to start."
+msgstr ""
+
+msgid ""
+"If you already accepted your invitation, ask the server administrator for "
+"help."
+msgstr ""
+
 #, fuzzy
 msgid "Before Invitation"
 msgstr "Maak Uitnodiging"
@@ -2426,6 +2724,649 @@ msgstr "Vorige"
 
 msgid "Click the link in this step to be able to continue"
 msgstr "Klik de link in deze stap om door te gaan"
+
+msgid "What is Audiobookshelf?"
+msgstr ""
+
+msgid "Welcome to Our Audiobookshelf Server"
+msgstr ""
+
+msgid ""
+"Great news — you now have access to our **audiobook & podcast library** "
+"through Audiobookshelf!"
+msgstr ""
+
+msgid ""
+"Audiobookshelf is a self-hosted audiobook and podcast server that lets "
+"people share their audio collections with friends and family. If you're "
+"here, it means you've been invited to join ours — welcome!"
+msgstr ""
+
+msgid "What You'll Get"
+msgstr ""
+
+msgid "Access to our constantly updated audiobooks and podcasts"
+msgstr ""
+
+msgid "Listen on-demand or download for offline listening"
+msgstr ""
+
+msgid "Track your progress across all devices"
+msgstr ""
+
+msgid "Download Audiobookshelf Clients"
+msgstr ""
+
+msgid ""
+"Audiobookshelf has many clients from which you can listen to our audiobooks!"
+msgstr ""
+
+msgid "Listen Anywhere"
+msgstr ""
+
+msgid ""
+"Audiobookshelf works almost everywhere — install the app on your favourite "
+"devices:"
+msgstr ""
+
+msgid "Web App"
+msgstr ""
+
+msgid "Tips for the best experience"
+msgstr ""
+
+msgid "Get the best listening experience"
+msgstr ""
+
+msgid ""
+"Audiobookshelf offers great features, but here's how to make sure you get "
+"the best experience:"
+msgstr ""
+
+msgid "Download for offline listening"
+msgstr ""
+
+msgid "Tap any audiobook → Download to enjoy without internet"
+msgstr ""
+
+msgid "Adjust playback speed"
+msgstr ""
+
+msgid "Player controls → set speed from 0.5x to 3x"
+msgstr ""
+
+msgid "Enable sleep timer"
+msgstr ""
+
+msgid "Perfect for bedtime listening — auto-stops playback"
+msgstr ""
+
+msgid "Happy listening!"
+msgstr ""
+
+msgid "Go to Audiobookshelf"
+msgstr ""
+
+msgid "What is Emby?"
+msgstr ""
+
+msgid "Welcome to Our Emby Server"
+msgstr ""
+
+msgid "Great news — you now have access to our **media library** through Emby!"
+msgstr ""
+
+msgid ""
+"Emby is a powerful media server that lets people share their film and TV "
+"libraries with friends and family. If you're here, it means you've been "
+"invited to join ours — welcome!"
+msgstr ""
+
+msgid "Access to our constantly updated list of movies and shows"
+msgstr ""
+
+msgid "Watch on-demand or download for offline viewing"
+msgstr ""
+
+msgid "Personalised watchlists & recommendations"
+msgstr ""
+
+msgid "Download Emby Clients"
+msgstr ""
+
+msgid "Emby has many clients from which you can view our media!"
+msgstr ""
+
+msgid "Watch Anywhere"
+msgstr ""
+
+msgid ""
+"Emby works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+
+msgid "Mobile"
+msgstr ""
+
+msgid "iOS & Android phones/tablets"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Windows, macOS, Linux"
+msgstr ""
+
+msgid "Smart TVs & Streaming Devices"
+msgstr ""
+
+msgid "Apple TV, Fire TV, Roku, Chromecast, Android TV"
+msgstr ""
+
+msgid "Consoles"
+msgstr ""
+
+msgid "PlayStation & Xbox"
+msgstr ""
+
+msgid "Watch instantly in your browser"
+msgstr ""
+
+msgid "⬇️ Download Emby Clients"
+msgstr ""
+
+msgid "Get the best quality"
+msgstr ""
+
+msgid ""
+"Emby offers great quality, but here's how to make sure you get the best "
+"experience:"
+msgstr ""
+
+msgid "Force original quality"
+msgstr ""
+
+msgid "Settings → Playback → set"
+msgstr ""
+
+msgid "to"
+msgstr ""
+
+msgid "Maximum"
+msgstr ""
+
+msgid "Enable hardware decoding"
+msgstr ""
+
+msgid "Settings → Playback → enable for smoother 4K"
+msgstr ""
+
+msgid "Use a wired connection"
+msgstr ""
+
+msgid "if you're on a smart-TV for stutter-free 4K."
+msgstr ""
+
+msgid "Happy viewing!"
+msgstr ""
+
+msgid "Go to Emby"
+msgstr ""
+
+msgid "What is Jellyfin?"
+msgstr ""
+
+msgid "Welcome to Our Jellyfin Server"
+msgstr ""
+
+msgid ""
+"Great news — you now have access to our **media library** through Jellyfin!"
+msgstr ""
+
+msgid ""
+"Jellyfin is a free, open-source media server that lets people share their "
+"film and TV libraries with friends and family. If you're here, it means "
+"you've been invited to join ours — welcome!"
+msgstr ""
+
+msgid "Download Jellyfin Clients"
+msgstr ""
+
+msgid "Jellyfin has many clients from which you can view our media!"
+msgstr ""
+
+msgid ""
+"Jellyfin works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+
+msgid "⬇️ Download Jellyfin Clients"
+msgstr ""
+
+msgid ""
+"Jellyfin offers great quality, but here's how to make sure you get the best "
+"experience:"
+msgstr ""
+
+msgid "Go to Jellyfin"
+msgstr ""
+
+msgid "Welcome to your digital library"
+msgstr ""
+
+msgid "Great news! You now have access to our comic and manga collection."
+msgstr ""
+
+msgid ""
+"Kavita lets people share their digital libraries with friends. Read comics, "
+"manga, and books directly in your browser or mobile app."
+msgstr ""
+
+msgid "How do I read stuff?"
+msgstr ""
+
+msgid ""
+"Open Kavita in your browser, sign in with your new account, and start "
+"reading. You can also use mobile apps for a better experience."
+msgstr ""
+
+msgid "Open Kavita"
+msgstr ""
+
+msgid "Want to read on your phone?"
+msgstr ""
+
+msgid "Download a comic reader app for the best mobile experience."
+msgstr ""
+
+msgid "Android"
+msgstr ""
+
+msgid "Popular manga reader with Kavita support"
+msgstr ""
+
+msgid "Great for comics and books"
+msgstr ""
+
+msgid "iOS"
+msgstr ""
+
+msgid "Premium comic reader with Kavita integration"
+msgstr ""
+
+msgid "Full-featured comic reader"
+msgstr ""
+
+msgid "Connect your app"
+msgstr ""
+
+msgid "Use this OPDS URL in your reader app:"
+msgstr ""
+
+msgid "Login with your Kavita username and password."
+msgstr ""
+
+msgid "Your library includes"
+msgstr ""
+
+msgid ""
+"Browse collections of comics, manga, light novels, and digital books. "
+"Everything is organized by series and automatically tracks your reading "
+"progress."
+msgstr ""
+
+msgid "Cool features"
+msgstr ""
+
+msgid "Pick up exactly where you left off"
+msgstr ""
+
+msgid "Create custom reading lists"
+msgstr ""
+
+msgid "Find content by title, author, or genre"
+msgstr ""
+
+msgid "Easy on the eyes for night reading"
+msgstr ""
+
+msgid "Get the best reading experience"
+msgstr ""
+
+msgid "Kavita has some handy settings to make reading more comfortable:"
+msgstr ""
+
+msgid "Set reading direction"
+msgstr ""
+
+msgid "Settings → Reader → set manga to right-to-left"
+msgstr ""
+
+msgid "Enable dark mode"
+msgstr ""
+
+msgid "Perfect for night reading"
+msgstr ""
+
+msgid "Use keyboard shortcuts"
+msgstr ""
+
+msgid "Space for next page, arrows to navigate"
+msgstr ""
+
+msgid "What is Komga?"
+msgstr ""
+
+msgid "Welcome to Our Komga Server"
+msgstr ""
+
+msgid ""
+"Great news — you now have access to our **digital comic and manga library** "
+"through Komga!"
+msgstr ""
+
+msgid ""
+"Komga is a free, open-source media server designed specifically for comics, "
+"manga, and digital books. If you're here, it means you've been invited to "
+"join our library — welcome!"
+msgstr ""
+
+msgid "Access to our constantly updated collection of comics and manga"
+msgstr ""
+
+msgid "Read online directly in your browser"
+msgstr ""
+
+msgid "Download for offline reading on your favorite devices"
+msgstr ""
+
+msgid "Track your reading progress automatically"
+msgstr ""
+
+msgid "Support for multiple formats (CBZ, CBR, PDF, EPUB)"
+msgstr ""
+
+msgid "Download Komga Clients"
+msgstr ""
+
+msgid ""
+"Komga has many compatible readers from which you can enjoy your comics and "
+"manga!"
+msgstr ""
+
+msgid "Read Anywhere"
+msgstr ""
+
+msgid ""
+"Komga works with many popular comic readers — install apps on your favorite "
+"devices:"
+msgstr ""
+
+msgid "iOS (Panels, Chunky) & Android (Mihon/Tachiyomi, Komga Client)"
+msgstr ""
+
+msgid "Windows (CDisplayEx, YACReader), macOS & Linux (YACReader)"
+msgstr ""
+
+msgid "Tablets"
+msgstr ""
+
+msgid "iPad & Android tablets with comic reader apps"
+msgstr ""
+
+msgid "Read instantly in your browser at"
+msgstr ""
+
+msgid "E-Readers"
+msgstr ""
+
+msgid "KOReader and other OPDS-compatible readers"
+msgstr ""
+
+msgid "📚 View Compatible Readers"
+msgstr ""
+
+msgid "Library Features"
+msgstr ""
+
+msgid "Komga Features"
+msgstr ""
+
+msgid "Discover all the features available to enhance your reading experience!"
+msgstr ""
+
+msgid "Reading Experience"
+msgstr ""
+
+msgid "Webtoon Mode"
+msgstr ""
+
+msgid "Perfect for manga and webtoons with continuous scrolling"
+msgstr ""
+
+msgid "Page-by-Page"
+msgstr ""
+
+msgid "Traditional comic book reading experience"
+msgstr ""
+
+msgid "Zoom & Pan"
+msgstr ""
+
+msgid "Get detailed views of artwork"
+msgstr ""
+
+msgid "Auto Bookmarks"
+msgstr ""
+
+msgid "Your progress is saved automatically"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Series Collections"
+msgstr ""
+
+msgid "Browse comics organized by series"
+msgstr ""
+
+msgid "Custom Collections"
+msgstr ""
+
+msgid "Curated collections by themes and genres"
+msgstr ""
+
+msgid "Smart Tags"
+msgstr ""
+
+msgid "Filter by genres, authors, publishers, and more"
+msgstr ""
+
+msgid "Advanced Search"
+msgstr ""
+
+msgid "Find specific titles instantly"
+msgstr ""
+
+msgid "Personal Features"
+msgstr ""
+
+msgid "Reading Progress"
+msgstr ""
+
+msgid "Track which issues you've completed"
+msgstr ""
+
+msgid "Continue Reading"
+msgstr ""
+
+msgid "Reading Lists"
+msgstr ""
+
+msgid "Create and manage custom reading lists"
+msgstr ""
+
+msgid "On Deck"
+msgstr ""
+
+msgid "See your next suggested reads"
+msgstr ""
+
+msgid ""
+"Komga offers a great reading experience, but here's how to make it even "
+"better:"
+msgstr ""
+
+msgid "Choose the right reader mode"
+msgstr ""
+
+msgid "Use webtoon mode for manga, page-by-page for traditional comics"
+msgstr ""
+
+msgid "Adjust reading direction"
+msgstr ""
+
+msgid "Settings → Reader → set right-to-left for manga"
+msgstr ""
+
+msgid "Easier on your eyes during night reading sessions"
+msgstr ""
+
+msgid "Use full-screen mode"
+msgstr ""
+
+msgid "Press F11 in browser for distraction-free reading"
+msgstr ""
+
+msgid "Download for offline"
+msgstr ""
+
+msgid "Download comics to mobile apps for reading without internet"
+msgstr ""
+
+msgid "Happy reading!"
+msgstr ""
+
+msgid "Go to Komga"
+msgstr ""
+
+msgid "What is Plex?"
+msgstr ""
+
+msgid "Welcome to Our Plex Server"
+msgstr ""
+
+msgid "Great news — you now have access to our **media library** through Plex!"
+msgstr ""
+
+msgid ""
+"Plex lets people share their film and TV libraries with friends and family. "
+"If you're here, it means you've been invited to join ours — welcome!"
+msgstr ""
+
+msgid "Download Plex Clients"
+msgstr ""
+
+msgid "Plex has many clients from which you can view our media!"
+msgstr ""
+
+msgid ""
+"Plex works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+
+msgid "Apple TV, Fire TV, Roku, Chromecast"
+msgstr ""
+
+msgid "⬇️ Download Plex Clients"
+msgstr ""
+
+msgid ""
+"Plex sometimes defaults to low quality or shows its own adverts first. "
+"Here's how to fix that:"
+msgstr ""
+
+msgid "Disable trailers & extras"
+msgstr ""
+
+msgid "Settings → Experience → untick"
+msgstr ""
+
+msgid "Show cinematic trailers"
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Go to Plex"
+msgstr ""
+
+msgid "Welcome to RomM"
+msgstr ""
+
+msgid "Great news! You now have access to our game collection."
+msgstr ""
+
+msgid "Open RomM"
+msgstr ""
+
+#~ msgid "No pending 2FA authentication"
+#~ msgstr "Geen openstaande 2FA authenicatie"
+
+#~ msgid "Optional: Restrict admin access to members of this LDAP group"
+#~ msgstr "Optioneel: beperk beheerderstoegang tot leden van deze LDAP-groep"
+
+#~ msgid "Show Information"
+#~ msgstr "Toon Informatie"
+
+#~ msgid "Please log in to continue"
+#~ msgstr "Log in om door te gaan"
+
+#~ msgid "Overseerr/Ombi URL"
+#~ msgstr "Overseerr/Ombi URL"
+
+#~ msgid "Invalid API token or insufficient permissions."
+#~ msgstr "Ongeldige API sleutel of onvoldoende rechten."
+
+#~ msgid "API token lacks required permissions."
+#~ msgstr "API sleutel mist vereiste rechten."
+
+#~ msgid "Overseerr/Jellyseerr Information"
+#~ msgstr "Overseerr/Jellyseerr Informatie"
+
+#~ msgid "URL to your Overseerr/Ombi instance"
+#~ msgstr "ULR naar je Overseerr/Ombi omgeving"
+
+#~ msgid "Overseerr (Info)"
+#~ msgstr "Overseerr (Info)"
+
+#~ msgid ""
+#~ "Overseerr and Jellyseerr automatically import new users by default. No "
+#~ "API connection is required for Wizarr integration."
+#~ msgstr ""
+#~ "Overseerr and Jellyseer kunnen standaard automatisch gebruikers "
+#~ "importeren. Geen API verbinding nodig voor Wizarr intergratie."
+
+#~ msgid "To enable auto-import:"
+#~ msgstr "Om automatisch importeren in te schakelen:"
+
+#~ msgid ""
+#~ "Go to your Overseerr/Jellyseerr Settings → Users → Enable 'Auto-approve "
+#~ "new users' and 'Import Jellyfin/Plex users'"
+#~ msgstr ""
+#~ "Ga naar je Overseerr/Jellyseerr Instelling → Gebruikers → Schakel "
+#~ "'Automatisch goedkeuren nieuwe gebruikers' en 'Importeer Jellyfin/Plex "
+#~ "gebruikers' in"
+
+#~ msgid "Open your Overseerr/Jellyseerr admin panel"
+#~ msgstr "Open je Overseerr/Jellyseer beheer paneel"
+
+#~ msgid "Navigate to Settings → Users"
+#~ msgstr "Navigeer naar Instellingen → Gebruikers"
+
+#~ msgid "Enable 'Auto-approve new users'"
+#~ msgstr "Inschakelen 'Automatisch goedkeuren nieuwe gebruikers'"
+
+#~ msgid "Enable 'Import Jellyfin/Plex users'"
+#~ msgstr "Inschakelen 'Importeren Jellyfin/Plex gebruikers'"
 
 #~ msgid "No one is watching"
 #~ msgstr "Niemand is aan het kijken"

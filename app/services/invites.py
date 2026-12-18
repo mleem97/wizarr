@@ -4,7 +4,7 @@ import secrets
 import string
 from typing import Any
 
-from sqlalchemy import and_  # type: ignore
+from sqlalchemy import and_, or_  # type: ignore
 
 from app.extensions import db
 from app.models import (
@@ -15,6 +15,7 @@ from app.models import (
     invitation_servers,
     invitation_users,
 )
+from app.services.plex_restrictions import PlexRestrictions
 
 MIN_CODESIZE = 6  # Minimum allowed invite code length
 MAX_CODESIZE = 10  # Maximum allowed invite code length (default for generated codes)
@@ -68,7 +69,7 @@ def _get_form_list(form: Any, key: str) -> list[str]:
 def create_invite(form: Any) -> Invitation:
     """Takes a WTForms or dict-like `form` with the same keys as your old version."""
     # generate or validate provided code
-    code = (form.get("code") or _generate_code()).upper()
+    code = (form.get("code") or _generate_code()).strip().upper()
 
     if (
         not (MIN_CODESIZE <= len(code) <= MAX_CODESIZE)
@@ -98,6 +99,42 @@ def create_invite(form: Any) -> Invitation:
     plex_servers = [s for s in servers if s.server_type == "plex"]
     other_servers = [s for s in servers if s.server_type != "plex"]
     servers = plex_servers + other_servers
+
+    # Validate the library selection before creating anything. The invite picker
+    # (server_library_picker.html) emits a hidden `library_picker_used` marker; if
+    # it is present but no box is checked, the admin opened the picker and cleared
+    # it. That is almost always a mistake rather than a request for an invite that
+    # grants nothing (which the media backends cannot represent anyway), so reject
+    # it and point them at the permissive default. When the picker was never opened
+    # there is no marker and the redeem-time fallback still grants all enabled
+    # libraries, so unattended invites are unaffected.
+    #
+    # The submitted IDs are validated by resolving them against Library rows that
+    # actually belong to one of the selected servers, not by their raw presence:
+    # a stale or nonexistent ID would otherwise pass this check while resolving
+    # to zero libraries below, committing an unscoped invite that the picker
+    # appeared to have restricted.
+    selected_library_ids = [
+        int(lid) for lid in _get_form_list(form, "libraries") if str(lid).isdigit()
+    ]
+    resolved_libraries = (
+        Library.query.filter(
+            Library.id.in_(selected_library_ids),
+            Library.server_id.in_([s.id for s in servers]),
+        ).all()
+        if selected_library_ids
+        else []
+    )
+    if form.get("library_picker_used") and not resolved_libraries:
+        raise ValueError(
+            "Select at least one library, or leave the library selector "
+            "untouched to grant access to all enabled libraries."
+        )
+
+    # Only a Plex share can carry these filters.
+    restrictions = (
+        PlexRestrictions.from_form(form) if plex_servers else PlexRestrictions()
+    )
 
     invite = Invitation(
         code=code,
@@ -132,6 +169,7 @@ def create_invite(form: Any) -> Invitation:
             and str(form.get("max_active_sessions")).strip().isdigit()
             else None
         ),
+        **restrictions.invitation_columns(),
     )
     db.session.add(invite)
     db.session.flush()  # so invite.id exists, but not yet committed
@@ -149,44 +187,25 @@ def create_invite(form: Any) -> Invitation:
 
         invite.servers.extend(servers)
 
-    # Wire up library associations
-    selected = _get_form_list(
-        form, "libraries"
-    )  # these are now library IDs (not external_ids)
-    if selected:
-        # Convert string IDs to integers and filter out invalid values
-        try:
-            library_ids = [int(lid) for lid in selected if lid.isdigit()]
-        except (ValueError, AttributeError):
-            library_ids = []
+    # Wire up library associations (resolved_libraries computed and validated above)
+    if resolved_libraries:
+        # Clear any existing library associations for this invite to avoid UNIQUE constraint violations
+        # This handles cases where there might be leftover data from previous attempts
+        from app.models import invite_libraries
 
-        if library_ids:
-            # Clear any existing library associations for this invite to avoid UNIQUE constraint violations
-            # This handles cases where there might be leftover data from previous attempts
-            from app.models import invite_libraries
+        db.session.execute(
+            invite_libraries.delete().where(invite_libraries.c.invite_id == invite.id)
+        )
+        db.session.flush()  # Ensure the delete is committed before adding new records
 
-            db.session.execute(
-                invite_libraries.delete().where(
-                    invite_libraries.c.invite_id == invite.id
-                )
-            )
-            db.session.flush()  # Ensure the delete is committed before adding new records
-
-            # Look up the Library objects by their IDs
-            # Also ensure they belong to one of the selected servers
-            server_ids = [s.id for s in servers]
-            libs = Library.query.filter(
-                Library.id.in_(library_ids), Library.server_id.in_(server_ids)
-            ).all()
-
-            # Since we're now using unique library IDs from the frontend,
-            # we shouldn't have duplicates, but we'll keep the deduplication
-            # logic as a safety measure
-            seen_lib_ids = set()
-            for lib in libs:
-                if lib.id not in seen_lib_ids:
-                    seen_lib_ids.add(lib.id)
-                    invite.libraries.append(lib)
+        # Since we're now using unique library IDs from the frontend,
+        # we shouldn't have duplicates, but we'll keep the deduplication
+        # logic as a safety measure
+        seen_lib_ids = set()
+        for lib in resolved_libraries:
+            if lib.id not in seen_lib_ids:
+                seen_lib_ids.add(lib.id)
+                invite.libraries.append(lib)
 
     # Wire up LDAP user creation flag
     invite.create_ldap_user = bool(form.get("create_ldap_user"))
@@ -196,6 +215,36 @@ def create_invite(form: Any) -> Invitation:
 
 
 # ─── Multi-server helpers ───────────────────────────────────────────────────
+
+
+def find_joined_user(
+    code: str, server_id: int, *, username: str = "", email: str = ""
+) -> User | None:
+    """The user an invitee just created on this server through this invite.
+
+    Matched on the code and server, then on whichever of username or email the
+    invitee gave: an unlimited invite has one row per person, and an email-only
+    join has no username. Newest first. Logs when nothing matches.
+    """
+    query = User.query.filter_by(code=code, server_id=server_id)
+    given = []
+    if username:
+        given.append(User.username == username)
+    if email:
+        given.append(User.email == email)
+    if given:
+        query = query.filter(or_(*given))
+    user = query.order_by(User.id.desc()).first()
+    if user is None:
+        logging.error(
+            "User lookup failed for code=%s, server_id=%s. Server has %d users, "
+            "code has %d users globally.",
+            code,
+            server_id,
+            User.query.filter_by(server_id=server_id).count(),
+            User.query.filter_by(code=code).count(),
+        )
+    return user
 
 
 def mark_server_used(
@@ -301,3 +350,159 @@ def mark_server_used(
         inv.used_at = datetime.datetime.now(datetime.UTC)
 
     db.session.commit()
+
+
+# ─── One redemption at a time for limited invitations ──────────────────────
+
+# A claim from claim_invitation() blocks other redemptions for this long. A
+# request that stops before release_invitation() leaves its claim; after this
+# time, a new redemption can take it. Gunicorn stops a request after 120 s.
+INVITATION_CLAIM_TIMEOUT = datetime.timedelta(minutes=10)
+
+
+def _utc_now_naive() -> datetime.datetime:
+    # The DateTime columns have no time zone. Naive UTC values compare the
+    # same way on SQLite and on PostgreSQL, whatever the session time zone.
+    return datetime.datetime.now(datetime.UTC).replace(tzinfo=None)
+
+
+def claim_invitation(
+    inv: Invitation, server_ids: list[int]
+) -> datetime.datetime | None:
+    """Reserve a limited invitation for one redemption, before any account exists.
+
+    Only one caller at a time gets a claim for a server. That caller makes
+    the accounts, records each server that succeeds with mark_server_used(),
+    and then calls release_invitation() with the returned claim time, also
+    after a failure. A caller that gets None must not make accounts.
+
+    A conditional UPDATE sets ``used_at`` on the free invitation_server rows
+    of ``server_ids`` and leaves ``used`` false. The claim succeeds only if it
+    got all the unused rows. Because ``used`` does not change,
+    is_invite_valid() in the join() of the media clients still accepts the
+    code for the caller that won.
+
+    Unlimited invitations are never claimed: many people can redeem them at
+    the same time. Both functions commit or roll back the session, so call
+    them when the session has no pending changes.
+    """
+    now = _utc_now_naive()
+    if inv.unlimited or not server_ids:
+        return now
+
+    from sqlalchemy.exc import IntegrityError
+
+    invite_id = inv.id
+    pairs = invitation_servers.c
+    of_servers = and_(pairs.invite_id == invite_id, pairs.server_id.in_(server_ids))
+
+    claimed = db.session.execute(
+        invitation_servers.update()
+        .where(
+            of_servers,
+            pairs.used.is_(False),
+            or_(
+                pairs.used_at.is_(None),
+                pairs.used_at < now - INVITATION_CLAIM_TIMEOUT,
+            ),
+        )
+        .values(used_at=now)
+    ).rowcount
+    unused = db.session.execute(
+        db.select(db.func.count())
+        .select_from(invitation_servers)
+        .where(of_servers, pairs.used.is_(False))
+    ).scalar_one()
+    if claimed and claimed == unused:
+        db.session.commit()
+        return now
+
+    db.session.rollback()
+    if claimed or unused:
+        # Another redemption holds the claim for some of these servers.
+        return None
+    if db.session.execute(db.select(pairs.invite_id).where(of_servers)).first():
+        # The invitation is used on all of these servers.
+        return None
+
+    # An old invitation without invitation_server rows. Add them as claimed:
+    # the primary key lets only one redemption add them, and
+    # mark_server_used() can then record the use.
+    try:
+        db.session.execute(
+            invitation_servers.insert(),
+            [
+                {
+                    "invite_id": invite_id,
+                    "server_id": sid,
+                    "used": False,
+                    "used_at": now,
+                }
+                for sid in server_ids
+            ],
+        )
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        return None
+    return now
+
+
+def release_invitation(
+    inv: Invitation, server_ids: list[int], claimed_at: datetime.datetime | None
+) -> None:
+    """End a claim from claim_invitation() for the same servers.
+
+    ``claimed_at`` is the value that claim_invitation() returned. Only the
+    rows that still hold that claim become free: after INVITATION_CLAIM_TIMEOUT
+    another redemption can take the claim, and this release must not end it.
+    Servers that mark_server_used() recorded stay used. The other servers
+    become free again, so the invitee can try again after a failure. This
+    function does not raise: if the release fails, the claim expires after
+    INVITATION_CLAIM_TIMEOUT.
+    """
+    from sqlalchemy.exc import SQLAlchemyError
+
+    invite_id = None
+    try:
+        if not db.session.is_active:
+            # A failed statement during provisioning left the transaction open.
+            db.session.rollback()
+        invite_id = inv.id
+        if inv.unlimited or not server_ids or claimed_at is None:
+            return
+
+        pairs = invitation_servers.c
+        db.session.execute(
+            invitation_servers.update()
+            .where(
+                pairs.invite_id == invite_id,
+                pairs.server_id.in_(server_ids),
+                pairs.used.is_(False),
+                pairs.used_at == claimed_at,
+            )
+            .values(used_at=None)
+        )
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        logging.exception("Could not release the claim on invitation %s", invite_id)
+
+
+def unused_servers(inv: Invitation, servers: list) -> list:
+    """The servers of a limited invitation that no redemption has used yet.
+
+    An unlimited invitation keeps all its servers. Call this after
+    claim_invitation(), so that no other redemption changes the rows.
+    """
+    if inv.unlimited:
+        return list(servers)
+    used = set(
+        db.session.execute(
+            db.select(invitation_servers.c.server_id).where(
+                invitation_servers.c.invite_id == inv.id,
+                invitation_servers.c.used.is_(True),
+            )
+        ).scalars()
+    )
+    return [server for server in servers if server and server.id not in used]

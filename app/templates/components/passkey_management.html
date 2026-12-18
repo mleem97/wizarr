@@ -17,12 +17,12 @@
         {{ _("Passkeys") }}
       </h2>
     </div>
-    <button hx-get="/webauthn/add-form"
+    <button hx-get="{{ url_for('webauthn.show_add_form') }}"
             hx-target="#passkey-modal-container"
             hx-swap="innerHTML"
             :disabled="!isHttps"
             :class="isHttps ? 'bg-primary hover:bg-primary_hover text-white font-medium py-2 px-4 rounded-lg text-sm' : 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 font-medium py-2 px-4 rounded-lg text-sm cursor-not-allowed'"
-            :title="!isHttps ? '{{ _("Passkeys require HTTPS connection") }}' : ''">{{ _("Add Passkey") }}</button>
+            :title="!isHttps ? '{{ _('Passkeys require HTTPS connection') }}' : ''">{{ _("Add Passkey") }}</button>
   </div>
   <div x-show="!isHttps"
        class="mb-4 p-3 bg-yellow-100 dark:bg-yellow-900 border border-yellow-300 dark:border-yellow-700 rounded-lg">
@@ -44,7 +44,7 @@
      :class="!isHttps && 'opacity-50'">{{ _("Manage your passkeys for passwordless authentication.") }}</p>
   <div id="passkey-list"
        :class="!isHttps && 'opacity-50 pointer-events-none'"
-       hx-get="/webauthn/list"
+       hx-get="{{ url_for('webauthn.list_passkeys_htmx') }}"
        hx-trigger="load"
        hx-swap="innerHTML">
     <!-- Passkeys will be loaded here -->

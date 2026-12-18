@@ -33,8 +33,13 @@
       {% set progress_percent = (session.progress * 100) | round(1) %}
       {% set duration = session.duration_ms %}
       {% set position = session.position_ms %}
-      {% set is_transcoding = session.transcoding_info.is_transcoding %}
-      {% set direct_play = session.transcoding_info.direct_play %}
+      {% set ti = session.transcoding_info or {} %}
+      {% set is_transcoding = ti.is_transcoding %}
+      {% set direct_play = ti.direct_play %}
+      {% set meta_line = session.user_name ~ " • " ~ session.client %}
+      {% if session.device_name and session.device_name != session.client %}
+        {% set meta_line = meta_line ~ " (" ~ session.device_name ~ ")" %}
+      {% endif %}
       <!-- ──────────────── Wide rectangle card ──────────────── -->
       <div class="now-playing-card relative flex bg-white dark:bg-gray-800/70 rounded-lg overflow-hidden shadow-lg h-44 md:h-48"
            data-session-state="{{ session.state }}"
@@ -43,18 +48,20 @@
            data-session-id="{{ session.session_id }}">
         {% if session.thumbnail_token %}
           <div class="absolute inset-0 -z-10 bg-center bg-cover blur-xl opacity-25"
-               style="background-image: url('{{ url_for("public.image_proxy") }}?token={{ session.thumbnail_token }}')">
+               style="background-image: url('{{ url_for('public.image_proxy') }}?token={{ session.thumbnail_token }}')">
           </div>
         {% endif %}
         <!-- Poster -->
-        <div class="relative w-28 md:w-32 flex-none">
+        {# Album, audiobook and podcast art is square; video posters are 2:3. #}
+        {% set square_art = (session.media_type or '')|lower in ("track", "audio", "audiobook", "book", "podcast") %}
+        <div class="relative {{ 'w-44 md:w-48' if square_art else 'w-28 md:w-32' }} flex-none">
           <div class="w-full h-full bg-gray-200 dark:bg-gray-700 rounded-l-lg overflow-hidden">
             {% if session.artwork_token %}
-              <img src="{{ url_for("public.image_proxy") }}?token={{ session.artwork_token }}"
+              <img src="{{ url_for('public.image_proxy') }}?token={{ session.artwork_token }}"
                    alt="{{ session.media_title }}"
                    class="w-full h-full object-cover"
                    {% if session.fallback_artwork_token %}
-                     onerror="this.onerror=null; this.src='{{ url_for("public.image_proxy") }}?token={{ session.fallback_artwork_token }}';"
+                     onerror="this.onerror=null; this.src='{{ url_for('public.image_proxy') }}?token={{ session.fallback_artwork_token }}';"
                    {% endif %} />
             {% else %}
               <div class="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-gray-700">
@@ -92,9 +99,7 @@
             </div>
             <!-- Meta line -->
             <p class="text-xs text-gray-500 dark:text-gray-400 truncate min-w-0"
-               title="{{ session.user_name }} • {{ session.client }} ({{ session.device_name }})">
-              {{ session.user_name }} • {{ session.client }} ({{ session.device_name }})
-            </p>
+               title="{{ meta_line }}">{{ meta_line }}</p>
           </div>
           <!-- Stream type badge -->
           <div class="flex-shrink-0 mb-2">
@@ -128,13 +133,13 @@
                 <div class="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mb-1">
                   <!-- Player status indicator -->
                   <div class="flex items-center justify-center w-4 h-4">
-                    {% if session.state == 'playing' %}
+                    {% if session.state == "playing" %}
                       <svg class="w-4 h-4 text-green-400"
                            fill="currentColor"
                            viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
                       </svg>
-                    {% elif session.state == 'paused' %}
+                    {% elif session.state == "paused" %}
                       <svg class="w-4 h-4 text-yellow-400"
                            fill="currentColor"
                            viewBox="0 0 24 24">
@@ -209,7 +214,7 @@
                 </div>
                 <hr class="border-gray-300 dark:border-gray-700">
                 <!-- Technical Specifications -->
-                {% if session.server_type == 'audiobookshelf' %}
+                {% if session.server_type == "audiobookshelf" %}
                   <!-- Audiobook-specific details -->
                   <div class="space-y-2">
                     {% if session.audio_codec %}
@@ -254,19 +259,19 @@
                   <div class="space-y-2">
                     <div class="flex justify-between">
                       <span class="text-gray-600 dark:text-gray-400">Video Codec:</span>
-                      <span class="text-gray-900 dark:text-white">{{ session.transcoding_info.video_codec or '-' }}</span>
+                      <span class="text-gray-900 dark:text-white">{{ ti.video_codec or '-' }}</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-gray-600 dark:text-gray-400">Audio Codec:</span>
-                      <span class="text-gray-900 dark:text-white">{{ session.transcoding_info.audio_codec or '-' }}</span>
+                      <span class="text-gray-900 dark:text-white">{{ ti.audio_codec or '-' }}</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-gray-600 dark:text-gray-400">Resolution:</span>
-                      <span class="text-gray-900 dark:text-white">{{ session.transcoding_info.video_resolution or '-' }}</span>
+                      <span class="text-gray-900 dark:text-white">{{ ti.video_resolution or '-' }}</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-gray-600 dark:text-gray-400">Container:</span>
-                      <span class="text-gray-900 dark:text-white">{{ session.transcoding_info.container or '-' }}</span>
+                      <span class="text-gray-900 dark:text-white">{{ ti.container or '-' }}</span>
                     </div>
                     <div class="flex justify-between">
                       <span class="text-gray-600 dark:text-gray-400">Stream Type:</span>
@@ -280,10 +285,10 @@
                         {% endif %}
                       </span>
                     </div>
-                    {% if session.transcoding_info.is_transcoding and session.transcoding_info.transcoding_speed %}
+                    {% if ti.is_transcoding and ti.transcoding_speed %}
                       <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Transcoding Speed:</span>
-                        <span class="text-gray-900 dark:text-white">{{ "%.1f"|format(session.transcoding_info.transcoding_speed) }}x</span>
+                        <span class="text-gray-900 dark:text-white">{{ "%.1f"|format(ti.transcoding_speed) }}x</span>
                       </div>
                     {% endif %}
                   </div>
