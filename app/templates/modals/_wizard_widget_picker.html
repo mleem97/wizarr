@@ -80,6 +80,23 @@
         </div>
       </button>
       <button type="button"
+              onclick="insertWidget('download_links')"
+              @click="open = false"
+              class="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition-colors">
+        <div class="flex-shrink-0 w-8 h-8 bg-orange-500/10 rounded-lg flex items-center justify-center">
+          <svg class="w-4 h-4 text-orange-500"
+               fill="none"
+               stroke="currentColor"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="font-medium">{{ _("Download Links") }}</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">{{ _("Show the right app for the visitor's device") }}</div>
+        </div>
+      </button>
+      <button type="button"
               onclick="insertWidget('api_check')"
               @click="open = false"
               class="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition-colors">
@@ -137,6 +154,9 @@
                 break;
             case 'button':
                 widgetSyntax = '\n\n{' + '{ widget:button url="https://example.com" text="Click Here" }' + '}\n\n';
+                break;
+            case 'download_links':
+                widgetSyntax = '\n\n{' + '{ widget:download_links android="URL" ios="URL" windows="URL" tv="URL" roku="URL" web="external_url" }' + '}\n\n';
                 break;
             case 'api_check':
                 widgetSyntax = '\n\n{' + '{ widget:api_check }' + '}\n\n';

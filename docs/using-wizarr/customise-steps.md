@@ -171,6 +171,31 @@ defaults to 15. Set it to `0` to show the entire collection. The
 **Add... → Collection Media** menu item in the wizard-step editor inserts this
 syntax for you.
 
+### Download Links with Device Detection
+
+Use the `download_links` widget on a download step. It reads the visitor's
+browser (User-Agent) and shows the matching app first, in a highlighted
+"On this device? Start here" card. Every other app stays in a plain list below,
+so a wrong guess costs nothing.
+
+```markdown
+{{ widget:download_links
+   android="https://play.google.com/store/apps/details?id=org.jellyfin.mobile"
+   ios="https://apps.apple.com/us/app/jellyfin-mobile/id1480192618?mt=8"
+   windows="https://github.com/jellyfin/jellyfin-media-player/releases"
+   tv="https://play.google.com/store/apps/details?id=org.jellyfin.androidtv"
+   roku="https://channelstore.roku.com/details/592369/jellyfin"
+   web="external_url" }}
+```
+
+Each parameter is optional and takes a URL, a wizard template, or the name of a
+context value such as `external_url`. The supported platforms are `android`,
+`ios`, `windows`, `macos`, `linux`, `tv` (smart TVs and streaming boxes),
+`roku`, and `web`. The widget detects Android phones and tablets, iPhones and
+iPads, Windows, macOS, Linux, Roku, and Android TV/Fire TV/smart TVs. A device
+it does not recognise simply sees the full list. The **Add... → Download
+Links** menu item in the wizard-step editor inserts this syntax for you.
+
 ### Templates in Shared Bundles
 
 You can import and export third-party bundles. Wizarr stores their content and applies the same rendering rules to imported and edited steps.
