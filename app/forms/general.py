@@ -1,11 +1,21 @@
 from flask_babel import lazy_gettext as _l
 from flask_wtf import FlaskForm
 from wtforms import BooleanField, IntegerField, PasswordField, SelectField, StringField
-from wtforms.validators import DataRequired, Email, NumberRange, Optional
+from wtforms.validators import URL, DataRequired, Email, NumberRange, Optional
 
 
 class GeneralSettingsForm(FlaskForm):
     server_name = StringField(str(_l("Display Name")), validators=[DataRequired()])
+    public_url = StringField(
+        str(_l("Public Wizarr URL")),
+        validators=[Optional(), URL(require_tld=False)],
+        description=(
+            "Overrides the auto-detected address used in invite and "
+            "password-reset links, e.g. https://invites.example.com. "
+            "Leave blank to keep using whatever URL the admin is browsing "
+            "from (the previous behavior)."
+        ),
+    )
     wizard_acl_enabled = BooleanField(
         str(_l("Protect Wizard Access")), default=True, validators=[Optional()]
     )
