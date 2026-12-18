@@ -82,18 +82,24 @@ class Invitation(db.Model):
     __tablename__ = "invitation"
     id = db.Column(db.Integer, primary_key=True)
     code = db.Column(db.String, nullable=False, index=True)
+    # CACHE: Derived from invitation_users / invitation_servers.
+    # The source of truth for "was this invite used" is the existence of rows
+    # in invitation_users.  These columns are kept in sync by mark_server_used()
+    # and exist for cheap query filters (Invitation.used.is_(True)).
     used = db.Column(db.Boolean, default=False, nullable=False)
     used_at = db.Column(db.DateTime, nullable=True)
     created = db.Column(db.DateTime, default=lambda: datetime.now(UTC), nullable=False)
 
-    # DEPRECATED: Legacy single-user relationship for backward compatibility
-    # Will be removed in a future version - use 'users' relationship instead
+    # CACHE: Tracks the first user who used this invitation.  The canonical
+    # many-to-many relationship is `users` (via invitation_users).  This FK is
+    # kept as a provenance/recovery pointer and for backward-compatible API
+    # responses — it is NOT scheduled for removal.
     used_by_id = db.Column(
         db.Integer, db.ForeignKey("user.id", ondelete="SET NULL"), nullable=True
     )
     used_by = db.relationship("User", foreign_keys=[used_by_id])
 
-    # NEW: Many-to-many relationship to track all users who used this invitation
+    # Many-to-many relationship to track all users who used this invitation
     users = db.relationship(
         "User",
         secondary=invitation_users,
@@ -103,6 +109,8 @@ class Invitation(db.Model):
     expires = db.Column(db.DateTime, nullable=True)
     unlimited = db.Column(db.Boolean, nullable=True)
     duration = db.Column(db.String, nullable=True)
+    # LEGACY: Superseded by invitation.libraries relationship.
+    # Kept for migrate_libraries.py which reads this on old installs.
     specific_libraries = db.Column(db.String, nullable=True)
     plex_allow_sync = db.Column(db.Boolean, default=False, nullable=True)
     plex_home = db.Column(db.Boolean, default=False, nullable=True)
@@ -112,6 +120,9 @@ class Invitation(db.Model):
     plex_filter_movies = db.Column(db.JSON, nullable=True)
     plex_filter_television = db.Column(db.JSON, nullable=True)
     plex_filter_music = db.Column(db.JSON, nullable=True)
+    # CACHE: Legacy single-server FK.  The canonical relationship is `servers`
+    # (via invitation_servers).  This column is kept as a fallback for API
+    # responses and old invitations created before multi-server support.
     server_id = db.Column(
         db.Integer, db.ForeignKey("media_server.id", ondelete="SET NULL"), nullable=True
     )
@@ -162,6 +173,26 @@ class Invitation(db.Model):
         return list(self.users)  # type: ignore
 
 
+class SignupRequest(db.Model):
+    __tablename__ = "signup_request"
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(254), nullable=False, unique=True)
+    message = db.Column(db.Text, nullable=False, default="")
+    source_hash = db.Column(db.String(64), nullable=False, index=True)
+    status = db.Column(db.String(20), nullable=False, default="pending", index=True)
+    created_at = db.Column(
+        db.DateTime, nullable=False, default=lambda: datetime.now(UTC)
+    )
+    reviewed_at = db.Column(db.DateTime, nullable=True)
+    reviewed_by = db.Column(db.String(255), nullable=True)
+    invitation_id = db.Column(
+        db.Integer, db.ForeignKey("invitation.id", ondelete="SET NULL"), nullable=True
+    )
+    invitation = db.relationship("Invitation", passive_deletes=True)
+    email_sent_at = db.Column(db.DateTime, nullable=True)
+
+
 class Settings(db.Model):
     __tablename__ = "settings"
     id = db.Column(db.Integer, primary_key=True)
@@ -178,9 +209,17 @@ class User(db.Model, UserMixin):
     token = db.Column(db.String, nullable=False)
     username = db.Column(db.String, nullable=False)
     email = db.Column(db.String, nullable=True)
+    # PROVENANCE: The invitation code this user was created with.  Used as
+    # the correlation key to find the local User after remote provisioning,
+    # for identity linking, admin display, and data repair.  Do NOT remove
+    # until invitation_users is threaded end-to-end through user creation.
     code = db.Column(db.String, nullable=False)
     photo = db.Column(db.String, nullable=True)
     expires = db.Column(db.DateTime, nullable=True)
+    # Timestamp of the last expiry-reminder email sent for the *current*
+    # `expires` value. Reset to None whenever `expires` is reassigned so a
+    # renewed user becomes eligible for a fresh reminder.
+    expiry_reminder_sent_at = db.Column(db.DateTime, nullable=True)
     server_id = db.Column(
         db.Integer, db.ForeignKey("media_server.id", ondelete="CASCADE"), nullable=True
     )
@@ -210,9 +249,6 @@ class User(db.Model, UserMixin):
         db.DateTime, default=lambda: datetime.now(UTC), nullable=True
     )
 
-    # Legacy metadata caching fields (will be phased out)
-    library_access_json = db.Column(db.Text, nullable=True)
-
     __table_args__ = (
         db.Index("ix_user_server_email", "server_id", "email"),
         db.Index("ix_user_server_token", "server_id", "token"),
@@ -223,44 +259,9 @@ class User(db.Model, UserMixin):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-    def get_library_access(self):
-        """Get deserialized library access data."""
-        import json
-
-        if not self.library_access_json:
-            return None
-        try:
-            return json.loads(self.library_access_json)
-        except (json.JSONDecodeError, TypeError):
-            return None
-
-    def set_library_access(self, library_access):
-        """Set library access data, serializing to JSON."""
-        import json
-
-        if library_access is None:
-            self.library_access_json = None
-        else:
-            # Convert UserLibraryAccess objects to dicts if needed
-            if (
-                isinstance(library_access, list)
-                and library_access
-                and hasattr(library_access[0], "__dict__")
-            ):
-                # Convert dataclass objects to dicts
-                library_access = [
-                    {
-                        "library_id": lib.library_id,
-                        "library_name": lib.library_name,
-                        "has_access": lib.has_access,
-                    }
-                    for lib in library_access
-                ]
-            self.library_access_json = json.dumps(library_access)
-
-    def has_cached_metadata(self):
+    def has_cached_metadata(self) -> bool:
         """Check if user has cached metadata available."""
-        return self.library_access_json is not None
+        return self.accessible_libraries is not None
 
     def get_accessible_libraries(self):
         """Get list of accessible library names."""
@@ -473,16 +474,23 @@ class MediaServer(db.Model):
     server_type = db.Column(db.String, nullable=False)  # plex, jellyfin, emby, etc.
     url = db.Column(db.String, nullable=False)
     api_key = db.Column(db.String, nullable=True)
+    # Navidrome Subsonic API administrator username. NULL preserves the
+    # historical default of "admin" for existing server rows.
+    server_username = db.Column(db.String, nullable=True)
     external_url = db.Column(db.String, nullable=True)  # Optional public address
 
     # Universal media server toggles (work for all server types)
     allow_downloads = db.Column(db.Boolean, default=False, nullable=False)
     allow_live_tv = db.Column(db.Boolean, default=False, nullable=False)
     allow_mobile_uploads = db.Column(db.Boolean, default=False, nullable=False)
+    emby_connect_onboarding = db.Column(db.Boolean, default=False, nullable=False)
 
     # Jellyfin only: hide the users that Wizarr creates from the login screens.
     # Jellyfin hides new users by default, so True keeps that behaviour.
     hide_users_from_login = db.Column(db.Boolean, default=True, nullable=False)
+    # Jellyfin: default MaxActiveSessions applied to new invitations for this
+    # server unless the invitation overrides it (0 = unlimited).
+    max_active_sessions = db.Column(db.Integer, nullable=True)
 
     # Whether the connection credentials were validated successfully
     verified = db.Column(db.Boolean, default=False, nullable=False)
@@ -599,6 +607,10 @@ class WizardStep(db.Model):
     # New: require explicit user interaction before enabling Next
     require_interaction = db.Column(db.Boolean, default=False, nullable=True)
 
+    # Optional external API gate config (see app/services/wizard_api_check).
+    # Honoured on post_invite steps only; the API key inside is encrypted.
+    api_check = db.Column(db.JSON, nullable=True)
+
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
@@ -621,6 +633,8 @@ class WizardStep(db.Model):
     # ── convenience helpers ─────────────────────────────────────────────
     def to_dict(self):
         """Return serialisable representation (for JSON responses)."""
+        from app.services.wizard_api_check.config import public_view
+
         return {
             "id": self.id,
             "server_type": self.server_type,
@@ -630,6 +644,7 @@ class WizardStep(db.Model):
             "markdown": self.markdown,
             "requires": self.requires or [],
             "require_interaction": bool(self.require_interaction or False),
+            "api_check": public_view(self.api_check, category=self.category),
         }
 
 
@@ -1205,6 +1220,43 @@ class LDAPConfiguration(db.Model):
     )
 
 
+class SMTPConfiguration(db.Model):
+    """SMTP configuration for transactional emails (invite links, expiry reminders)."""
+
+    __tablename__ = "smtp_configuration"
+
+    id = db.Column(db.Integer, primary_key=True)
+    enabled = db.Column(db.Boolean, default=False, nullable=False)
+
+    # Connection settings
+    host = db.Column(db.String, nullable=False)
+    port = db.Column(db.Integer, nullable=False, default=587)
+    # encryption values: "none" | "starttls" | "ssl"
+    encryption = db.Column(db.String, nullable=False, default="starttls")
+
+    # Authentication (optional - some relay servers need no auth)
+    username = db.Column(db.String, nullable=True)
+    password_encrypted = db.Column(db.String, nullable=True)
+
+    # From address
+    from_email = db.Column(db.String, nullable=False)
+    from_name = db.Column(db.String, nullable=True, default="Wizarr")
+
+    # Days before a user's access expires to send them a reminder email.
+    # 0 disables the reminder job without a separate toggle.
+    reminder_days_before = db.Column(db.Integer, nullable=False, default=3)
+
+    created_at = db.Column(
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
+    )
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
+        nullable=False,
+    )
+
+
 class LDAPGroup(db.Model):
     """LDAP groups available for invitation assignment."""
 
@@ -1215,6 +1267,56 @@ class LDAPGroup(db.Model):
     cn = db.Column(db.String, nullable=False)
     description = db.Column(db.String, nullable=True)
     enabled = db.Column(db.Boolean, default=True, nullable=False)
+
+    created_at = db.Column(
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
+    )
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
+        nullable=False,
+    )
+
+
+# ────────────────────────────────────────────────────────────────────────────
+# OIDC Integration Model (2026-09) - admin panel SSO
+# ────────────────────────────────────────────────────────────────────────────
+
+
+class OIDCConfiguration(db.Model):
+    """OIDC provider configuration for admin-panel single sign-on.
+
+    Scope: authenticating *administrators* into the Wizarr admin panel via
+    an external OpenID Connect provider (Authentik, Keycloak, Authelia,
+    Okta, Auth0, etc.). This does not affect how invited end users join a
+    media server -- that flow is unchanged.
+    """
+
+    __tablename__ = "oidc_configuration"
+
+    id = db.Column(db.Integer, primary_key=True)
+    enabled = db.Column(db.Boolean, default=False, nullable=False)
+
+    # Display
+    display_name = db.Column(db.String, nullable=False, default="SSO")
+
+    # Provider / client
+    discovery_url = db.Column(db.String, nullable=False)
+    client_id = db.Column(db.String, nullable=False)
+    client_secret_encrypted = db.Column(db.String, nullable=True)
+    scopes = db.Column(db.String, nullable=False, default="openid profile email")
+
+    # Claim mapping
+    username_claim = db.Column(db.String, nullable=False, default="preferred_username")
+
+    # Admin authorization gate. If admin_claim is blank, ANY successfully
+    # authenticated OIDC user is granted admin access -- the settings UI
+    # warns loudly about this. When set, the claim's value (or, for a list
+    # claim such as a "groups" claim, any element of it) must match one of
+    # the comma-separated values in admin_claim_values.
+    admin_claim = db.Column(db.String, nullable=True)
+    admin_claim_values = db.Column(db.String, nullable=True)
 
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(UTC), nullable=False

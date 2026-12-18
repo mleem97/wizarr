@@ -22,10 +22,15 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import markdown
-from flask import render_template_string
+from flask import render_template, render_template_string, url_for
 
 from app.services.media.service import get_media_client
+from app.services.wizard_api_check.config import DEFAULT_INTERVAL
 from app.services.wizard_templates import render_wizard_template, wizard_context
+
+# Exported so other modules (e.g. the wizard step editor) can detect the
+# placeholder without depending on the widget registry.
+API_CHECK_PLACEHOLDER_RE = re.compile(r"\{\{\s*widget:api_check\b")
 
 WIDGET_PATTERN = re.compile(r"""\{\{\s*(widget:(?:[^}"']|"[^"]*"|'[^']*')*)\}\}""")
 
@@ -57,44 +62,53 @@ class RecentlyAddedMediaWidget(WizardWidget):
     """Widget to show recently added media from the server."""
 
     def __init__(self):
+        # The strip loops by holding the item list twice and sliding exactly
+        # half its own width, so at the moment it resets the poster under every
+        # pixel is the one that was already there. That only holds when the two
+        # halves are identical in width, which is why the spacing is a right
+        # margin on every item rather than a gap on the track: a flex gap is
+        # drawn between items but not after the last one, so one half came out
+        # a gap narrower than the other and the reset jumped. The CSS lives in
+        # style.css, since step HTML is sanitised and drops <style> blocks.
         template = """
-        <div class="media-carousel-widget my-6">
+        {%- macro poster(item) -%}
+        <div class="carousel-item">
+            {% if item.thumb %}
+            <img src="{{ item.thumb }}" alt="{{ item.title }}"
+                 decoding="async"
+                 class="w-full h-full object-cover rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+            {% else %}
+            <div class="w-full h-full bg-gradient-to-br from-primary/20 to-primary/40 rounded-lg shadow-lg flex items-center justify-center">
+                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                </svg>
+            </div>
+            {% endif %}
+        </div>
+        {%- endmacro -%}
+        {# not-prose: the widget is injected into markdown that renders inside
+           .prose, whose img rule adds a ~2em vertical margin. That was harmless
+           while the poster sized itself, but the item needs a fixed height for
+           the two halves to match, and the margin pushed the poster down until
+           the strip clipped its bottom. #}
+        <div class="media-carousel-widget not-prose my-6">
             {% if items %}
-            <div class="carousel-container overflow-hidden relative">
-                <div class="carousel-track flex animate-scroll gap-3" style="width: {{ (items|length * 2) * 150 }}px;">
-                    {% for item in items %}
-                    <div class="carousel-item flex-shrink-0">
-                        {% if item.thumb %}
-                        <img src="{{ item.thumb }}" alt="{{ item.title }}"
-                             loading="lazy"
-                             decoding="async"
-                             class="w-32 h-48 object-cover rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
-                        {% else %}
-                        <div class="w-32 h-48 bg-gradient-to-br from-primary/20 to-primary/40 rounded-lg shadow-lg flex items-center justify-center">
-                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
-                            </svg>
-                        </div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
-                    <!-- Duplicate items for seamless loop -->
-                    {% for item in items %}
-                    <div class="carousel-item flex-shrink-0">
-                        {% if item.thumb %}
-                        <img src="{{ item.thumb }}" alt="{{ item.title }}"
-                             loading="lazy"
-                             decoding="async"
-                             class="w-32 h-48 object-cover rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
-                        {% else %}
-                        <div class="w-32 h-48 bg-gradient-to-br from-primary/20 to-primary/40 rounded-lg shadow-lg flex items-center justify-center">
-                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
-                            </svg>
-                        </div>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
+            {# Every copy is 40 posters, repeating a short list and trimming the
+               last repeat, so the fixed duration in style.css is always 3s per
+               poster and one copy (5600px) is always wider than the strip. The
+               sanitiser drops an inline animation-duration, so the length is
+               what we control. Lists longer than 40 are kept whole. #}
+            {% set per_copy = 40 %}
+            {% if items|length < per_copy %}
+            {% set run = (items * ((per_copy / items|length)|round(0, 'ceil')|int))[:per_copy] %}
+            {% else %}
+            {% set run = items %}
+            {% endif %}
+            <div class="carousel-container">
+                <div class="carousel-track animate-scroll">
+                    {% for item in run %}{{ poster(item) }}{% endfor %}
+                    {# Second copy is what makes the reset invisible. #}
+                    {% for item in run %}{{ poster(item) }}{% endfor %}
                 </div>
             </div>
 
@@ -331,11 +345,72 @@ class ButtonWidget(WizardWidget):
             return '\n\n<div class="text-sm text-gray-500 italic">Button unavailable</div>\n\n'
 
 
+def _neutralize_jinja(html: str) -> str:
+    """Strip every brace from rendered widget HTML.
+
+    ``_render`` re-parses widget output as a Jinja template with autoescape
+    off, so any ``{{``/``{%`` that survives here would execute against that
+    template's context (e.g. leaking ``config.SECRET_KEY``). ``html.escape``
+    does not touch braces, so this is what actually neutralises admin-authored
+    text - applied after render_template, it also catches braces the config
+    layer's own filter might miss (e.g. lone ``{``/``}``).
+    """
+    return html.replace("{", "&#123;").replace("}", "&#125;")
+
+
+class ApiCheckWidget(WizardWidget):
+    """Widget for the wizard API-check gate's status card."""
+
+    def __init__(self):
+        # Empty template since we'll override render
+        super().__init__("api_check", "")
+
+    def render(self, server_type: str, _context: dict | None = None, **kwargs) -> str:  # noqa: ARG002
+        """Render the gate's status card, ignoring every markdown parameter.
+
+        Params on the placeholder must not be able to redirect the check or
+        change its timing, so only ``_context`` (server-derived) is trusted.
+        """
+        try:
+            context = _context or {}
+            step_id = context.get("wizard_step_id")
+            view = context.get("wizard_api_check")
+            if (
+                step_id is None
+                or not isinstance(view, dict)
+                or not view.get("is_active")
+            ):
+                return ""
+
+            passed = bool(context.get("wizard_gate_passed"))
+            interval = view.get("interval_seconds") or DEFAULT_INTERVAL
+
+            html_content = render_template(
+                "wizard/_api_check_card.html",
+                step_id=step_id,
+                state="passed" if passed else "pending",
+                message=view.get("success_message")
+                if passed
+                else view.get("pending_message"),
+                interval=interval,
+                retry_after=0,
+                check_url=url_for("wizard.api_check", step_id=step_id),
+                show_button=not passed,
+                trigger="" if passed else f"load, every {interval}s",
+            )
+            html_content = _neutralize_jinja(html_content)
+            return f'\n\n<div class="widget-container">\n{html_content}\n</div>\n\n'
+        except Exception:
+            # Fail gracefully in wizard context
+            return f'\n\n<div class="text-sm text-gray-500 italic">Widget "{self.name}" temporarily unavailable</div>\n\n'
+
+
 # Widget registry
 WIDGET_REGISTRY = {
     "recently_added_media": RecentlyAddedMediaWidget(),
     "collection_media": CollectionMediaWidget(),
     "button": ButtonWidget(),
+    "api_check": ApiCheckWidget(),
 }
 
 

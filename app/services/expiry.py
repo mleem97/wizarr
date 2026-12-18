@@ -9,6 +9,7 @@ from pathlib import Path
 
 from app.extensions import db
 from app.models import ExpiredUser, Invitation, User, invitation_servers
+from app.services.email import send_user_lifecycle_email
 from app.services.media.service import delete_user, disable_user
 
 try:
@@ -229,14 +230,14 @@ def _release_expiry_claim(event_id: int | None) -> None:
         logging.error("Failed to remove expiry history %s – %s", event_id, exc)
 
 
-def _delete_expired_user(user_id: int) -> None:
+def _delete_expired_user(user_id: int, *, email_event: str = "deleted") -> None:
     """Delete the user remotely, then locally, and commit.
 
     ``delete_user`` does all remote calls (media server, LDAP, companion
     apps) before its only local write, so no write transaction is open
     during the remote calls. The local delete is one short transaction.
     """
-    delete_user(user_id, commit=False, require_remote=True)
+    delete_user(user_id, commit=False, require_remote=True, email_event=email_event)
     db.session.commit()
 
 
@@ -299,23 +300,14 @@ def delete_user_if_expired() -> list[int]:
     return deleted
 
 
-def get_server_disable_capabilities() -> dict[str, bool]:
-    """Returns a mapping of server types to whether they support user disabling.
+def server_supports_disable(server_type: str) -> bool:
+    """Whether expiry can disable a user on this server type instead of deleting.
 
-    Returns:
-        dict: Server type -> supports disable (True/False)
+    Declared by each client in ``ClientCapabilities.disable``.
     """
-    return {
-        "jellyfin": True,
-        "emby": True,  # Inherits from Jellyfin
-        "plex": False,  # Only supports deletion via removeFriend()
-        "audiobookshelf": True,
-        "kavita": True,  # Removes library access
-        "komga": True,  # Removes library access
-        "romm": True,
-        "navidrome": False,  # Not supported
-        "drop": False,  # Not supported
-    }
+    from app.services.media.client_base import capabilities_for
+
+    return capabilities_for(server_type).disable
 
 
 def _disable_expired_user(user: User) -> bool:
@@ -331,6 +323,18 @@ def _disable_expired_user(user: User) -> bool:
     user.is_disabled = True
     db.session.flush()
     db.session.commit()
+    # The user is disabled now. A failed email must not trigger the
+    # deletion fallback of the caller.
+    try:
+        send_user_lifecycle_email(
+            user,
+            event_type="expired",
+            server_name=user.server.name if user.server else None,
+            expires_at=user.expires,
+            action_label="disabled",
+        )
+    except Exception as exc:
+        logging.warning("Failed to send expiry email for user %s: %s", user.id, exc)
     return True
 
 
@@ -364,7 +368,6 @@ def disable_or_delete_user_if_expired() -> list[int]:
     # End the read before the loop. Each step below commits on its own.
     db.session.commit()
 
-    capabilities = get_server_disable_capabilities()
     processed: list[int] = []
     for user in expired_rows:
         try:
@@ -384,7 +387,7 @@ def disable_or_delete_user_if_expired() -> list[int]:
         should_disable = (
             expiry_action == "disable"
             and server_type is not None
-            and capabilities.get(server_type, False)
+            and server_supports_disable(server_type)
         )
 
         try:
@@ -414,7 +417,7 @@ def disable_or_delete_user_if_expired() -> list[int]:
                     continue
             else:
                 # Delete the user (either by setting or server doesn't support disable)
-                _delete_expired_user(user_id)
+                _delete_expired_user(user_id, email_event="expired")
                 processed.append(user_id)
                 action_reason = (
                     "setting" if expiry_action == "delete" else "unsupported"
@@ -526,3 +529,27 @@ def get_expiring_this_week_users() -> list[dict]:
         )
 
     return result
+
+
+def get_users_needing_reminder(days_before: int) -> list[User]:
+    """Active users whose expiry falls within `days_before` days and who have
+    not yet been reminded for their current expiry date.
+    """
+    if days_before <= 0:
+        return []
+
+    now = datetime.datetime.now(datetime.UTC)
+    threshold = now + datetime.timedelta(days=days_before)
+
+    return (
+        User.query.filter(
+            User.expires.is_not(None),
+            User.expires > now,
+            User.expires <= threshold,
+            User.email.is_not(None),
+            User.email != "",
+            User.expiry_reminder_sent_at.is_(None),
+        )
+        .order_by(User.expires.asc())
+        .all()
+    )

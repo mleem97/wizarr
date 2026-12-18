@@ -15,6 +15,7 @@ import os
 import re
 import threading
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 from http.cookiejar import DefaultCookiePolicy
 from typing import TYPE_CHECKING
 
@@ -23,6 +24,7 @@ import requests
 from app.extensions import db
 from app.models import MediaServer, Settings, User
 from app.services import outbound
+from app.services.email import send_user_lifecycle_email
 from app.services.notifications import notify
 
 if TYPE_CHECKING:
@@ -115,6 +117,55 @@ def register_media_client(name: str):
 
 
 # ---------------------------------------------------------------------------
+# Capabilities
+# ---------------------------------------------------------------------------
+
+# Order the public join form shows its fields in. ``confirm_password`` always
+# travels with ``password``.
+JOIN_FIELD_ORDER = ("username", "email", "password")
+
+
+@dataclass(frozen=True)
+class ClientCapabilities:
+    """What a server type supports, declared on its client.
+
+    Code that needs to know what a type can do asks ``capabilities_for()``
+    instead of keeping its own list of server types, so a new client only has
+    to declare itself here.
+    """
+
+    # Fields an invitee fills in on the public join form. A server that only
+    # needs an address declares ("email",).
+    join_fields: tuple[str, ...] = JOIN_FIELD_ORDER
+    # The server can disable a user without deleting them. Expiry with the
+    # "disable" action deletes instead when this is False.
+    disable: bool = False
+
+
+DEFAULT_CAPABILITIES = ClientCapabilities()
+
+
+def capabilities_for(server_type: str) -> ClientCapabilities:
+    """The capabilities a server type's client declares (defaults if unknown)."""
+    client = CLIENTS.get(server_type)
+    return client.capabilities if client else DEFAULT_CAPABILITIES
+
+
+def join_fields_for(server_types) -> list[str]:
+    """Fields the public join form must collect for an invite to these servers.
+
+    The union of what each server type declares, in form order. No servers at
+    all also gets the full form.
+    """
+    wanted: set[str] = set()
+    for server_type in server_types:
+        wanted.update(capabilities_for(server_type).join_fields)
+    if not wanted:
+        wanted.update(JOIN_FIELD_ORDER)
+    return [field for field in JOIN_FIELD_ORDER if field in wanted]
+
+
+# ---------------------------------------------------------------------------
 # Base class
 # ---------------------------------------------------------------------------
 
@@ -156,6 +207,7 @@ class MediaClient(ABC):
     # throttle reads this value, so that it does not count such a call as a
     # successful sync.
     remote_errors: int = 0
+    capabilities: ClientCapabilities = DEFAULT_CAPABILITIES
 
     # NOTE: keep *url_key* & *token_key* keyword arguments so older subclass
     # calls (e.g. super().__init__(url_key="server_url")) continue to work.
@@ -243,13 +295,15 @@ class MediaClient(ABC):
         """
         from urllib.parse import quote_plus
 
+        from flask import url_for
+
         from app.services.image_proxy import ImageProxyService
 
         # Generate opaque token for this URL
         token = ImageProxyService.generate_token(image_url, server_id=self.server_id)
 
-        # Return proxy URL with token
-        return f"/image-proxy?token={quote_plus(token)}"
+        # Return proxy URL with token (respects APPLICATION_ROOT)
+        return url_for("public.image_proxy", token=quote_plus(token), _external=False)
 
     def _create_user_with_identity_linking(self, user_kwargs: dict) -> User:
         """Create a User record with intelligent identity linking based on invitation type.
@@ -366,7 +420,9 @@ class MediaClient(ABC):
         Returns:
             bool: True if successful, False otherwise
         """
-        logging.warning(f"{self.__class__.__name__} does not implement password resets")
+        logging.warning(
+            "%s does not implement password resets", self.__class__.__name__
+        )
         return False
 
     def update_user_permissions(
@@ -470,7 +526,9 @@ class MediaClient(ABC):
                 import logging
 
                 logging.warning(
-                    f"Failed to cache metadata for user {user.username}: {e}"
+                    "Failed to cache metadata for user %s: %s",
+                    user.username,
+                    e,
                 )
                 continue
 
@@ -479,11 +537,11 @@ class MediaClient(ABC):
                 db.session.commit()
                 import logging
 
-                logging.info(f"Cached metadata for {cached_count} users")
+                logging.info("Cached metadata for %s users", cached_count)
             except Exception as e:
                 import logging
 
-                logging.error(f"Failed to commit metadata cache: {e}")
+                logging.error("Failed to commit metadata cache: %s", e)
                 db.session.rollback()
 
     def _get_user_identifier_for_details(self, user: User) -> str | int | None:
@@ -662,8 +720,26 @@ class MediaClient(ABC):
                     tags="tada",
                     event_type="user_joined",
                 )
-            except Exception as e:
-                logging.warning(f"Failed to send join notification: {e}")
+            except Exception as exc:
+                logging.warning("Failed to send join notification: %s", exc)
+
+            try:
+                user = (
+                    User.query.filter_by(
+                        code=code, server_id=getattr(self, "server_id", None)
+                    )
+                    .order_by(User.id.desc())
+                    .first()
+                )
+                if user:
+                    send_user_lifecycle_email(
+                        user,
+                        event_type="activated",
+                        server_name=user.server.name if user.server else None,
+                        expires_at=user.expires,
+                    )
+            except Exception as exc:
+                logging.warning("Failed to send activation email: %s", exc)
 
         return success, message
 

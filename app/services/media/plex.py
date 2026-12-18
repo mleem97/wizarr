@@ -19,9 +19,14 @@ from app.services.media.service import get_client_for_media_server
 from app.services.notifications import notify
 from app.services.plex_restrictions import PlexRestrictions
 
-from .client_base import MediaClient, get_http_session, register_media_client
+from .client_base import (
+    ClientCapabilities,
+    MediaClient,
+    get_http_session,
+    register_media_client,
+)
 from .plex_custom import accept_invite_v2, update_shared_server
-from .utils import library_name_selected, newest_first
+from .utils import enabled_library_names, library_name_selected, newest_first
 
 if TYPE_CHECKING:
     from app.services.media.user_details import MediaUserDetails
@@ -247,6 +252,9 @@ class PlexInvitationError(Exception):
 @register_media_client("plex")
 class PlexClient(MediaClient):
     """Wrapper that connects to Plex using admin credentials."""
+
+    # Plex can only remove a share (removeFriend), so expiry always deletes.
+    capabilities = ClientCapabilities(disable=False)
 
     @classmethod
     def check_connection(cls, url: str, token: str) -> tuple[bool, str]:
@@ -580,15 +588,23 @@ class PlexClient(MediaClient):
         )
 
     def get_movie_posters(self, limit: int = 10) -> list[str]:
-        """Get movie poster URLs for background display."""
+        """Get movie poster URLs for background display.
+
+        The background is shown before sign-in, so only libraries the admin
+        has enabled are used. A server that has never been scanned has no
+        library rows and uses every movie section.
+        """
         if not self.url:
             return []
 
+        enabled = enabled_library_names(self.server_id)
         poster_urls = []
         try:
             # Get movie libraries
             for library in self.server.library.sections():
-                if library.type == "movie":
+                if library.type == "movie" and library_name_selected(
+                    getattr(library, "title", None), enabled
+                ):
                     # Get recent movies from this library
                     movies = library.recentlyAdded(maxresults=limit)
                     for movie in movies[:limit]:

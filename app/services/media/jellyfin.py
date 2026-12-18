@@ -12,6 +12,7 @@ from app.services.invites import is_invite_valid
 from .auth_headers import media_browser_auth_headers
 from .client_base import (
     EMAIL_RE,
+    ClientCapabilities,
     RestApiMixin,
     get_http_session,
     register_media_client,
@@ -31,6 +32,10 @@ NOW_PLAYING_POSTER_PARAMS = "maxHeight=400&quality=85"
 # The now-playing card shows the backdrop blurred, so a small image is enough.
 NOW_PLAYING_BACKDROP_PARAMS = "maxWidth=480&quality=60"
 
+# Name of the Jellyfin LDAP plugin's authentication provider, as it appears
+# in GET /Auth/Providers. Its Id is the plugin's full type name.
+LDAP_AUTH_PROVIDER_NAME = "LDAP-Authentication"
+
 
 def login_screen_policy(server: MediaServer | None) -> dict[str, bool]:
     """Return the policy field that shows or hides a new user on login screens.
@@ -48,6 +53,8 @@ def login_screen_policy(server: MediaServer | None) -> dict[str, bool]:
 @register_media_client("jellyfin")
 class JellyfinClient(RestApiMixin):
     """Wrapper around the Jellyfin REST API using credentials from Settings."""
+
+    capabilities = ClientCapabilities(disable=True)
 
     @classmethod
     def check_connection(cls, url: str, token: str) -> tuple[bool, str]:
@@ -109,6 +116,71 @@ class JellyfinClient(RestApiMixin):
 
     def set_policy(self, user_id: str, policy: dict) -> None:
         self.post(f"/Users/{user_id}/Policy", json=policy)
+
+    def ldap_authentication_provider_id(self) -> str | None:
+        """Return the provider id of the Jellyfin LDAP plugin, or None.
+
+        Jellyfin lists the enabled authentication providers with
+        GET /Auth/Providers, as {"Name": ..., "Id": <full type name>}.
+        """
+        try:
+            providers = self.get("/Auth/Providers").json()
+        except Exception as exc:
+            logging.warning(
+                "Jellyfin: failed to list authentication providers – %s", exc
+            )
+            return None
+
+        for provider in providers or []:
+            provider_id = provider.get("Id") or ""
+            if (
+                provider.get("Name") == LDAP_AUTH_PROVIDER_NAME
+                or "ldap" in provider_id.lower()
+            ):
+                return provider_id or None
+        return None
+
+    def link_ldap_authentication(self, user_id: str) -> bool:
+        """Make the Jellyfin LDAP plugin manage this user's authentication.
+
+        Jellyfin creates a user with the default authentication provider. The
+        LDAP plugin only authenticates, and changes the password of, users
+        whose policy names its provider: it ignores a user with the default
+        provider, so a password change stays in Jellyfin and login with the
+        e-mail address fails. Point the user's policy at the LDAP provider
+        instead; the plugin adopts the user at the next login.
+
+        Return True when the policy names the LDAP provider. Without an LDAP
+        plugin the user keeps local authentication (False).
+        """
+        provider_id = self.ldap_authentication_provider_id()
+        if not provider_id:
+            logging.warning(
+                "Jellyfin: no LDAP authentication provider found; "
+                "user %s keeps local authentication",
+                user_id,
+            )
+            return False
+
+        try:
+            policy = self.get(f"/Users/{user_id}").json().get("Policy", {})
+            policy["AuthenticationProviderId"] = provider_id
+            policy["PasswordResetProviderId"] = provider_id
+            self.set_policy(user_id, policy)
+        except Exception as exc:
+            # The account exists and works with local authentication: a
+            # failed switch must not fail the whole invitation.
+            logging.warning(
+                "Jellyfin: failed to switch user %s to LDAP authentication – %s",
+                user_id,
+                exc,
+            )
+            return False
+
+        logging.info(
+            "Jellyfin: user %s authenticates through %s now", user_id, provider_id
+        )
+        return True
 
     def delete_user(self, user_id: str) -> None:
         self.delete(f"/Users/{user_id}")
@@ -669,6 +741,14 @@ class JellyfinClient(RestApiMixin):
                 current_policy["MaxActiveSessions"] = max_sessions
 
             self.set_policy(user_id, current_policy)
+
+            # An invite that makes the LDAP user must also make the Jellyfin
+            # user use the LDAP plugin, or the plugin ignores the account.
+            if inv is not None:
+                from app.services.ldap.invitation_ldap import InvitationLDAPHandler
+
+                if InvitationLDAPHandler(inv).should_create_ldap_user():
+                    self.link_ldap_authentication(user_id)
 
             from app.services.expiry import calculate_user_expiry
 

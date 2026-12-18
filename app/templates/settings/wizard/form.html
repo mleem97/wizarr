@@ -3,7 +3,9 @@
   <h1 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">
     {{ _(action == 'create' and 'Create Wizard Step' or 'Edit Wizard Step') }}
   </h1>
-  <form method="post" class="space-y-4">
+  <form method="post"
+        class="space-y-4"
+        x-data="{ apiCheckCategory: '{{ form.category.data or 'post_invite' }}' }">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div>
       {{ form.server_type.label(class="block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300") }}
@@ -27,6 +29,7 @@
         <span class="text-xs text-gray-500 dark:text-gray-400">{{ form.require_interaction.description }}</span>
       </div>
     </div>
+    {% include "modals/_wizard_api_check_fields.html" %}
     <div class="flex gap-2">
       <button type="submit" class="px-4 py-2 rounded bg-primary text-white">{{ _("Save") }}</button>
       <button type="button"

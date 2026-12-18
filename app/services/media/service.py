@@ -13,6 +13,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import wait as wait_for_futures
 from time import monotonic
+from types import SimpleNamespace
 from typing import Any
 
 from flask import current_app
@@ -20,6 +21,8 @@ from flask import current_app
 from app.extensions import db
 from app.models import Identity, MediaServer, Settings, User
 from app.services import outbound
+from app.services.audit import audit_remote
+from app.services.email import send_user_lifecycle_email
 
 from .client_base import CLIENTS, EMAIL_RE
 
@@ -173,6 +176,7 @@ def _set_user_enabled_state(db_id: int, enabled: bool, *, commit: bool = True) -
         user_identifier = _get_user_identifier(user, user.server)  # type: ignore
         method = client.enable_user if enabled else client.disable_user
         result = method(user_identifier)
+        audit_remote("enable" if enabled else "disable", user, bool(result))
 
         action = "enabled" if enabled else "disabled"
         if result:
@@ -205,7 +209,10 @@ def _mode() -> str | None:
 
 
 def get_client(
-    server_type: str | None = None, url: str | None = None, token: str | None = None
+    server_type: str | None = None,
+    url: str | None = None,
+    token: str | None = None,
+    username: str | None = None,
 ):
     """Instantiate the MediaClient for the given server_type, optionally overriding URL/token."""
     if server_type is None:
@@ -222,6 +229,12 @@ def get_client(
         client.url = url
     if token:
         client.token = token
+    if server_type == "navidrome" and (
+        username is not None or url is not None or token is not None
+    ):
+        # Explicit scan credentials must not inherit another saved Navidrome
+        # server's administrator username through MediaClient's lookup fallback.
+        client.username = (username or "").strip() or "admin"
     return client
 
 
@@ -236,6 +249,7 @@ _SERVER_TYPE_ORDER = (
     "romm",
     "komga",
     "kavita",
+    "aurral",
 )
 
 
@@ -253,7 +267,9 @@ def server_type_choices(current: str | None = None) -> list[tuple[str, str]]:
     return [(name, name.title()) for name in names]
 
 
-def check_server_connection(server_type: str, url: str, token: str) -> tuple[bool, str]:
+def check_server_connection(
+    server_type: str, url: str, token: str, username: str | None = None
+) -> tuple[bool, str]:
     """Run the registered client's connection check for ``server_type``.
 
     An unknown type is refused with a message naming it, rather than being
@@ -264,6 +280,8 @@ def check_server_connection(server_type: str, url: str, token: str) -> tuple[boo
         return False, f"Unknown server type '{server_type}'"
     if problem := outbound.url_error(url):
         return False, problem
+    if server_type == "navidrome" and username is not None:
+        return client_class.check_connection(url, token, username=username)
     return client_class.check_connection(url, token)
 
 
@@ -312,8 +330,29 @@ def list_users_for_server(server: MediaServer):
     return users
 
 
+def _delete_orphaned_identity(identity_id: int | None) -> None:
+    """Delete the Identity row once its last account is gone.
+
+    The unlink route already does this for accounts it detaches. Deleting a
+    user or removing it from one server leaves the Identity behind otherwise:
+    invisible in the UI, kept in the database for good, with its nickname.
+    """
+    if identity_id is None:
+        return
+    # The query flushes the pending account delete, so it already counts.
+    if User.query.filter_by(identity_id=identity_id).count():
+        return
+    identity = db.session.get(Identity, identity_id)
+    if identity is not None:
+        db.session.delete(identity)
+
+
 def delete_user(
-    db_id: int, *, commit: bool = True, require_remote: bool = False
+    db_id: int,
+    *,
+    commit: bool = True,
+    require_remote: bool = False,
+    email_event: str = "deleted",
 ) -> None:
     """Delete a user from its associated MediaServer and local DB.
 
@@ -332,6 +371,13 @@ def delete_user(
     if not (user := db.session.get(User, db_id)):
         return
 
+    # Cache values early to avoid detached-instance access after delete/commit.
+    user_username = user.username
+    user_email = user.email
+    user_expires = user.expires
+    identity_id = user.identity_id
+    server_name = user.server.name if user.server else None
+
     # Delete from the media server first, so a required delete that fails
     # leaves everything else in place.
     if user.server:
@@ -339,7 +385,9 @@ def delete_user(
             client = get_client_for_media_server(user.server)  # type: ignore
             user_identifier = _get_user_identifier(user, user.server)  # type: ignore
             client.delete_user(user_identifier)
+            audit_remote("delete", user, True)
         except Exception as exc:
+            audit_remote("delete", user, False, exc)
             if require_remote and not _is_not_found(exc):
                 raise
             logging.error("Remote deletion failed: %s", exc)
@@ -384,10 +432,30 @@ def delete_user(
 
     # Delete the user - SQLite handles all foreign key cascades automatically
     db.session.delete(user)
+    _delete_orphaned_identity(identity_id)
     if commit:
         db.session.commit()
     else:
         db.session.flush()
+
+    server_for_email = SimpleNamespace(name=server_name) if server_name else None
+    email_user = SimpleNamespace(
+        id=db_id,
+        username=user_username,
+        email=user_email,
+        expires=user_expires,
+        server=server_for_email,
+    )
+
+    try:
+        send_user_lifecycle_email(
+            email_user,
+            event_type=email_event,
+            server_name=server_name,
+            expires_at=user_expires,
+        )
+    except Exception as exc:
+        logging.warning("Failed to send deletion email for user %s: %s", db_id, exc)
 
 
 def _is_not_found(exc: Exception) -> bool:
@@ -406,12 +474,19 @@ def disable_user(db_id: int, *, commit: bool = True) -> bool:
     return _set_user_enabled_state(db_id, enabled=False, commit=commit)
 
 
-def remove_user_from_server(user_id: int, server_id: int) -> bool:
+def remove_user_from_server(
+    user_id: int, server_id: int, *, require_remote: bool = False
+) -> bool:
     """Remove a user from a specific server only, preserving other server accounts.
+
+    With ``require_remote`` a failed delete on the media server raises and
+    nothing is deleted, as in ``delete_user``; a user the server no longer has
+    (404) counts as deleted.
 
     Args:
         user_id: The ID of the user record to remove
         server_id: The ID of the server to remove the user from
+        require_remote: Raise instead of deleting the row when the server fails
 
     Returns:
         bool: True if removal was successful, False if user/server not found
@@ -422,14 +497,30 @@ def remove_user_from_server(user_id: int, server_id: int) -> bool:
     if not user or not server or user.server_id != server_id:
         return False
 
+    # Cache values early to avoid detached-instance access after delete/commit.
+    user_username = user.username
+    user_email = user.email
+    user_expires = user.expires
+    identity_id = user.identity_id
+    server_name = server.name
+
     # Remove from remote media server
+    remote_deleted = False
     try:
         client = get_client_for_media_server(server)
         user_identifier = _get_user_identifier(user, server)
         client.delete_user(user_identifier)
+        remote_deleted = True
+        audit_remote("delete", user, True)
     except Exception as exc:
+        audit_remote("delete", user, False, exc)
+        if require_remote and not _is_not_found(exc):
+            raise
         logging.error(
-            f"Remote deletion failed for user {user.username} from {server.name}: {exc}"
+            "Remote deletion failed for user %s from %s: %s",
+            user.username,
+            server.name,
+            exc,
         )
 
     # Check if user has other accounts
@@ -448,29 +539,58 @@ def remove_user_from_server(user_id: int, server_id: int) -> bool:
         _delete_from_companion_apps(user)
 
     db.session.delete(user)
+    _delete_orphaned_identity(identity_id)
     db.session.commit()
+
+    server_for_email = SimpleNamespace(name=server_name)
+    email_user = SimpleNamespace(
+        id=user_id,
+        username=user_username,
+        email=user_email,
+        expires=user_expires,
+        server=server_for_email,
+    )
+
+    if remote_deleted:
+        try:
+            send_user_lifecycle_email(
+                email_user,
+                event_type="deleted",
+                server_name=server_name,
+                expires_at=user_expires,
+            )
+        except Exception as exc:
+            logging.warning(
+                "Failed to send server-removal email for user %s on %s: %s",
+                user_id,
+                server_id,
+                exc,
+            )
 
     if has_other_accounts:
         logging.info(
-            f"Removed user {user.username} from server {server.name}, preserving other accounts"
+            f"Removed user {user_username} from server {server_name}, preserving other accounts"
         )
     else:
         logging.info(
-            f"Removed user {user.username}'s only account from server {server.name}"
+            f"Removed user {user_username}'s only account from server {server_name}"
         )
 
     return True
 
 
 def scan_libraries(
-    url: str | None = None, token: str | None = None, server_type: str | None = None
+    url: str | None = None,
+    token: str | None = None,
+    server_type: str | None = None,
+    username: str | None = None,
 ):
     """Fetch available libraries from the media server using optional credentials.
 
     This is used for scanning libraries before a server is saved to the database.
     For saved servers, use scan_libraries_for_server() instead.
     """
-    client = get_client(server_type, url, token)
+    client = get_client(server_type, url, token, username=username)
     return client.libraries()
 
 

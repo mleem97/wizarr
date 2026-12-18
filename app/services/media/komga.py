@@ -14,6 +14,7 @@ from app.services.invites import is_invite_valid
 
 from .client_base import (
     EMAIL_RE,
+    ClientCapabilities,
     RestApiMixin,
     get_http_session,
     register_media_client,
@@ -27,6 +28,9 @@ FILTERED_LATEST_BOOKS = 100
 @register_media_client("komga")
 class KomgaClient(RestApiMixin):
     """Wrapper around the Komga REST API using credentials from Settings."""
+
+    # Disable removes all library access; there is no account switch.
+    capabilities = ClientCapabilities(disable=True)
 
     @classmethod
     def check_connection(cls, url: str, token: str) -> tuple[bool, str]:
@@ -93,12 +97,14 @@ class KomgaClient(RestApiMixin):
             _username: Username for the new user (unused - Komga uses email as username)
             password: Password for the new user
             email: Email address for the new user
-            allow_downloads: Whether to grant FILE_DOWNLOAD role
+            allow_downloads: Whether to grant the FILE_DOWNLOAD role.
+                PAGE_STREAMING is always granted. Komga's web reader requires
+                it, and the roles sent here replace Komga's default set.
 
         Returns:
             str: The new user's ID
         """
-        roles = ["USER"]
+        roles = ["USER", "PAGE_STREAMING"]
         if allow_downloads:
             roles.append("FILE_DOWNLOAD")
 

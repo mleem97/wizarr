@@ -58,9 +58,16 @@ class StandardizedPermissions:
 
     @classmethod
     def for_navidrome(cls, raw_user: dict) -> "StandardizedPermissions":
-        """Extract standardized permissions from Navidrome user."""
+        """Map native Navidrome permissions into Wizarr's common permission model.
+
+        Accepts the native API shape (``isAdmin``) and falls back to the
+        legacy Subsonic shape (``adminRole``). Navidrome has no per-user
+        download role: downloads follow the server-wide EnableDownloads
+        setting, so ``allow_downloads`` reflects the Subsonic value when
+        present and otherwise defaults to True.
+        """
         perms = cls("navidrome")
-        perms.is_admin = raw_user.get("adminRole", False)
+        perms.is_admin = raw_user.get("isAdmin", raw_user.get("adminRole", False))
         perms.allow_downloads = raw_user.get("downloadRole", True)
         perms.allow_live_tv = False  # Not supported
         perms.allow_camera_upload = False  # Not supported
@@ -246,6 +253,24 @@ def library_name_selected(name: object, library_names: Collection[str] | None) -
     if library_names is None:
         return True
     return str(name).casefold() in {wanted.casefold() for wanted in library_names}
+
+
+def enabled_library_names(server_id: int) -> set[str] | None:
+    """Return the names of the libraries that are enabled in Wizarr for a server.
+
+    ``None`` means that Wizarr has no library list for the server (it has
+    never been scanned), so every library may be used. Libraries are matched
+    by name because ``external_id`` holds Plex's global section id, not the
+    key that ``library.sections()`` returns.
+    """
+    try:
+        libraries = Library.query.filter_by(server_id=server_id).all()
+    except Exception as exc:
+        logging.debug(f"Cannot read the enabled libraries of server {server_id}: {exc}")
+        return None
+    if not libraries:
+        return None
+    return {library.name for library in libraries if library.enabled and library.name}
 
 
 def newest_first(items: list[dict], limit: int) -> list[dict]:

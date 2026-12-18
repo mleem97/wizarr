@@ -14,8 +14,10 @@ from unittest.mock import patch
 import pytest
 
 from app.extensions import db
-from app.models import Invitation, MediaServer, User, invitation_servers
+from app.models import Invitation, Library, MediaServer, User, invitation_servers
 from app.services.media import plex as plex_service
+from app.services.media.audiobookshelf import AudiobookshelfClient
+from app.services.media.kavita import KavitaClient
 
 PASSWORD = {"password": "password123", "confirm": "password123"}
 BUSY_MESSAGE = b"This invitation is being used right now"
@@ -75,6 +77,7 @@ class FakeMediaClient:
 
     def __init__(self):
         self.created = []
+        self.ldap_linked = []
         # Runs one time, inside the next create_user().
         self.during_next_create = None
 
@@ -84,6 +87,10 @@ class FakeMediaClient:
             hook()
         self.created.append(username)
         return f"uid-{username}"
+
+    def link_ldap_authentication(self, user_id):
+        self.ldap_linked.append(user_id)
+        return True
 
     def get(self, _endpoint):
         return _Response()
@@ -175,12 +182,47 @@ def test_mixed_invite_flow_creates_the_remaining_account(
     assert response.status_code == 302
     assert response.headers["Location"] == "/wizard/"
     assert media_client.created == ["alice"]
+    assert media_client.ldap_linked == []
     assert _accounts("jellyfin") == ["alice"]
     jellyfin_user = User.query.join(MediaServer).filter_by(server_type="jellyfin").one()
     assert jellyfin_user.email == "alice@example.com"
     session.refresh(invitation)
     assert invitation.used is True
     assert _server_used(invitation, "jellyfin") is True
+
+
+@pytest.mark.parametrize("select_all", [False, True])
+def test_mixed_invite_applies_audiobookshelf_libraries(
+    client, session, fake_plex, select_all
+):
+    invitation = _mixed_invite(session, "MIXEDABS", extra=("audiobookshelf",))
+    server = next(s for s in invitation.servers if s.server_type == "audiobookshelf")
+    books = Library(server_id=server.id, external_id="books", name="Books")
+    podcasts = Library(server_id=server.id, external_id="podcasts", name="Podcasts")
+    session.add_all([books, podcasts])
+    invitation.libraries.extend([books, podcasts] if select_all else [books])
+    session.commit()
+
+    _plex_step(client, "MIXEDABS")
+    with (
+        patch.object(AudiobookshelfClient, "post") as create_user,
+        patch.object(AudiobookshelfClient, "get") as get_user,
+        patch.object(AudiobookshelfClient, "patch") as update_user,
+    ):
+        create_user.return_value.status_code = 200
+        create_user.return_value.json.return_value = {"id": "abs-alice"}
+        get_user.return_value.json.return_value = {"permissions": {}}
+        update_user.return_value.status_code = 200
+        response = client.post("/j/MIXEDABS/password", data=PASSWORD)
+
+    assert response.status_code == 302
+    assert _accounts("audiobookshelf") == ["alice"]
+    update_user.assert_called_once()
+    assert update_user.call_args.args == ("/api/users/abs-alice",)
+    payload = update_user.call_args.kwargs["json"]
+    assert payload["permissions"]["accessAllLibraries"] is select_all
+    assert payload["librariesAccessible"] == ([] if select_all else ["books"])
+    assert payload["permissions"]["download"] is False
 
 
 def test_post_without_plex_step_is_refused(client, session, media_client):
@@ -433,7 +475,10 @@ def test_failed_plex_step_releases_the_claim(client, session, fake_plex, monkeyp
 
     monkeypatch.setattr(plex_service, "_invite_user", refuse_share)
     failed = client.post("/join", data={"code": "MIXED10", "token": "token-alice"})
-    assert failed.status_code == 200
+    # Plex failed, but the other server can still be provisioned: the invitee
+    # is sent to the password step that collects the identity.
+    assert failed.status_code == 302
+    assert failed.headers["Location"] == "/j/MIXED10/password"
     assert _pair(invitation, "plex") == (False, None)
 
     monkeypatch.setattr(plex_service, "_invite_user", lambda *args: None)
@@ -519,6 +564,8 @@ def test_failed_attempt_removes_its_ldap_user_and_a_retry_makes_it_again(
     assert create.call_count == 2
     assert exists.call_count == 2
     assert _accounts("jellyfin") == ["alice"]
+    # The Jellyfin account was switched to the LDAP plugin after the retry.
+    assert media_client.ldap_linked == ["uid-alice"]
     assert (
         User.query.join(MediaServer)
         .filter_by(server_type="jellyfin")
@@ -618,3 +665,25 @@ def test_other_plex_account_on_a_used_limited_invite_gets_an_accurate_message(
     assert b"This invitation has already been used." in response.data
     assert BUSY_MESSAGE not in response.data
     assert _accounts("plex") == ["alice"]
+
+
+def test_mixed_invite_creates_kavita_account_with_libraries(client, session, fake_plex):
+    invitation = _mixed_invite(session, "MIXEDKAV", extra=("kavita",))
+    server = next(s for s in invitation.servers if s.server_type == "kavita")
+    books = Library(server_id=server.id, external_id="1", name="Books")
+    comics = Library(server_id=server.id, external_id="2", name="Comics")
+    session.add_all([books, comics])
+    invitation.libraries.append(books)
+    session.commit()
+
+    _plex_step(client, "MIXEDKAV")
+    with patch.object(
+        KavitaClient, "create_user", return_value="kavita-alice"
+    ) as create_user:
+        response = client.post("/j/MIXEDKAV/password", data=PASSWORD)
+
+    assert response.status_code == 302
+    assert _accounts("kavita") == ["alice"]
+    create_user.assert_called_once()
+    assert create_user.call_args.args[:2] == ("alice", PASSWORD["password"])
+    assert create_user.call_args.kwargs["library_ids"] == ["1"]

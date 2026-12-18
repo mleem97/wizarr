@@ -26,6 +26,25 @@ def record(code: str, user: User) -> None:
     }
 
 
+def record_failure(code: str) -> None:
+    """Record that the Plex step failed for this invitation in this browser.
+
+    The other servers of a mixed invitation can still be provisioned. Their
+    step then collects the username and email from the invitee, because no
+    Plex account details exist.
+    """
+    session[SESSION_KEY] = {"code": code, "plex_failed": True}
+
+
+def failure_recorded(invitation: Invitation) -> bool:
+    """True when this browser saw the Plex step fail for this invitation."""
+    joined = session.get(SESSION_KEY)
+    if not isinstance(joined, dict) or not joined.get("plex_failed"):
+        return False
+    code = joined.get("code")
+    return isinstance(code, str) and code.lower() == invitation.code.lower()
+
+
 def forget() -> None:
     session.pop(SESSION_KEY, None)
 

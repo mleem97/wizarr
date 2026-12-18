@@ -21,6 +21,7 @@ from app.models import (
     User,
     WebAuthnCredential,
 )
+from app.services.instance_url_resolver import get_configured_public_url
 from app.services.invites import create_invite
 from app.services.media.service import (
     delete_user,
@@ -163,16 +164,26 @@ def require_api_key_or_session(f):
 
 
 def _generate_invitation_url(code):
-    """Generate the stable invitation path for the given code."""
+    """Generate the invitation URL for the given code.
+
+    Returns an absolute URL when a "Public Wizarr URL" is configured in
+    General settings, since API consumers benefit from a link that's
+    usable as-is. Otherwise falls back to the previous behavior of a
+    host-relative path, so existing consumers that prepend their own base
+    URL keep working unchanged.
+    """
     try:
+        configured = get_configured_public_url()
+        if configured:
+            return f"{configured}/j/{code}"
+
         from flask import url_for
 
         return url_for("public.invite", code=code, _external=False)
 
     except Exception as e:
         logger.warning("Failed to generate invitation URL: %s", str(e))
-        # Fallback to basic format
-        return f"/j/{code}"
+        return f"{request.script_root}/j/{code}"
 
 
 def _calculate_invitation_status(invitation):
@@ -559,6 +570,7 @@ class UserExtendResource(Resource):
                 )
 
             user.expires = new_expiry
+            user.expiry_reminder_sent_at = None
             db.session.commit()
 
             return {
@@ -613,6 +625,7 @@ class UserUpdateExpiryResource(Resource):
 
             # Update the user's expiry
             user.expires = new_expiry
+            user.expiry_reminder_sent_at = None
             db.session.commit()
 
             # Prepare response message
@@ -667,19 +680,14 @@ class InvitationsListResource(Resource):
                 # Use server name resolver for display name logic
                 display_info = get_display_name_info(servers)
 
-                # Convert specific_libraries from string to list of integers
-                specific_libraries = []
-                if invitation.specific_libraries:
-                    try:
-                        # Parse comma-separated string to list of integers
-                        specific_libraries = [
-                            int(lib_id.strip())
-                            for lib_id in invitation.specific_libraries.split(",")
-                            if lib_id.strip().isdigit()
-                        ]
-                    except (ValueError, AttributeError):
-                        # If parsing fails, use empty list
-                        specific_libraries = []
+                # Get library IDs from the normalized relationship
+                # Use external_id (e.g. Plex folder ID) to match the legacy
+                # CSV format that API consumers expect.
+                specific_libraries = [
+                    int(lib.external_id)
+                    for lib in invitation.libraries
+                    if lib.external_id and lib.external_id.isdigit()
+                ]
 
                 invitations_list.append(
                     {
@@ -984,6 +992,9 @@ class ServersResource(Resource):
                     "allow_live_tv": getattr(server, "allow_live_tv", False),
                     "allow_mobile_uploads": getattr(
                         server, "allow_mobile_uploads", False
+                    ),
+                    "emby_connect_onboarding": getattr(
+                        server, "emby_connect_onboarding", False
                     ),
                     "created_at": server.created_at.isoformat()
                     if hasattr(server, "created_at") and server.created_at

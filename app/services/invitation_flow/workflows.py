@@ -3,6 +3,8 @@ Simple workflow implementations for invitation flows.
 """
 
 import logging
+import re
+import secrets
 from abc import ABC, abstractmethod
 from typing import Any
 
@@ -62,6 +64,25 @@ def _get_server_colors(server_type: str | None) -> dict[str, str]:
     )
 
 
+def _join_fields(servers: list[MediaServer] | None) -> list[str]:
+    from app.services.media.client_base import JOIN_FIELD_ORDER, join_fields_for
+
+    if servers is None:
+        return list(JOIN_FIELD_ORDER)
+    return join_fields_for(server.server_type for server in servers)
+
+
+def _trim_join_form(form, join_fields: list[str]):
+    """Drop the fields these servers don't ask for, so they're neither shown
+    nor validated."""
+    for field in ("username", "email", "password"):
+        if field not in join_fields and field in form:
+            del form[field]
+    if "password" not in join_fields and "confirm_password" in form:
+        del form["confirm_password"]
+    return form
+
+
 def _create_join_form_template_data(
     invitation: Invitation,
     servers: list[MediaServer],
@@ -73,8 +94,10 @@ def _create_join_form_template_data(
     from app.forms.join import JoinForm
     from app.services.server_name_resolver import resolve_invitation_server_name
 
+    join_fields = _join_fields(servers)
     if form is None:
         form = JoinForm()
+    _trim_join_form(form, join_fields)
     form.code.data = invitation.code
 
     primary_server = servers[0] if servers else None
@@ -85,9 +108,11 @@ def _create_join_form_template_data(
     context = {
         "template_name": "welcome-jellyfin.html",
         "form": form,
+        "join_fields": join_fields,
         "server_type": server_type,
         "server_name": server_name,
         "servers": servers,
+        "emby_connect_onboarding": _uses_emby_connect_onboarding(servers),
         "gradient_start": colors["gradient_start"],
         "gradient_end": colors["gradient_end"],
         "shadow_color": colors["shadow_color"],
@@ -96,6 +121,39 @@ def _create_join_form_template_data(
     if error:
         context["error"] = error
     return context
+
+
+def _uses_emby_connect_onboarding(servers: list[MediaServer]) -> bool:
+    return bool(servers) and all(
+        server.server_type == "emby"
+        and bool(getattr(server, "emby_connect_onboarding", False))
+        for server in servers
+    )
+
+
+def _create_emby_connect_form_data(
+    form_data: dict[str, Any],
+) -> tuple[bool, dict[str, Any], str | None]:
+    email = (form_data.get("email") or "").strip().lower()
+    if not re.fullmatch(r"[^@]+@[^@]+\.[^@]+", email):
+        return (
+            False,
+            form_data,
+            "Enter the email address used for your Emby Connect account.",
+        )
+
+    local_part = re.sub(r"[^a-z0-9]+", "", email.split("@", 1)[0])[:12] or "emby"
+    password = secrets.token_urlsafe(24)
+    updated = dict(form_data)
+    updated.update(
+        {
+            "username": f"{local_part}{secrets.token_hex(3)}",
+            "email": email,
+            "password": password,
+            "confirm_password": password,
+        }
+    )
+    return True, updated, None
 
 
 class InvitationWorkflow(ABC):
@@ -202,10 +260,16 @@ class InvitationWorkflow(ABC):
                             f"Error inviting user to connections for server {server.name}: {e}"
                         )
                 else:
+                    self.logger.warning(
+                        "Account creation failed for server %s (%s): %s",
+                        server.name,
+                        server.server_type,
+                        msg,
+                    )
                     failed.append(result)
 
             except Exception as e:
-                self.logger.error(f"Failed to process server {server.name}: {e}")
+                self.logger.exception("Failed to process server %s", server.name)
                 failed.append(
                     ServerResult(
                         server=server,
@@ -218,25 +282,34 @@ class InvitationWorkflow(ABC):
         return successful, failed
 
     def _validate_join_form(
-        self, form_data: dict[str, Any]
+        self, form_data: dict[str, Any], servers: list[MediaServer] | None = None
     ) -> tuple[bool, dict[str, Any], Any]:
-        """Validate submitted account data using the public join form rules."""
+        """Validate submitted account data using the public join form rules.
+
+        Only the fields the servers' clients declare are validated; the rest
+        come back as empty strings.
+        """
         from werkzeug.datastructures import MultiDict
 
         from app.forms.join import JoinForm
 
-        form = JoinForm(formdata=MultiDict(form_data))
+        form = _trim_join_form(
+            JoinForm(formdata=MultiDict(form_data)), _join_fields(servers)
+        )
         if not form.validate():
             return False, form_data, form
 
         validated_data = dict(form_data)
         validated_data.update(
             {
-                "username": form.username.data or "",
-                "email": form.email.data or "",
-                "password": form.password.data or "",
-                "confirm_password": form.confirm_password.data or "",
-                "code": form.code.data or "",
+                name: (form[name].data or "") if name in form else ""
+                for name in (
+                    "username",
+                    "email",
+                    "password",
+                    "confirm_password",
+                    "code",
+                )
             }
         )
         return True, validated_data, form
@@ -247,10 +320,41 @@ class InvitationWorkflow(ABC):
         successful: list[ServerResult],
         failed: list[ServerResult],
     ) -> InvitationResult:
-        """Create success result with wizard redirect."""
+        """Create a completion result appropriate to the invited media service."""
         invitation_code = invitation.code
-        session["wizard_access"] = invitation_code
         bundle_id = getattr(invitation, "wizard_bundle_id", None)
+
+        # Navidrome accounts are standalone music accounts: invitees should not
+        # enter Wizarr's admin wizard or be asked to log in to Wizarr afterward.
+        # Show a public onboarding page instead, and deliberately clear wizard
+        # access/session flags for this Navidrome-only path.
+        if (
+            successful
+            and not failed
+            and all(result.server.server_type == "navidrome" for result in successful)
+        ):
+            server = successful[0].server
+            return InvitationResult(
+                status=ProcessingStatus.SUCCESS,
+                message="Navidrome account created successfully",
+                successful_servers=successful,
+                failed_servers=failed,
+                template_data={
+                    "template_name": "navidrome-onboarding.html",
+                    "server_name": server.name or "Navidrome",
+                    "navidrome_url": (
+                        server.external_url or server.url or ""
+                    ).rstrip("/"),
+                },
+                session_data={
+                    "wizard_access": None,
+                    "wizard_bundle_id": None,
+                    "invitation_in_progress": None,
+                    "invite_code": None,
+                },
+            )
+
+        session["wizard_access"] = invitation_code
         if bundle_id:
             session["wizard_bundle_id"] = bundle_id
         else:
@@ -263,7 +367,7 @@ class InvitationWorkflow(ABC):
             status = ProcessingStatus.PARTIAL_SUCCESS
             message = f"Accounts created on {len(successful)} of {len(successful) + len(failed)} servers"
 
-        redirect_url = "/wizard/"
+        redirect_url = url_for("wizard.start")
         if bundle_id:
             redirect_url = url_for("wizard.bundle_view", idx=0)
 
@@ -304,14 +408,32 @@ class FormBasedWorkflow(InvitationWorkflow):
         form_data: dict[str, Any],
     ) -> InvitationResult:
         """Process form submission."""
-        form_valid, validated_data, form = self._validate_join_form(form_data)
-        if not form_valid:
-            return self._create_auth_error_result(
-                invitation,
-                servers,
-                "Please correct the highlighted fields.",
-                form=form,
+        if _uses_emby_connect_onboarding(servers):
+            form_valid, validated_data, error_message = _create_emby_connect_form_data(
+                form_data
             )
+            if not form_valid:
+                from werkzeug.datastructures import MultiDict
+
+                from app.forms.join import JoinForm
+
+                return self._create_auth_error_result(
+                    invitation,
+                    servers,
+                    error_message or "Please correct the highlighted fields.",
+                    form=JoinForm(formdata=MultiDict(form_data)),
+                )
+        else:
+            form_valid, validated_data, form = self._validate_join_form(
+                form_data, servers
+            )
+            if not form_valid:
+                return self._create_auth_error_result(
+                    invitation,
+                    servers,
+                    "Please correct the highlighted fields.",
+                    form=form,
+                )
         form_data = validated_data
 
         # Authenticate
@@ -574,6 +696,56 @@ class MixedWorkflow(InvitationWorkflow):
     ) -> InvitationResult:
         """Make no account here: the Plex sign-in and the password step do."""
         return self.show_initial_form(invitation, servers)
+
+    def _create_local_form_error_result(
+        self,
+        invitation: Invitation,
+        local_servers: list[MediaServer],
+        error_message: str,
+        form: Any,
+    ) -> InvitationResult:
+        """Create result for local account form validation errors."""
+        plex_token = session.get("plex_oauth_token")
+        local_server_type = local_servers[0].server_type if local_servers else None
+        colors = _get_server_colors(local_server_type)
+
+        return InvitationResult(
+            status=ProcessingStatus.FAILURE,
+            message=error_message,
+            successful_servers=[],
+            failed_servers=[],
+            template_data={
+                "template_name": "hybrid-password-form.html",
+                "form": form,
+                "code": invitation.code,
+                "plex_authenticated": True,
+                "plex_token": plex_token,
+                "local_servers": local_servers,
+                "emby_connect_onboarding": _uses_emby_connect_onboarding(
+                    local_servers
+                ),
+                "gradient_start": colors["gradient_start"],
+                "gradient_end": colors["gradient_end"],
+                "shadow_color": colors["shadow_color"],
+                "error": error_message,
+            },
+            session_data={"invitation_in_progress": True},
+        )
+
+    def _create_mixed_error_result(
+        self, _invitation: Invitation, error_message: str
+    ) -> InvitationResult:
+        """Create result for mixed workflow errors."""
+        return InvitationResult(
+            status=ProcessingStatus.FAILURE,
+            message=error_message,
+            successful_servers=[],
+            failed_servers=[],
+            template_data={
+                "template_name": "invalid-invite.html",
+                "error": error_message,
+            },
+        )
 
 
 class WorkflowFactory:

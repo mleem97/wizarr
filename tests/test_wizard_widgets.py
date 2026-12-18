@@ -79,13 +79,11 @@ def test_collection_widget_rejects_missing_collection_name():
 
 
 def test_wizard_step_editor_offers_collection_widget():
-    template = (
-        Path(__file__).parents[1]
-        / "app"
-        / "templates"
-        / "modals"
-        / "wizard-step-form.html"
-    ).read_text(encoding="utf-8")
+    templates = Path(__file__).parents[1] / "app" / "templates" / "modals"
+    step_form = (templates / "wizard-step-form.html").read_text(encoding="utf-8")
+    # Die Widget-Auswahl liegt seit dem Template-Refactor im Include.
+    template = (templates / "_wizard_widget_picker.html").read_text(encoding="utf-8")
 
+    assert '_wizard_widget_picker.html' in step_form
     assert "insertWidget('collection_media')" in template
     assert 'widget:collection_media collection="Collection Name" limit=15' in template

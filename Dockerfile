@@ -41,11 +41,14 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 RUN uv run --frozen --no-dev pybabel compile --use-fuzzy -d app/translations
 
 # Ensure static directories exist and build static assets.
-# Then remove node_modules: the runtime image does not need it, and Flask
-# would serve it under /static/node_modules/.
+# Then remove node_modules and the build inputs: the runtime image does not
+# need them, and Flask would serve them under /static/ (package-lock.json
+# gives the exact version of each frontend dependency).
 RUN mkdir -p app/static/js app/static/css \
     && DOCKER_BUILD=true npm --prefix app/static/ run build \
-    && rm -rf app/static/node_modules
+    && rm -rf app/static/node_modules \
+    && rm -rf app/static/package.json app/static/package-lock.json \
+        app/static/copy-assets.js app/static/watch-tailwind.sh app/static/src
 
 # ─── Stage 3: Runtime ─────────────────────────────────────────────────────
 FROM ghcr.io/astral-sh/uv:python3.13-alpine
@@ -79,6 +82,21 @@ RUN mkdir -p /.cache
 
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
+
+# OCI metadata for the published image. This stage is based on the uv image,
+# which ships its own org.opencontainers.image labels (title "uv", its source
+# URL, version and so on). Labels are inherited, so set every one of them here
+# to replace uv's values. CI can pass VCS_REF and BUILD_DATE at build time.
+ARG VCS_REF=""
+ARG BUILD_DATE=""
+LABEL org.opencontainers.image.title="Wizarr" \
+      org.opencontainers.image.description="Automatic user invitation and management for media servers" \
+      org.opencontainers.image.url="https://github.com/wizarrrr/wizarr" \
+      org.opencontainers.image.source="https://github.com/wizarrrr/wizarr" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.revision="${VCS_REF}" \
+      org.opencontainers.image.created="${BUILD_DATE}"
 
 # Set Flask environment to production
 ENV FLASK_ENV=production

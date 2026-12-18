@@ -1,6 +1,7 @@
 """Tests for the Flask-RESTX API endpoints."""
 
 import hashlib
+import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -147,6 +148,8 @@ class TestAPIUsers:
     def test_extend_user_expiry_success(self, client, session, api_key, sample_data):
         user = session.get(User, sample_data["user_id"])
         old_expiry = user.expires
+        user.expiry_reminder_sent_at = datetime.now(UTC)
+        session.commit()
 
         response = client.post(
             f"/api/users/{sample_data['user_id']}/extend",
@@ -160,6 +163,24 @@ class TestAPIUsers:
         session.refresh(user)
         assert user.expires == old_expiry + timedelta(days=14)
         assert data["new_expiry"] == user.expires.isoformat()
+        assert user.expiry_reminder_sent_at is None
+
+    def test_update_user_expiry_resets_reminder_flag(
+        self, client, session, api_key, sample_data
+    ):
+        user = session.get(User, sample_data["user_id"])
+        user.expiry_reminder_sent_at = datetime.now(UTC)
+        session.commit()
+
+        response = client.put(
+            f"/api/users/{sample_data['user_id']}/update-expiry",
+            headers={"X-API-Key": api_key},
+            json={"expires": "2030-01-01T00:00:00Z"},
+        )
+        assert response.status_code == 200
+
+        session.refresh(user)
+        assert user.expiry_reminder_sent_at is None
 
     def test_extend_user_expiry_not_found(self, client, api_key):
         response = client.post(
@@ -211,6 +232,17 @@ class TestAPIInvitations:
 
         invitation = response.get_json()["invitations"][0]
         assert invitation["url"] == f"/j/{invitation['code']}"
+
+    def test_create_invitation_unauthorized(self, client):
+        """Test invitation creation without authentication."""
+        response = client.post(
+            "/api/invitations",
+            headers={"Content-Type": "application/json"},
+            data=json.dumps({"server_ids": [1]}),
+        )
+        assert response.status_code == 401
+        data = response.get_json()
+        assert data["error"] == "Unauthorized"
 
     def test_invitation_with_global_setting(self, client, session, api_key):
         """A custom global display name replaces the server name."""

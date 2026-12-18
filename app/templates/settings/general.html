@@ -51,6 +51,14 @@
                   {% for err in form.server_name.errors %}<p class="text-red-500 text-sm mt-1">{{ err }}</p>{% endfor %}
                 </div>
                 <div class="col-span-1 md:col-span-2">
+                  {{ form.public_url.label(class="block mb-2 text-sm font-medium text-gray-900 dark:text-white") }}
+                  {{ form.public_url(placeholder="https://invites.example.com", class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white") }}
+                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                    {{ _("The address your users open Wizarr at. Invite and password reset links start with it. Leave it empty to use the address you are viewing this page at.") }}
+                  </p>
+                  {% for err in form.public_url.errors %}<p class="text-red-500 text-sm mt-1">{{ err }}</p>{% endfor %}
+                </div>
+                <div class="col-span-1 md:col-span-2">
                   {{ form.cinema_posters_source.label(class="block mb-2 text-sm font-medium text-gray-900 dark:text-white") }}
                   {{ form.cinema_posters_source(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white") }}
                   <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
@@ -103,7 +111,7 @@
                   <div>
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ _("User Management") }}</h2>
                     <p class="text-sm text-gray-600 dark:text-gray-400">
-                      {{ _("Configure how users are managed when invitations expire") }}
+                      {{ _("Configure what happens to users when their access expires") }}
                     </p>
                   </div>
                 </div>
@@ -141,6 +149,7 @@
                                   <li>• Audiobookshelf</li>
                                   <li>• Kavita</li>
                                   <li>• Komga</li>
+                                  <li>• Aurral</li>
                                   <li>• RomM</li>
                                 </ul>
                               </div>
@@ -164,7 +173,7 @@
                     </div>
                     {{ form.expiry_action(class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white") }}
                     <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
-                      {{ _("Choose what happens to users when their invitation expires") }}
+                      {{ _("Choose what happens to users when their expiry date passes. Users only have an expiry date if they joined with an invitation that has a Duration, or if you set one for them. An invitation's Expiration only limits how long its link works.") }}
                     </p>
                     {% for err in form.expiry_action.errors %}<p class="text-red-500 text-sm mt-1">{{ err }}</p>{% endfor %}
                   </div>
@@ -238,7 +247,8 @@
                     <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ _("Your API Keys") }}</h3>
                     <p class="text-xs text-gray-600 dark:text-gray-400">{{ _("Create and manage API keys for external applications") }}</p>
                   </div>
-                  <button hx-get="{{ url_for('api_keys.create_api_key') }}"
+                  <button type="button"
+                          hx-get="{{ url_for('api_keys.create_api_key') }}"
                           hx-target="#create-api-key-modal"
                           hx-trigger="click"
                           _="on htmx:afterOnLoad wait 10ms then remove .hidden to #modal"

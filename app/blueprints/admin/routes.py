@@ -3,12 +3,13 @@ import logging
 import math
 import os
 from collections import defaultdict
-from urllib.parse import urlparse
 
 from flask import (
     Blueprint,
     Response,
+    current_app,
     jsonify,
+    make_response,
     redirect,
     render_template,
     request,
@@ -20,7 +21,7 @@ from markupsafe import escape
 from sqlalchemy.orm.attributes import set_committed_value
 
 from app.extensions import db, limiter
-from app.jinja_filters import local_to_utc
+from app.jinja_filters import local_date, local_to_utc
 from app.models import (
     ExpiredUser,
     Invitation,
@@ -35,6 +36,7 @@ from app.models import (
 )
 from app.services.expiry import get_expiring_this_week_users
 from app.services.identity_linking import link_user_accounts, primary_account
+from app.services.instance_url_resolver import resolve_base_url
 from app.services.invites import create_invite
 from app.services.media.service import (
     EMAIL_RE,
@@ -43,6 +45,7 @@ from app.services.media.service import (
     scan_libraries_for_server,
     upsert_scanned_libraries,
 )
+from app.services.public_url import get_public_url, public_link
 from app.services.update_check import (
     check_update_available,
     get_manifest_last_fetch,
@@ -196,15 +199,35 @@ def invite():
                 ldap_enabled=ldap_enabled,
             ), 400
 
-        current_url = request.headers.get("HX-Current-URL")
-        parsed_url = urlparse(current_url)
-        host_url = f"{parsed_url.scheme}://{parsed_url.netloc}"
-        link = f"{host_url}/j/{invite.code}"
+        host_url = resolve_base_url()
+        invite_path = url_for("public.invite", code=invite.code)
+        # resolve_base_url() can already contain the application root (the
+        # configured public URL or request.url_root), and url_for() includes it
+        # too. Strip it once so a subpath deployment does not double it.
+        script_root = request.script_root.rstrip("/")
+        if script_root and host_url.endswith(script_root):
+            host_url = host_url[: -len(script_root)]
+        link = f"{host_url}{invite_path}"
+
+        email_warning = None
+        recipient_email = request.form.get("recipient_email", "").strip()
+        if recipient_email:
+            from app.services.email import EmailSendError, send_invite_email
+
+            try:
+                send_invite_email(recipient_email, link, invite.code)
+            except EmailSendError as exc:
+                email_warning = _(
+                    "Invitation created, but the email could not be sent: %(error)s",
+                    error=str(exc),
+                )
+                logging.warning("Invite email to %s failed: %s", recipient_email, exc)
 
         invitations = Invitation.query.order_by(Invitation.created.desc()).all()
         return render_template(
             "modals/invite.html",
             link=link,
+            email_warning=email_warning,
             invitations=invitations,
             server_type=server_type,
             allow_downloads=allow_downloads,
@@ -238,7 +261,9 @@ def invites():
     if not request.headers.get("HX-Request"):
         return redirect(url_for(".dashboard"))
     servers = MediaServer.query.order_by(MediaServer.name).all()
-    return render_template("admin/invites.html", servers=servers)
+    return render_template(
+        "admin/invites.html", servers=servers, public_url=get_public_url()
+    )
 
 
 @admin_bp.route("/invite/table", methods=["POST"])
@@ -462,6 +487,7 @@ def invite_table():
         total_pages=total_pages,
         start_index=offset + 1 if invites else 0,
         end_index=offset + len(invites),
+        public_url=get_public_url(),
     )
 
 
@@ -666,7 +692,15 @@ def user_detail(db_id: int):
         # Update expiry only if present in form
         if "expires" in request.form:
             raw_expires = request.form.get("expires")
-            if raw_expires:
+            if (
+                raw_expires
+                and user.expires
+                and raw_expires == local_date(user.expires, "%Y-%m-%dT%H:%M")
+            ):
+                # Unchanged: the input has no UTC offset, so converting it back
+                # could pick the wrong hour during the DST fall-back overlap.
+                pass
+            elif raw_expires:
                 # The datetime-local input is rendered in local time, so read
                 # it back as local time and store UTC.
                 user.expires = local_to_utc(
@@ -674,6 +708,7 @@ def user_detail(db_id: int):
                 )
             else:
                 user.expires = None
+            user.expiry_reminder_sent_at = None
 
         # Update notes only if present in form
         if "notes" in request.form:
@@ -956,8 +991,13 @@ def invite_scan_libraries():
 
         # Flush so the temporary changes are visible for listing
         db.session.flush()
+        # Only offer libraries the admin has enabled in the server's settings —
+        # disabled libraries are intentionally excluded from Wizarr entirely,
+        # not just unchecked by default.
         server_libs[server.id] = (
-            Library.query.filter_by(server_id=server.id).order_by(Library.name).all()
+            Library.query.filter_by(server_id=server.id, enabled=True)
+            .order_by(Library.name)
+            .all()
         )
 
     db.session.commit()
@@ -1027,12 +1067,47 @@ def unlink_account():
     return response
 
 
+def _delete_accounts(user_ids) -> list[tuple[str, str]]:
+    """Delete accounts, each one only once its server confirms.
+
+    A server that cannot be reached or refuses the delete keeps the Wizarr row,
+    so the account can be found and removed on the next try. Returns the
+    (username, server name) of every account that was not removed.
+    """
+    failed = []
+    for uid in user_ids:
+        user = db.session.get(User, uid)
+        if user is None:
+            continue
+        who = (user.username, user.server.name if user.server else "")
+        try:
+            delete_user(uid, require_remote=True)
+        except Exception as exc:
+            db.session.rollback()
+            current_app.logger.warning(
+                "Kept %s on %s, the server did not remove it: %s", *who, exc
+            )
+            failed.append(who)
+    return failed
+
+
+def _delete_failed_response(failed: list[tuple[str, str]]):
+    """The dialog that names the accounts a delete did not remove."""
+    response = make_response(
+        render_template("_partials/delete_failed_modal.html", failed=failed)
+    )
+    response.headers["HX-Retarget"] = "#modal-user"
+    response.headers["HX-Reswap"] = "innerHTML"
+    response.headers["HX-Trigger"] = "refreshUserTable"
+    return response
+
+
 @admin_bp.post("/users/bulk-delete")
 @login_required
 def bulk_delete_users():
-    ids = request.form.getlist("uids")
-    for uid in ids:
-        delete_user(int(uid))
+    failed = _delete_accounts(int(uid) for uid in request.form.getlist("uids"))
+    if failed:
+        return _delete_failed_response(failed)
 
     # Trigger user table refresh to preserve filters/sorting
     response = Response("")
@@ -1046,7 +1121,17 @@ def remove_user_from_server_endpoint(user_id: int, server_id: int):
     """Remove a user from a specific server while preserving other server accounts."""
     from app.services.media.service import remove_user_from_server
 
-    success = remove_user_from_server(user_id, server_id)
+    user = db.session.get(User, user_id)
+    server = db.session.get(MediaServer, server_id)
+    who = (user.username if user else "", server.name if server else "")
+    try:
+        success = remove_user_from_server(user_id, server_id, require_remote=True)
+    except Exception as exc:
+        db.session.rollback()
+        current_app.logger.warning(
+            "Kept %s on %s, the server did not remove it: %s", *who, exc
+        )
+        return _delete_failed_response([who])
 
     if success:
         # Trigger user table refresh to show updated server badges
@@ -1094,8 +1179,9 @@ def process_user_deletion():
         return Response("No accounts selected", status=400)
 
     # Remove users from their respective servers
-    for account_id in selected_accounts:
-        delete_user(int(account_id))
+    failed = _delete_accounts(int(account_id) for account_id in selected_accounts)
+    if failed:
+        return _delete_failed_response(failed)
 
     # Trigger user table refresh
     response = Response("")
@@ -1123,7 +1209,7 @@ def reset_password_modal(user_id: int):
     if existing_token and existing_token.is_valid():
         # Token exists and is valid - show it
         reset_path = f"/reset/{existing_token.code}"
-        reset_url = request.url_root.rstrip("/") + reset_path
+        reset_url = public_link(reset_path, request.url_root)
         expires_at = existing_token.expires_at.strftime("%Y-%m-%d %H:%M UTC")
 
         return render_template(
@@ -1166,7 +1252,7 @@ def generate_reset_link(user_id: int):
 
         # Generate the full reset URL
         reset_path = f"/reset/{token.code}"
-        reset_url = request.url_root.rstrip("/") + reset_path
+        reset_url = public_link(reset_path, request.url_root)
 
         # Format expiry time
         expires_at = token.expires_at.strftime("%Y-%m-%d %H:%M UTC")
