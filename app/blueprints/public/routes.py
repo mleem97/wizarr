@@ -495,13 +495,13 @@ def _server_used(invitation: Invitation, server: MediaServer) -> bool:
     )
 
 
-def _has_account(invitation: Invitation, server: MediaServer, plex_user: User) -> bool:
-    """True when the Plex user already has an account on the server from this invite."""
+def _has_account(invitation: Invitation, server: MediaServer, username: str) -> bool:
+    """True when the user already has an account on the server from this invite."""
     return (
         User.query.filter(
             User.server_id == server.id,
             db.func.lower(User.code) == invitation.code.lower(),
-            User.username == plex_user.username,
+            User.username == username,
         ).first()
         is not None
     )
@@ -531,7 +531,7 @@ def _password_step(
         s
         for s in invitation.servers
         if s.server_type != "plex"
-        and not _has_account(invitation, s, plex_user)
+        and not _has_account(invitation, s, plex_user.username)
         and (invitation.unlimited or not _server_used(invitation, s))
     ]
     if not servers:
@@ -545,14 +545,18 @@ def _create_remaining_accounts(
     plex_user: User,
     servers: list[MediaServer],
     pw: str,
+    *,
+    username: str = "",
+    email: str = "",
 ):
     """Create the LDAP user and the accounts on the non-Plex servers.
 
+    The accounts use the local name and email collected by the password form
+    when present, and the identity of this session's Plex user otherwise.
     The caller holds the claim on the invitation. Returns the response.
     """
-    # The accounts use the name and email of this session's Plex user
-    username = plex_user.username
-    email = plex_user.email
+    username = username or plex_user.username
+    email = email or plex_user.email
 
     # Create LDAP user if configured
     from app.services.ldap.invitation_ldap import InvitationLDAPHandler
@@ -614,12 +618,18 @@ def _create_remaining_accounts(
     failed = []
     created = 0
     for srv in servers:
-        if srv.server_type not in ("jellyfin", "emby", "audiobookshelf", "romm"):
+        if srv.server_type not in (
+            "jellyfin",
+            "emby",
+            "audiobookshelf",
+            "romm",
+            "navidrome",
+        ):
             continue  # unknown server type
 
         # Check again just before the account is created: on an unlimited
         # invite, another request of this Plex user can have made it.
-        if _has_account(invitation, srv, plex_user):
+        if _has_account(invitation, srv, username):
             continue
 
         try:
@@ -705,13 +715,21 @@ def password_prompt(code):
 
     if request.method == "POST":
         pw = request.form.get("password") or ""
-        confirm = request.form.get("confirm") or ""
+        # The updated form posts confirm_password; legacy clients post confirm.
+        confirm = (
+            request.form.get("confirm") or request.form.get("confirm_password") or ""
+        )
         if pw != confirm or len(pw) < 8:
             return render_template(
                 "choose-password.html",
                 code=code,
-                error="Passwords do not match or too short (8 chars).",
+                error=_("Passwords do not match or too short (8 chars)."),
             )
+
+        # The invitee may choose the local identity for the remaining
+        # servers; otherwise the Plex identity of this session is used.
+        form_username = (request.form.get("username") or "").strip()
+        form_email = (request.form.get("email") or "").strip()
 
         # Fallback: generate strong password if checkbox ticked or blank
         if request.form.get("generate") or pw.strip() == "":
@@ -737,7 +755,15 @@ def password_prompt(code):
                 409,
             )
         try:
-            return _create_remaining_accounts(code, invitation, plex_user, servers, pw)
+            return _create_remaining_accounts(
+                code,
+                invitation,
+                plex_user,
+                servers,
+                pw,
+                username=form_username,
+                email=form_email,
+            )
         finally:
             release_invitation(invitation, server_ids, claim)
 
