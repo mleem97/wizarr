@@ -8,6 +8,7 @@ Widgets are inserted into markdown content using special syntax:
 {{ widget:collection_media collection="My Collection" }}
 {{ widget:collection_media collection="My Collection" limit=15 }}
 {{ widget:button url="https://example.com" text="Click Here" }}
+{{ widget:download_links android="https://..." ios="https://..." }}
 
 Cards use delimiter syntax:
 |||
@@ -22,7 +23,14 @@ from typing import Any
 from urllib.parse import urlsplit
 
 import markdown
-from flask import render_template, render_template_string, url_for
+from flask import (
+    has_request_context,
+    render_template,
+    render_template_string,
+    request,
+    url_for,
+)
+from flask_babel import lazy_gettext as _l
 
 from app.services.media.service import get_media_client
 from app.services.wizard_api_check.config import DEFAULT_INTERVAL
@@ -45,7 +53,7 @@ class WizardWidget:
     def render(self, server_type: str, _context: dict | None = None, **kwargs) -> str:
         """Render the widget with given parameters."""
         try:
-            data = self.get_data(server_type, **kwargs)
+            data = self.get_data(server_type, _context=_context, **kwargs)
             html_content = render_template_string(self.template, **data)
             # Wrap in markdown HTML block to ensure it's treated as raw HTML
             return f'\n\n<div class="widget-container">\n{html_content}\n</div>\n\n'
@@ -260,6 +268,48 @@ class CardWidget(WizardWidget):
         return '\n\n<div class="text-sm text-yellow-500 italic">Use ||| delimiter syntax for cards instead</div>\n\n'
 
 
+def resolve_widget_url(url: str, context: dict) -> str:
+    """Resolve and validate a widget's URL parameter.
+
+    The value may be a literal URL, a wizard template such as
+    ``{{ external_url }}/web``, or the bare name of a context value. Returns
+    an empty string when the URL is missing or has an unsafe scheme.
+    """
+    url = str(url or "")
+
+    if "{{" in url or "{%" in url:
+        url = render_wizard_template(url, context)
+    elif url and not url.startswith(("http://", "https://", "//")) and "/" not in url:
+        if url in context:
+            url = context[url]
+        else:
+            try:
+                url = render_wizard_template(f"{{{{ {url} }}}}", context)
+            except Exception as exc:
+                logging.debug("Failed to render URL template '%s': %s", url, exc)
+
+    url = str(url or "")
+    # Reject executable URL schemes and control characters.
+    if any(ord(char) < 32 for char in url) or urlsplit(url).scheme.lower() not in (
+        "",
+        "http",
+        "https",
+        "mailto",
+    ):
+        return ""
+
+    if (
+        url
+        and not urlsplit(url).scheme
+        and not url.startswith(("/", "#"))
+        and "." in url
+    ):
+        # If it looks like a domain, prepend https://
+        url = f"https://{url}"
+
+    return url
+
+
 class ButtonWidget(WizardWidget):
     """Widget to create a standard Wizarr button with a link."""
 
@@ -272,50 +322,14 @@ class ButtonWidget(WizardWidget):
         try:
             import html
 
-            url = str(kwargs.get("url", ""))
             text = str(kwargs.get("text", "Click Here"))
             context = wizard_context(_context or kwargs.pop("context", {}) or {})
-
-            # If URL is a Jinja variable name (no protocol and no slashes), try to resolve it from context
-            if "{{" in url or "{%" in url:
-                url = render_wizard_template(url, context)
-            elif (
-                url
-                and not url.startswith(("http://", "https://", "//", "{{"))
-                and "/" not in url
-            ):
-                # First try to get it from context directly
-                if url in context:
-                    url = context[url]
-                else:
-                    # Try to render it as a Jinja variable
-                    try:
-                        url = render_wizard_template(f"{{{{ {url} }}}}", context)
-                    except Exception as exc:
-                        # If rendering fails, keep original value
-                        logging.debug(f"Failed to render URL template '{url}': {exc}")
+            url = resolve_widget_url(str(kwargs.get("url", "")), context)
 
             if text.startswith("_("):
                 text = render_wizard_template(f"{{{{ {text} }}}}", context)
             elif "{{" in text or "{%" in text:
                 text = render_wizard_template(text, context)
-
-            url = str(url or "")
-            # Reject executable URL schemes before creating an anchor.
-            if any(ord(char) < 32 for char in url) or urlsplit(
-                url
-            ).scheme.lower() not in ("", "http", "https", "mailto"):
-                return ""
-
-            # Ensure URL has proper protocol if missing
-            if (
-                url
-                and not urlsplit(url).scheme
-                and not url.startswith(("/", "#"))
-                and "." in url
-            ):
-                # If it looks like a domain, prepend https://
-                url = f"https://{url}"
 
             # Validate required parameters after processing
             if not url:
@@ -343,6 +357,140 @@ class ButtonWidget(WizardWidget):
         except Exception:
             logging.debug("Cannot render wizard button.", exc_info=True)
             return '\n\n<div class="text-sm text-gray-500 italic">Button unavailable</div>\n\n'
+
+
+# App download platforms that the download_links widget knows, in the order
+# of the plain list under the highlighted device. lazy_gettext keeps the
+# labels translatable without needing an application context at import time.
+DOWNLOAD_PLATFORMS = {
+    "android": _l("Android phone or tablet"),
+    "ios": _l("iPhone or iPad"),
+    "windows": _l("Windows PC"),
+    "macos": _l("Mac"),
+    "linux": _l("Linux"),
+    "tv": _l("Smart TV or streaming device"),
+    "roku": _l("Roku"),
+    "web": _l("Web browser"),
+}
+
+# Devices that are not simply "Android" or "Linux": a Fire TV says both, and a
+# smart TV often says only Linux. Checked before the plain platform names.
+_TV_USER_AGENT = re.compile(
+    r"smart-?tv|smarttv|hbbtv|tizen|web0s|webos|bravia|appletv|apple ?tv|"
+    r"fire ?tv|\baft\w|android tv|googletv|chromecast|crkey|xbox|playstation",
+    re.IGNORECASE,
+)
+
+
+def detect_download_platform(user_agent: str | None = None) -> str | None:
+    """Return the download platform key for a User-Agent, or None.
+
+    Without ``user_agent`` the User-Agent of the current request is read, so
+    the wizard page detects the device that just arrived. The order of the
+    checks matters: an iPad says "Macintosh", and a Fire TV says both
+    "Android" and "Linux", so the specific devices must come first.
+    """
+    if user_agent is None:
+        if not has_request_context():
+            return None
+        user_agent = request.headers.get("User-Agent", "")
+
+    ua = user_agent.lower()
+    if not ua:
+        return None
+    if "roku" in ua:
+        return "roku"
+    if "iphone" in ua or "ipad" in ua or "ipod" in ua:
+        return "ios"
+    if "macintosh" in ua and "mobile" in ua:  # iPadOS reports itself as a Mac
+        return "ios"
+    if _TV_USER_AGENT.search(ua):
+        return "tv"
+    if "android" in ua:
+        return "android"
+    if "windows" in ua:
+        return "windows"
+    if "macintosh" in ua or "mac os x" in ua:
+        return "macos"
+    if "linux" in ua or "x11" in ua:
+        return "linux"
+    return None
+
+
+class DownloadLinksWidget(WizardWidget):
+    """Show app download links with the visitor's device first.
+
+    The platform links are parameters, so the same widget works for every
+    media server::
+
+        {{ widget:download_links android="https://..." ios="https://..."
+           windows="https://..." web="external_url" }}
+
+    The widget reads the browser's User-Agent and puts the matching link in a
+    highlighted card at the top. Every other link stays in a plain list below,
+    so a wrong guess costs nothing.
+    """
+
+    def __init__(self):
+        template = """
+        <div class="download-links-widget not-prose my-6 space-y-4">
+          {% if detected %}
+          <div class="rounded-xl border-2 border-primary/40 bg-primary/5 dark:bg-primary/10 p-5 sm:p-6">
+            <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+              {{ _("On this device? Start here") }}
+            </p>
+            <p class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{{ detected.label }}</p>
+            <a href="{{ detected.url|e }}" target="_blank" rel="noopener noreferrer"
+               class="mt-4 inline-flex w-full sm:w-auto items-center justify-center px-6 py-3 text-base font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-colors duration-200 no-underline">
+              {{ _("Download") }}
+            </a>
+          </div>
+          {% endif %}
+          {% if links %}
+          <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-5 sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              {% if detected %}{{ _("Other devices") }}{% else %}{{ _("Choose your device") }}{% endif %}
+            </p>
+            <ul class="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
+              {% for link in links %}
+              <li>
+                <a href="{{ link.url|e }}" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-between gap-3 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-primary no-underline">
+                  <span>{{ link.label }}</span>
+                  <span aria-hidden="true" class="text-primary">&rarr;</span>
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+        """
+        super().__init__("download_links", template)
+
+    def get_data(
+        self, _server_type: str, _context: dict | None = None, **_kwargs
+    ) -> dict[str, Any]:
+        context = wizard_context(_context or {})
+
+        links = []
+        for key, label in DOWNLOAD_PLATFORMS.items():
+            raw = _kwargs.get(key)
+            if raw is None or not str(raw).strip():
+                continue
+            url = resolve_widget_url(str(raw), context)
+            if url:
+                links.append({"key": key, "label": label, "url": url})
+
+        detected_key = detect_download_platform()
+        detected = next((link for link in links if link["key"] == detected_key), None)
+        if detected is not None:
+            links.remove(detected)
+
+        return {"detected": detected, "links": links}
 
 
 def _neutralize_jinja(html: str) -> str:
@@ -410,6 +558,7 @@ WIDGET_REGISTRY = {
     "recently_added_media": RecentlyAddedMediaWidget(),
     "collection_media": CollectionMediaWidget(),
     "button": ButtonWidget(),
+    "download_links": DownloadLinksWidget(),
     "api_check": ApiCheckWidget(),
 }
 

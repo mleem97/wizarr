@@ -18,4 +18,12 @@ title: "{{ _('Download Jellyfin Clients') }}"
 - 🌐 **{{ _('Web App') }}**: {{ _('Watch instantly in your browser') }}
 |||
 
-{{ widget:button url="https://jellyfin.org/downloads" text=_("⬇️ Download Jellyfin Clients") }}
+{{ widget:download_links
+   android="https://play.google.com/store/apps/details?id=org.jellyfin.mobile"
+   ios="https://apps.apple.com/us/app/jellyfin-mobile/id1480192618?mt=8"
+   windows="https://github.com/jellyfin/jellyfin-media-player/releases"
+   macos="https://github.com/jellyfin/jellyfin-media-player/releases"
+   linux="https://github.com/jellyfin/jellyfin-media-player/releases"
+   tv="https://play.google.com/store/apps/details?id=org.jellyfin.androidtv"
+   roku="https://channelstore.roku.com/details/592369/jellyfin"
+   web="external_url" }}
