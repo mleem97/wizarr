@@ -201,6 +201,10 @@ class User(db.Model, UserMixin):
     code = db.Column(db.String, nullable=False)
     photo = db.Column(db.String, nullable=True)
     expires = db.Column(db.DateTime, nullable=True)
+    # Timestamp of the last expiry-reminder email sent for the *current*
+    # `expires` value. Reset to None whenever `expires` is reassigned so a
+    # renewed user becomes eligible for a fresh reminder.
+    expiry_reminder_sent_at = db.Column(db.DateTime, nullable=True)
     server_id = db.Column(
         db.Integer, db.ForeignKey("media_server.id", ondelete="CASCADE"), nullable=True
     )
@@ -625,6 +629,10 @@ class WizardStep(db.Model):
     # New: require explicit user interaction before enabling Next
     require_interaction = db.Column(db.Boolean, default=False, nullable=True)
 
+    # Optional external API gate config (see app/services/wizard_api_check).
+    # Honoured on post_invite steps only; the API key inside is encrypted.
+    api_check = db.Column(db.JSON, nullable=True)
+
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(UTC), nullable=False
     )
@@ -647,6 +655,8 @@ class WizardStep(db.Model):
     # ── convenience helpers ─────────────────────────────────────────────
     def to_dict(self):
         """Return serialisable representation (for JSON responses)."""
+        from app.services.wizard_api_check.config import public_view
+
         return {
             "id": self.id,
             "server_type": self.server_type,
@@ -656,6 +666,7 @@ class WizardStep(db.Model):
             "markdown": self.markdown,
             "requires": self.requires or [],
             "require_interaction": bool(self.require_interaction or False),
+            "api_check": public_view(self.api_check, category=self.category),
         }
 
 
@@ -1231,6 +1242,43 @@ class LDAPConfiguration(db.Model):
     )
 
 
+class SMTPConfiguration(db.Model):
+    """SMTP configuration for transactional emails (invite links, expiry reminders)."""
+
+    __tablename__ = "smtp_configuration"
+
+    id = db.Column(db.Integer, primary_key=True)
+    enabled = db.Column(db.Boolean, default=False, nullable=False)
+
+    # Connection settings
+    host = db.Column(db.String, nullable=False)
+    port = db.Column(db.Integer, nullable=False, default=587)
+    # encryption values: "none" | "starttls" | "ssl"
+    encryption = db.Column(db.String, nullable=False, default="starttls")
+
+    # Authentication (optional - some relay servers need no auth)
+    username = db.Column(db.String, nullable=True)
+    password_encrypted = db.Column(db.String, nullable=True)
+
+    # From address
+    from_email = db.Column(db.String, nullable=False)
+    from_name = db.Column(db.String, nullable=True, default="Wizarr")
+
+    # Days before a user's access expires to send them a reminder email.
+    # 0 disables the reminder job without a separate toggle.
+    reminder_days_before = db.Column(db.Integer, nullable=False, default=3)
+
+    created_at = db.Column(
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
+    )
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
+        nullable=False,
+    )
+
+
 class LDAPGroup(db.Model):
     """LDAP groups available for invitation assignment."""
 
@@ -1241,6 +1289,56 @@ class LDAPGroup(db.Model):
     cn = db.Column(db.String, nullable=False)
     description = db.Column(db.String, nullable=True)
     enabled = db.Column(db.Boolean, default=True, nullable=False)
+
+    created_at = db.Column(
+        db.DateTime, default=lambda: datetime.now(UTC), nullable=False
+    )
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
+        nullable=False,
+    )
+
+
+# ────────────────────────────────────────────────────────────────────────────
+# OIDC Integration Model (2026-09) - admin panel SSO
+# ────────────────────────────────────────────────────────────────────────────
+
+
+class OIDCConfiguration(db.Model):
+    """OIDC provider configuration for admin-panel single sign-on.
+
+    Scope: authenticating *administrators* into the Wizarr admin panel via
+    an external OpenID Connect provider (Authentik, Keycloak, Authelia,
+    Okta, Auth0, etc.). This does not affect how invited end users join a
+    media server -- that flow is unchanged.
+    """
+
+    __tablename__ = "oidc_configuration"
+
+    id = db.Column(db.Integer, primary_key=True)
+    enabled = db.Column(db.Boolean, default=False, nullable=False)
+
+    # Display
+    display_name = db.Column(db.String, nullable=False, default="SSO")
+
+    # Provider / client
+    discovery_url = db.Column(db.String, nullable=False)
+    client_id = db.Column(db.String, nullable=False)
+    client_secret_encrypted = db.Column(db.String, nullable=True)
+    scopes = db.Column(db.String, nullable=False, default="openid profile email")
+
+    # Claim mapping
+    username_claim = db.Column(db.String, nullable=False, default="preferred_username")
+
+    # Admin authorization gate. If admin_claim is blank, ANY successfully
+    # authenticated OIDC user is granted admin access -- the settings UI
+    # warns loudly about this. When set, the claim's value (or, for a list
+    # claim such as a "groups" claim, any element of it) must match one of
+    # the comma-separated values in admin_claim_values.
+    admin_claim = db.Column(db.String, nullable=True)
+    admin_claim_values = db.Column(db.String, nullable=True)
 
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(UTC), nullable=False
