@@ -726,6 +726,11 @@ def _create_remaining_accounts(
                 permissions = _apply_safe_media_user_policy(
                     client, uid, invitation, srv
                 )
+                # The Jellyfin user of an LDAP invite must use the LDAP plugin,
+                # or the plugin ignores it (no LDAP password change, no e-mail
+                # login). Emby has no such provider switch.
+                if is_ldap_user and srv.server_type == "jellyfin":
+                    client.link_ldap_authentication(uid)
                 if (
                     srv.server_type == "emby"
                     and getattr(srv, "emby_connect_onboarding", False)
