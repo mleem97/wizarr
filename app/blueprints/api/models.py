@@ -211,6 +211,15 @@ invitation_create_request = api.model(
         "allow_mobile_uploads": fields.Boolean(
             description="Allow mobile uploads", default=False
         ),
+        "kavita_age_rating": fields.Integer(
+            description="Highest Kavita age rating for invited users (Kavita servers only). Omit for no restriction.",
+            required=False,
+            enum=list(range(15)),
+        ),
+        "kavita_include_unknowns": fields.Boolean(
+            description="Include Kavita series without an age rating",
+            default=False,
+        ),
         "wizard_bundle_id": fields.Integer(
             required=False,
             description="Wizard bundle ID to use for this invitation (omit for automatic selection)",

@@ -37,6 +37,24 @@ _JWT_TOKEN_CACHE = {}
 NO_AGE_RESTRICTION = {"ageRating": -1, "includeUnknowns": True}
 
 
+def invite_age_restriction(invitation: Invitation | None) -> dict | None:
+    """The age restriction stored on an invitation, None when it sets none.
+
+    Args:
+        invitation: The invitation being redeemed, or None.
+
+    Returns:
+        dict | None: Kavita's AgeRestrictionDto, or None for no restriction.
+    """
+    rating = getattr(invitation, "kavita_age_rating", None)
+    if rating is None:
+        return None
+    return {
+        "ageRating": rating,
+        "includeUnknowns": bool(getattr(invitation, "kavita_include_unknowns", False)),
+    }
+
+
 @register_media_client("kavita")
 class KavitaClient(RestApiMixin):
     """Wrapper around the Kavita REST API for manga/comic management.
@@ -256,12 +274,17 @@ class KavitaClient(RestApiMixin):
         email: str = "",
         library_ids: list[str] | None = None,
         allow_downloads: bool = False,
+        age_restriction: dict | None = None,
     ) -> str:
         """Create a new user in Kavita using invite + confirm-email flow.
 
         Note: Kavita uses an invite-based system. The /api/Account/register endpoint
         only works for the initial admin user. For subsequent users, we must use
         the /api/Account/invite endpoint followed by /api/Account/confirm-email.
+
+        Args:
+            age_restriction: Kavita's AgeRestrictionDto ({"ageRating": int,
+                "includeUnknowns": bool}). None keeps the no-restriction default.
         """
         user_email = email or f"{username}@wizarr.local"
 
@@ -291,7 +314,7 @@ class KavitaClient(RestApiMixin):
                 "roles": ["Login", "Bookmark"]
                 + (["Download"] if allow_downloads else []),
                 "libraries": kavita_library_ids,
-                "ageRestriction": NO_AGE_RESTRICTION,
+                "ageRestriction": age_restriction or NO_AGE_RESTRICTION,
             }
             invite_response = self.post("/api/Account/invite", json=invite_data)
 
@@ -767,6 +790,7 @@ class KavitaClient(RestApiMixin):
                 email,
                 library_ids,
                 allow_downloads=allow_downloads,
+                age_restriction=invite_age_restriction(inv),
             )
 
             from app.services.expiry import calculate_user_expiry

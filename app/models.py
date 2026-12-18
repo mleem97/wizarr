@@ -163,6 +163,11 @@ class Invitation(db.Model):
     # Jellyfin options
     max_active_sessions = db.Column(db.Integer, nullable=True)  # 0 = unlimited/infinity
 
+    # Kavita options: age restriction for invited users. The rating follows
+    # Kavita's AgeRating enum (0 = Unknown ... 14 = X18+). None = no restriction.
+    kavita_age_rating = db.Column(db.Integer, nullable=True)
+    kavita_include_unknowns = db.Column(db.Boolean, default=False, nullable=True)
+
     # LDAP integration (2025-12)
     create_ldap_user = db.Column(db.Boolean, default=False, nullable=True)
 
