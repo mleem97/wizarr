@@ -35,8 +35,10 @@ def app(monkeypatch):
 @pytest.fixture
 def client(app):
     with app.test_client() as client:
+        with app.app_context():
+            admin_id = AdminAccount.query.first().get_id()
         with client.session_transaction() as sess:
-            sess["_user_id"] = "admin"
+            sess["_user_id"] = admin_id
         yield client
 
 
