@@ -43,7 +43,11 @@ SCAN_RESULT = {"1": "Movies", "2": "TV Shows", "3": "Home Video"}
 
 
 def test_invite_scan_rendered_checkboxes_match_enabled(admin_client, session):
-    """The rendered form must offer every library but pre-check only the enabled ones."""
+    """The rendered form offers only the enabled libraries, all pre-checked.
+
+    PR #108: a library disabled in the server's settings is excluded from
+    Wizarr entirely, so it does not appear in the invite picker at all.
+    """
     server = _server(session)
     _libs(
         session,
@@ -60,8 +64,11 @@ def test_invite_scan_rendered_checkboxes_match_enabled(admin_client, session):
         )
 
     html = resp.get_data(as_text=True)
-    assert html.count('name="libraries"') == 3
+    assert html.count('name="libraries"') == 1
     assert html.count("checked") == 1
+    assert "Movies" in html
+    assert "TV Shows" not in html
+    assert "Home Video" not in html
 
 
 @pytest.mark.parametrize(
