@@ -1,5 +1,6 @@
 """Tests for RobustFileSystemCache — corrupt/empty file handling (GitHub #1180)."""
 
+import os
 import struct
 import time
 from pathlib import Path
@@ -210,6 +211,33 @@ def test_negative_threshold_becomes_100(cache_dir, caplog):
 
     assert cache._threshold == 100
     assert "negative" in caplog.text
+
+
+def test_set_does_not_wait_for_a_chmod_that_the_filesystem_refuses(
+    cache_dir, monkeypatch
+):
+    """A refused chmod must not cost cachelib's ~10 s retry per call.
+
+    On an SMB/CIFS mount with ``noperm`` chmod raises EPERM for every session
+    file. cachelib 0.17 retries that for ~10 seconds on all platforms; 0.13
+    failed at once on Linux. The session write itself must still work.
+    """
+    cache = RobustFileSystemCache(str(cache_dir))
+    attempts = []
+
+    def deny_chmod(path, mode):
+        attempts.append((path, mode))
+        raise PermissionError(1, "Operation not permitted", str(path))
+
+    monkeypatch.setattr(os, "chmod", deny_chmod)
+
+    started = time.monotonic()
+    assert cache.set("key", "value")
+    elapsed = time.monotonic() - started
+
+    assert attempts  # chmod was tried and refused
+    assert elapsed < 2  # far below the retry time
+    assert cache.get("key") == "value"
 
 
 @pytest.mark.parametrize(

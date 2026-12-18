@@ -12,6 +12,7 @@ Addresses:
 
 import contextlib
 import logging
+import os
 import struct
 import time
 from pathlib import Path
@@ -101,6 +102,23 @@ class RobustFileSystemCache(FileSystemCache):
                     )
                     return False
                 raise retry_error
+
+    def _run_safely(self, fn, *args, **kwargs):
+        """Run a file operation, but do not retry a chmod that is refused.
+
+        cachelib 0.17 retries every PermissionError for up to 10 seconds on
+        all platforms (0.13 retried only on Windows). On a volume that never
+        allows chmod (SMB/CIFS with noperm, some bind mounts), each session
+        write waited the full 10 seconds, which made the UI unusable after
+        2026.9.1. The session file comes from mkstemp with mode 0600, so
+        skipping a chmod the filesystem refuses cannot make it more readable.
+        """
+        if fn is os.chmod:
+            try:
+                return fn(*args, **kwargs)
+            except PermissionError:
+                return None
+        return super()._run_safely(fn, *args, **kwargs)
 
     def get(self, key):
         """Get a cache value with stale file handle error recovery."""
