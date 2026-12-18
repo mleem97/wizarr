@@ -77,6 +77,7 @@ class FakeMediaClient:
 
     def __init__(self):
         self.created = []
+        self.ldap_linked = []
         # Runs one time, inside the next create_user().
         self.during_next_create = None
 
@@ -86,6 +87,10 @@ class FakeMediaClient:
             hook()
         self.created.append(username)
         return f"uid-{username}"
+
+    def link_ldap_authentication(self, user_id):
+        self.ldap_linked.append(user_id)
+        return True
 
     def get(self, _endpoint):
         return _Response()
@@ -177,6 +182,7 @@ def test_mixed_invite_flow_creates_the_remaining_account(
     assert response.status_code == 302
     assert response.headers["Location"] == "/wizard/"
     assert media_client.created == ["alice"]
+    assert media_client.ldap_linked == []
     assert _accounts("jellyfin") == ["alice"]
     jellyfin_user = User.query.join(MediaServer).filter_by(server_type="jellyfin").one()
     assert jellyfin_user.email == "alice@example.com"
@@ -558,6 +564,8 @@ def test_failed_attempt_removes_its_ldap_user_and_a_retry_makes_it_again(
     assert create.call_count == 2
     assert exists.call_count == 2
     assert _accounts("jellyfin") == ["alice"]
+    # The Jellyfin account was switched to the LDAP plugin after the retry.
+    assert media_client.ldap_linked == ["uid-alice"]
     assert (
         User.query.join(MediaServer)
         .filter_by(server_type="jellyfin")
