@@ -68,6 +68,23 @@
                class="{{ field_class }}"
                placeholder="{{ _('E.g. XMFGEJIKNQ') }}">
       </div>
+      <!-- Internal label (admin-only) -->
+      <div>
+        <label for="label" class="{{ label_class }}">
+          {{ _("Internal label") }}
+          <span class="text-gray-500 ml-1">({{ _("optional") }})</span>
+        </label>
+        <input type="text"
+               name="label"
+               id="label"
+               maxlength="255"
+               autocomplete="off"
+               class="{{ field_class }}"
+               placeholder="{{ _('E.g. For Alice') }}">
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+          {{ _("Only visible to admins. The invitee never sees it.") }}
+        </p>
+      </div>
       <!-- Email invite link -->
       <div>
         <label for="recipient_email" class="{{ label_class }}">

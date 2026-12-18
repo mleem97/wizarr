@@ -138,6 +138,7 @@ def create_invite(form: Any) -> Invitation:
 
     invite = Invitation(
         code=code,
+        label=str(form.get("label") or "").strip()[:255] or None,
         used=False,
         used_at=None,
         created=now,
