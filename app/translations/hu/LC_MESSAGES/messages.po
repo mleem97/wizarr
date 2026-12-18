@@ -7,3355 +7,3333 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-04-01 05:31+0000\n"
-"PO-Revision-Date: 2025-10-31 15:34+0000\n"
-"Last-Translator: hyperMBz <hypermb@ymail.com>\n"
+"POT-Creation-Date: 2026-12-17 09:51+0000\n"
+"PO-Revision-Date: 2026-12-05 17:25+0000\n"
+"Last-Translator: ugyes <ugyes@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Hungarian <https://hosted.weblate.org/projects/wizarr/wizarr-"
+"universal/hu/>\n"
 "Language: hu\n"
-"Language-Team: Hungarian <https://hosted.weblate.org/projects/wizarr"
-"/wizarr-universal/hu/>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
+"Generated-By: Babel 2.17.0\n"
 
-#: app/activity/api/blueprint.py:118 app/activity/api/helpers.py:89
-#, fuzzy
 msgid "Failed to load settings"
-msgstr "Nem sikerült betölteni a statisztikákat"
+msgstr "Nem sikerült betölteni a beállításokat"
 
-#: app/activity/api/blueprint.py:256
-#, fuzzy
 msgid "Failed to load dashboard data"
-msgstr "Nem sikerült betölteni a szerver állapotát"
+msgstr "Nem sikerült betölteni a műszerfal adatait"
 
-#: app/activity/api/blueprint.py:279
-#, fuzzy
 msgid "Failed to load history data"
-msgstr "Nem sikerült betölteni a szerver állapotát"
+msgstr "Nem sikerült betölteni az előzményadatokat"
 
-#: app/activity/api/blueprint.py:390
-#, fuzzy
 msgid "Failed to load activity data"
-msgstr "Nem sikerült betölteni a szerver állapotát"
+msgstr "Nem sikerült betölteni az aktivitás adatokat"
 
-#: app/activity/api/blueprint.py:445
-#, fuzzy
 msgid "Failed to load activity summary"
-msgstr "Nem sikerült betölteni a szerver állapotát"
+msgstr "Nem sikerült betölteni az aktivitás összegzést"
 
-#: app/activity/api/blueprint.py:466
-#, fuzzy
 msgid "Failed to get activity statistics"
-msgstr "Nem sikerült betölteni a statisztikákat"
+msgstr "Nem sikerült betölteni az aktivitás statisztikákat"
 
-#: app/activity/api/blueprint.py:475
 msgid "Database not available"
-msgstr ""
+msgstr "Az adatbázis nem érhető el"
 
-#: app/activity/api/blueprint.py:489
-#, fuzzy
 msgid "Failed to get session details"
-msgstr "A hozzáférési kulcs vissza állítása sikertelen"
+msgstr "Nem sikerült lekérni a munkamenet adatait"
 
-#: app/activity/api/blueprint.py:571
 msgid "Failed to export activity data"
+msgstr "Az aktivitási adatok exportálása nem sikerült"
+
+msgid "enabled"
+msgstr "bekapcsolva"
+
+msgid "disabled"
+msgstr "kikapcsolva"
+
+#, python-brace-format
+msgid "Activity tracking is {state}. The change can take up to 15 seconds."
 msgstr ""
+"A tevékenységkövetés {state} állapotban van. A változás akár 15 másodpercig "
+"is eltarthat."
 
-#: app/activity/api/blueprint.py:590
-#, fuzzy
 msgid "Monitoring restarted"
-msgstr "Admin Létrehozta"
+msgstr "A monitorozás újraindult"
 
-#: app/activity/api/blueprint.py:593
 msgid "Monitor not available"
 msgstr ""
 
-#: app/activity/api/blueprint.py:603
 #, python-brace-format
 msgid "Cleaned up {} old activity records"
-msgstr ""
+msgstr "{} régi tevékenységi bejegyzés törölve"
 
-#: app/activity/api/blueprint.py:616
 #, python-brace-format
 msgid "Ended {} stale sessions"
-msgstr ""
+msgstr "{} elavult munkamenet lezárva"
 
-#: app/activity/api/blueprint.py:620
-#, fuzzy
 msgid "Unknown action"
-msgstr "Ismeretlen kapcsolat típus"
+msgstr "Ismeretlen művelet"
 
-#: app/activity/api/blueprint.py:626
-#, fuzzy
 msgid "Failed to update settings"
-msgstr "Nem sikerült betölteni a statisztikákat"
+msgstr "A beállítások frissítése nem sikerült"
 
-#: app/activity/api/blueprint.py:641
 #, python-brace-format
 msgid "Activity data has been successfully deleted ({} records)."
-msgstr ""
+msgstr "A tevékenységi adatok törlése sikeresen megtörtént ({} rekord)."
 
-#: app/activity/api/blueprint.py:646
-#, fuzzy, python-brace-format
-msgid "Failed to delete activity data: {}"
-msgstr "A hozzáférési kulcs törlése sikertelen"
-
-#: app/activity/api/blueprint.py:666 app/activity/api/blueprint.py:725
-msgid "Please select a media server."
-msgstr ""
-
-#: app/activity/api/blueprint.py:677
-#, fuzzy
-msgid "Media server not found."
-msgstr "Szerver"
-
-#: app/activity/api/blueprint.py:688
-msgid ""
-"Historical data import is currently only supported for Plex, Jellyfin, "
-"Emby, and AudiobookShelf servers."
-msgstr ""
-
-#: app/activity/api/blueprint.py:699
 #, python-brace-format
-msgid "Historical import job #{job_id} started for {server} (last {days} days)."
-msgstr ""
+msgid "Failed to delete activity data: {}"
+msgstr "A tevékenységi adatok törlése nem sikerült: {}"
 
-#: app/activity/api/blueprint.py:709
+msgid "Please select a media server."
+msgstr "Kérjük, válasszon ki egy médiaszervert."
+
+msgid "Media server not found."
+msgstr "Nem található médiaszerver."
+
+msgid ""
+"Historical data import is currently only supported for Plex, Jellyfin, Emby, "
+"and AudiobookShelf servers."
+msgstr ""
+"A múltbeli adatok importálása jelenleg csak a Plex, a Jellyfin, az Emby és "
+"az AudiobookShelf szerverek esetében támogatott."
+
+#, python-brace-format
+msgid ""
+"Historical import job #{job_id} started for {server} (last {days} days)."
+msgstr ""
+"A {server} szerveren elindult a #{job_id} számú tartalomimportálás (az "
+"elmúlt {days} napban)."
+
 #, python-brace-format
 msgid "Failed to import historical data: {}"
-msgstr ""
+msgstr "A múltbeli adatok importálása sikertelen: {}"
 
-#: app/activity/api/blueprint.py:732
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Successfully cleared {} historical entries."
-msgstr "{} darab elem sikeresen importálva"
+msgstr "{} múltbeli bejegyzés törlése sikeresen megtörtént."
 
-#: app/activity/api/blueprint.py:739 app/activity/api/blueprint.py:748
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear historical data: {}"
-msgstr "Nem sikerült betölteni a statisztikákat"
+msgstr "A múltbeli adatok törlése nem sikerült: {}"
 
-#: app/activity/api/blueprint.py:740
-#, fuzzy
 msgid "Unknown error"
-msgstr "Ismeretlen hiba történt"
+msgstr "Ismeretlen hiba"
 
-#: app/activity/api/blueprint.py:778
 msgid "Cannot remove a job that is still queued or running."
-msgstr ""
+msgstr "A sorban lévő vagy futó feladatot nem lehet eltávolítani."
 
-#: app/activity/api/blueprint.py:806
-#, fuzzy
 msgid "An internal error has occurred."
-msgstr "Ismeretlen hiba történt"
+msgstr "Belső hiba lépett fel."
 
-#: app/blueprints/admin/routes.py:333
-#: app/templates/admin/user_details_modal.html:56
 msgid "Unknown"
 msgstr "Ismeretlen"
 
-#: app/blueprints/admin/routes.py:336
-#: app/templates/admin/user_details_modal.html:70
-#: app/templates/modals/invite.html:69
-#: app/templates/tables/invite_card.html:115
-#: app/templates/tables/user_card.html:104
-#: app/templates/tables/user_card.html:123
 msgid "Never"
 msgstr "Soha"
 
-#: app/blueprints/admin/routes.py:409 app/templates/tables/invite_card.html:5
 msgid "Expired"
 msgstr "Lejárt"
 
-#: app/blueprints/admin/routes.py:417
 #, python-format
 msgid "in %(n)d d"
 msgstr "%(n)d napon belül"
 
-#: app/blueprints/admin/routes.py:419
 msgid "in 1 d"
 msgstr "1 napon belül"
 
-#: app/blueprints/admin/routes.py:421
 #, python-format
 msgid "in %(n)d h"
 msgstr "%(n)d órán belül"
 
-#: app/blueprints/admin/routes.py:423
 #, python-format
 msgid "in %(n)d m"
 msgstr "%(n)d percen belül"
 
-#: app/blueprints/admin/routes.py:424
 msgid "soon"
 msgstr "hamarosan"
 
-#: app/blueprints/admin_accounts/routes.py:41
+msgid "Enter a valid email address, or leave the field empty."
+msgstr "Írjon be egy érvényes e-mail-címet, vagy hagyja üresen a mezőt."
+
 msgid "Admin created"
 msgstr "Admin Létrehozta"
 
-#: app/blueprints/admin_accounts/routes.py:68
 msgid "Admin updated"
 msgstr "Admin frissítette"
 
-#: app/blueprints/admin_accounts/routes.py:168
+msgid "You cannot delete the last admin account."
+msgstr "Az utolsó rendszergazdai fiókot nem lehet törölni."
+
+msgid ""
+"Other data, such as API keys, still belongs to this admin account. Remove it "
+"first, then delete the account."
+msgstr ""
+"Egyéb adatok, például az API-kulcsok, továbbra is ehhez az adminisztrátori "
+"fiókhoz tartoznak. Először ezeket távolítsa el, majd törölje a fiókot."
+
 #, python-brace-format
 msgid "All passkeys for {} have been reset"
 msgstr "{} minden kulcsa alaphelyzetbe állítva"
 
-#: app/blueprints/admin_accounts/routes.py:172
 #, python-brace-format
 msgid "Failed to reset passkeys for {}"
 msgstr "{} kulcsainak alaphelyzetbe állítása sikertelen"
 
-#: app/blueprints/api_keys/routes.py:55
 msgid ""
-"No admin account found. Please set up a proper admin account before "
-"creating API keys."
+"No admin account found. Please set up a proper admin account before creating "
+"API keys."
 msgstr ""
+"Nem találtunk rendszergazdai fiókot. Kérjük, hozzon létre egy rendes "
+"rendszergazdai fiókot, mielőtt API-kulcsokat hozna létre."
 
-#: app/blueprints/api_keys/routes.py:86
-#, fuzzy
 msgid "Failed to create API key due to a database error."
-msgstr "{} kulcsainak alaphelyzetbe állítása sikertelen"
+msgstr "Az API-kulcs létrehozása adatbázis-hiba miatt nem sikerült."
 
-#: app/blueprints/api_keys/routes.py:96
 msgid ""
-"API key created successfully. Please copy it now as it won't be shown "
-"again."
+"API key created successfully. Please copy it now as it won't be shown again."
 msgstr ""
-"API kulcs létrehozva. Másold ki most, mert többször nem tudod "
-"megtekinteni."
+"API kulcs létrehozva. Másold ki most, mert többször nem tudod megtekinteni."
 
-#: app/blueprints/api_keys/routes.py:138
 msgid "API key deleted successfully"
 msgstr "API kulcs sikeresen törölve"
 
-#: app/blueprints/auth/ldap_auth.py:15
-#, fuzzy
 msgid "LDAP authentication is not enabled"
-msgstr "Hitelesítés sikertelen"
+msgstr "Az LDAP-hitelesítés nincs engedélyezve"
 
-#: app/blueprints/auth/ldap_auth.py:18
-#, fuzzy
 msgid "LDAP admin authentication is not allowed"
-msgstr "Hitelesítés sikertelen"
+msgstr "Az LDAP-rendszergazdai hitelesítés nem engedélyezett"
 
-#: app/blueprints/auth/ldap_auth.py:30
+msgid ""
+"LDAP admin sign-in needs an admin group. Set the Admin Group DN in the LDAP "
+"settings."
+msgstr ""
+"Az LDAP-rendszergazda bejelentkezéséhez rendszergazdai csoportra van "
+"szükség. Állítsa be a rendszergazdai csoport DN-jét az LDAP-beállításokban."
+
 msgid "Invalid LDAP credentials"
-msgstr ""
+msgstr "Érvénytelen LDAP-hitelesítő adatok"
 
-#: app/blueprints/auth/ldap_auth.py:36
 msgid "User DN not found in LDAP response"
-msgstr ""
+msgstr "Felhasználói DN nem található az LDAP-válaszban"
 
-#: app/blueprints/auth/ldap_auth.py:52
 msgid "User is not authorized as an administrator"
-msgstr ""
+msgstr "A felhasználó nem rendelkezik rendszergazdai jogosultsággal"
 
-#: app/blueprints/auth/ldap_auth.py:98
-#, fuzzy
+msgid "Passkey required"
+msgstr "Jelszókulcs szükséges"
+
 msgid "Login successful"
-msgstr "Csatlakozási próba sikeres!"
+msgstr "Bejelentkezés sikeres"
 
-#: app/blueprints/auth/ldap_auth.py:104
-#, fuzzy
 msgid "LDAP authentication failed"
-msgstr "Hitelesítés sikertelen"
+msgstr "Az LDAP-hitelesítés sikertelen volt"
 
-#: app/blueprints/auth/routes.py:112
+msgid "Sign in through Cloudflare Access to reach the admin pages."
+msgstr ""
+"Jelentkezzen be a Cloudflare Accessen keresztül, hogy elérje az "
+"adminisztrációs oldalakat."
+
 msgid "Invalid username or password"
 msgstr "Helytelen felhasználónév vagy jelszó"
 
-#: app/blueprints/auth/routes.py:136
-msgid "No pending 2FA authentication"
-msgstr "Nincs függőben lévő 2FA hitelesítés"
-
-#: app/blueprints/auth/routes.py:150 app/templates/login.html:203
-#: app/templates/login.html:268 app/templates/login.html:272
 msgid "Authentication failed"
 msgstr "Hitelesítés sikertelen"
 
-#: app/blueprints/connections/routes.py:52
-#: app/blueprints/connections/routes.py:188
 msgid "Connection type is required"
 msgstr "Kapcsolat típusát kötelező megadni"
 
-#: app/blueprints/connections/routes.py:65
 #, python-format
 msgid "Connection test failed: %(message)s"
 msgstr "Csatlakozási próba sikertelen: %(message)s"
 
-#: app/blueprints/connections/routes.py:75
 msgid "Connection test successful!"
 msgstr "Csatlakozási próba sikeres!"
 
-#: app/blueprints/connections/routes.py:78
-#: app/blueprints/connections/routes.py:204
 msgid "Unknown connection type"
 msgstr "Ismeretlen kapcsolat típus"
 
-#: app/blueprints/connections/routes.py:95
 msgid "Connection created successfully!"
 msgstr "Kapcsolat sikeresen létrehozva!"
 
-#: app/blueprints/connections/routes.py:124
 msgid "Connection updated successfully!"
 msgstr "Kapcsolat sikeresen frissítve!"
 
-#: app/blueprints/connections/routes.py:146
 msgid "Connection deleted successfully!"
 msgstr "Kapcsolat sikeresen törölve!"
 
-#: app/blueprints/connections/routes.py:165
 msgid "Please refresh the page and try again (CSRF token expired)"
 msgstr "Kérlek frissítsd az oldalt és próbálkozz újra (CSRF token lejárt)"
 
-#: app/blueprints/connections/routes.py:170
 #, python-format
 msgid "Invalid form data: %(errors)s"
 msgstr "Érvénytelen űrlap adat: %(errors)s"
 
-#: app/blueprints/public/routes.py:141 app/blueprints/public/routes.py:158
 msgid ""
-"There was an issue setting up your access. Please contact your server "
-"admin."
+"There was an issue setting up your access. Please contact your server admin."
+msgstr ""
+"Probléma merült fel a hozzáférés beállításakor. Kérjük, vegye fel a "
+"kapcsolatot a szerver rendszergazdájával."
+
+msgid "This invitation has already been used."
 msgstr ""
 
-#: app/blueprints/settings/routes.py:166 app/blueprints/settings/routes.py:269
+msgid "This invitation is being used right now. Try again later."
+msgstr ""
+
+msgid ""
+"Your Plex username is already used by another account on this server. Ask "
+"the server admin for help."
+msgstr ""
+
+msgid "Your account could not be created. Contact the server administrator."
+msgstr ""
+
+#, python-format
+msgid "Wizarr could not create your account on %(servers)s. Try again."
+msgstr ""
+
 msgid "Settings saved successfully!"
 msgstr "Beállítások sikeresen mentve!"
 
-#: app/blueprints/settings/routes.py:217 app/forms/settings.py:24
 msgid "Server URL"
 msgstr "Szerver URL"
 
-#: app/blueprints/settings/routes.py:220 app/forms/settings.py:25
 msgid "API Key"
 msgstr "API Kulcs"
 
-#: app/blueprints/settings/routes.py:220
 msgid "Username/Password"
 msgstr "Felhasználónév/Jelszó"
 
-#: app/blueprints/settings/routes.py:223
 #, python-brace-format
 msgid "Missing required fields: {fields}"
 msgstr "Hiányzó kötelező mezők: {fields}"
 
-#: app/blueprints/settings/routes.py:226 app/blueprints/settings/routes.py:236
-#: app/templates/components/passkey_error.html:12
 msgid "Error"
 msgstr "Hiba"
 
-#: app/blueprints/settings/routes.py:235
 msgid "Library scan failed"
 msgstr "A könyvtár vizsgálat sikertelen"
 
-#: app/blueprints/settings/routes.py:293
 #, python-brace-format
 msgid "Successfully cleaned {count} expired user(s)."
-msgstr ""
+msgstr "{count} lejárt felhasználó törlésre került."
 
-#: app/blueprints/settings/routes.py:298
 msgid "No expired users found to clean."
-msgstr ""
+msgstr "Nincs lejárt felhasználó, akit törölni kellene."
 
-#: app/blueprints/settings/routes.py:321 app/blueprints/settings/routes.py:350
-#: app/templates/settings/general.html:178
 msgid ""
 "Are you sure you want to clean all expired users? This action cannot be "
 "undone."
 msgstr ""
+"Biztosan törölni szeretné az összes lejárt felhasználót? Ez a művelet "
+"visszafordíthatatlan."
 
-#: app/blueprints/settings/routes.py:323 app/blueprints/settings/routes.py:352
-#: app/templates/settings/general.html:167
-#: app/templates/settings/general.html:195
-#, fuzzy
 msgid "Clean Expired Users"
-msgstr "Nincs lejárat beállítva"
+msgstr "Lejárt felhasználók törlése"
 
-#: app/blueprints/settings/routes.py:328
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clean expired users: {error}"
-msgstr "{} kulcsainak alaphelyzetbe állítása sikertelen"
+msgstr "Lejárt felhasználók törlése nem sikerült: {error}"
 
-#: app/blueprints/settings/routes.py:407
-#, fuzzy
 msgid "LDAP configuration saved successfully"
-msgstr "Kapcsolat sikeresen frissítve!"
+msgstr "LDAP-beállítások mentése sikeresen megtörtént"
 
-#: app/blueprints/settings/routes.py:481
 msgid "LDAP not configured or disabled"
-msgstr ""
+msgstr "Az LDAP nincs beállítva vagy le van tiltva"
 
-#: app/blueprints/settings/routes.py:491
 msgid "No groups found in LDAP"
+msgstr "Nem található csoport az LDAP-ben"
+
+msgid "LDAP is not configured"
+msgstr "LDAP nincs beállítva"
+
+#, python-format
+msgid "Failed to list LDAP users: %(error)s"
+msgstr "Nem sikerült felsorolni az LDAP-felhasználókat: %(error)s"
+
+msgid ""
+"This Wizarr instance has no admin account. On the server, run the recovery "
+"tool and choose option 4 to create one."
 msgstr ""
 
-#: app/blueprints/settings/routes.py:547
-#, fuzzy
-msgid "LDAP is not configured"
-msgstr "Nincs konfigurált szerver"
-
-#: app/blueprints/settings/routes.py:556
-#, fuzzy, python-format
-msgid "Failed to list LDAP users: %(error)s"
-msgstr "{} kulcsainak alaphelyzetbe állítása sikertelen"
-
-#: app/blueprints/setup/routes.py:74
 msgid "Admin account created – welcome!"
 msgstr "Admin felhasználó létrehozva - üdvözöllek!"
 
-#: app/blueprints/wizard/routes.py:66
 msgid ""
 "Your invitation has expired or is no longer valid. Please request a new "
 "invitation."
-msgstr ""
+msgstr "A meghívója lejárt, vagy már nem érvényes. Kérjen új meghívót!"
 
-#: app/blueprints/wizard/routes.py:331 app/blueprints/wizard/routes.py:1241
-#: app/blueprints/wizard/routes.py:1404
 msgid "Error Loading Step"
 msgstr ""
 
-#: app/blueprints/wizard/routes.py:334 app/blueprints/wizard/routes.py:1244
-#: app/blueprints/wizard/routes.py:1407
 msgid ""
-"This step could not be loaded. Please contact the administrator or skip "
-"to the next step."
+"This step could not be loaded. Please contact the administrator or skip to "
+"the next step."
 msgstr ""
 
-#: app/blueprints/wizard/routes.py:549 app/blueprints/wizard/routes.py:556
-#: app/blueprints/wizard/routes.py:660 app/blueprints/wizard/routes.py:1142
-#: app/blueprints/wizard/routes.py:1150
-#, fuzzy
 msgid "Invalid or expired invitation"
-msgstr "Érvénytelen meghívó"
+msgstr "Érvénytelen vagy lejárt meghívó"
 
-#: app/blueprints/wizard/routes.py:609 app/blueprints/wizard/routes.py:775
 msgid ""
-"No media servers are configured. Please contact the administrator to set "
-"up a media server."
+"No media servers are configured. Please contact the administrator to set up "
+"a media server."
 msgstr ""
+"Nincs beállítva egyetlen médiaszerver sem. Kérjük, forduljon a "
+"rendszergazdához egy médiaszerver beállításáért."
 
-#: app/blueprints/wizard/routes.py:626
 msgid "Unable to load wizard steps. Proceeding to invitation acceptance."
-msgstr ""
+msgstr "A varázsló lépései nem tölthetők be. Folytatás meghívó elfogadásával."
 
-#: app/blueprints/wizard/routes.py:650 app/blueprints/wizard/routes.py:987
-#: app/blueprints/wizard/routes.py:1263 app/templates/wizard/steps.html:21
-#, fuzzy
 msgid "Continue to Invite"
-msgstr "Új meghívás"
+msgstr "Tovább a meghíváshoz"
 
-#: app/blueprints/wizard/routes.py:703
-msgid "Please log in to continue"
+msgid ""
+"Unable to load wizard steps. Setup complete! Welcome to your media server."
 msgstr ""
+"A varázsló lépései nem tölthetők be. A telepítés befejeződött! Üdvözöljük a "
+"médiaszerverén!"
 
-#: app/blueprints/wizard/routes.py:815
-msgid "Unable to load wizard steps. Setup complete! Welcome to your media server."
-msgstr ""
-
-#: app/blueprints/wizard/routes.py:863
 msgid "Setup complete! Welcome to your media server."
-msgstr ""
+msgstr "A telepítés befejeződött! Üdvözöljük a médiaszerverén!"
 
-#: app/blueprints/wizard/routes.py:972
-#, fuzzy
 msgid "Unable to load wizard configuration. Please try again."
-msgstr "Nem lehet betölteni a most játszottakat"
+msgstr ""
+"A telepítő beállításait nem sikerült betölteni. Kérjük, próbálja meg újra."
 
-#: app/blueprints/wizard/routes.py:1120
-#, fuzzy
 msgid "Unable to load wizard bundle. Please try again."
-msgstr "Nem lehet betölteni a most játszottakat"
+msgstr "A telepítőcsomag betöltése nem sikerült. Kérjük, próbálja meg újra."
 
-#: app/blueprints/wizard/routes.py:1171
-#, fuzzy
 msgid "Unable to load wizard steps. Please try again."
-msgstr "Nem lehet betölteni a most játszottakat"
+msgstr "A telepítő lépései nem töltődtek be. Kérjük, próbálja meg újra."
 
-#: app/blueprints/wizard/routes.py:1364
 msgid "This bundle has no steps to preview."
 msgstr ""
 
-#: app/blueprints/wizard_admin/routes.py:126
+msgid ""
+"Cannot save the change because it conflicts with other wizard data. Refresh "
+"the page and try again."
+msgstr ""
+"A módosítás nem menthető el, mert ütközik a varázsló egyéb adataival. "
+"Frissítse az oldalt, majd próbálja meg újra."
+
 #, python-brace-format
 msgid "Cleaned up {} orphaned step(s)"
 msgstr "{} darab árva lépés eltávolítva"
 
-#: app/blueprints/wizard_admin/routes.py:199
 msgid "Step created"
 msgstr "Lépés létrehozva"
 
-#: app/blueprints/wizard_admin/routes.py:276
 msgid "Preset step created successfully"
 msgstr "Minta lépés sikeresen létrehozva"
 
-#: app/blueprints/wizard_admin/routes.py:284
 #, python-brace-format
 msgid "Error creating preset: {}"
 msgstr "Hiba a minta létrehozásában: {}"
 
-#: app/blueprints/wizard_admin/routes.py:320
 msgid "Step updated"
 msgstr "Lépés frissítve"
 
-#: app/blueprints/wizard_admin/routes.py:358
 msgid "Step deleted"
 msgstr "Lépés törölve"
 
-#: app/blueprints/wizard_admin/routes.py:478
 msgid "Bundle created"
 msgstr "Csomag létrehozva"
 
-#: app/blueprints/wizard_admin/routes.py:508
 msgid "Bundle updated"
 msgstr "Csomag frissítve"
 
-#: app/blueprints/wizard_admin/routes.py:532
 msgid "Bundle deleted"
 msgstr "Csomag törölve"
 
-#: app/blueprints/wizard_admin/routes.py:684
 msgid "Steps added"
 msgstr "Lépés hozzáadva"
 
-#: app/blueprints/wizard_admin/routes.py:696
 msgid "Orphaned step removed"
 msgstr "Árva lépés törölve"
 
-#: app/blueprints/wizard_admin/routes.py:714
 #, python-brace-format
 msgid "No steps found for server type: {}"
 msgstr "Ilyen típusú szerverhez nincsenek lépések: {}"
 
-#: app/blueprints/wizard_admin/routes.py:739
-#: app/blueprints/wizard_admin/routes.py:777
-#: app/blueprints/wizard_admin/routes.py:782
 #, python-brace-format
 msgid "Export failed: {}"
 msgstr "Exportálás sikertelen: {}"
 
-#: app/blueprints/wizard_admin/routes.py:827
 #, python-brace-format
 msgid "Successfully imported {} items"
 msgstr "{} darab elem sikeresen importálva"
 
-#: app/blueprints/wizard_admin/routes.py:831
 #, python-brace-format
 msgid " and updated {} existing items"
 msgstr " és {} darab létező elem frissítve"
 
-#: app/blueprints/wizard_admin/routes.py:836
-#: app/blueprints/wizard_admin/routes.py:843
 #, python-brace-format
 msgid "Import failed: {}"
 msgstr "Import sikertelen: {}"
 
-#: app/blueprints/wizard_admin/routes.py:841
 msgid "Invalid JSON file"
 msgstr "Érvénytelen JSON fájl"
 
-#: app/blueprints/wizard_admin/routes.py:906 app/services/wizard_reset.py:119
 #, python-brace-format
 msgid "Reset {} steps for {} (deleted {}, imported {})"
-msgstr ""
+msgstr "{} lépés visszaállítása {} esetében ({} törölve, {} importálva)"
 
-#: app/blueprints/wizard_admin/routes.py:916 app/services/wizard_reset.py:134
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to reset steps: {}"
-msgstr "{} kulcsainak alaphelyzetbe állítása sikertelen"
+msgstr "Nem sikerült visszaállítani a lépéseket: {}"
 
-#: app/forms/admin.py:29
 msgid "Password must be at least 8 characters."
-msgstr ""
+msgstr "A jelszónak legalább 8 karakterből kell állnia."
 
-#: app/forms/admin.py:34
 msgid ""
-"Password must contain at least one uppercase letter, one lowercase "
-"letter, and one number."
+"Password must contain at least one uppercase letter, one lowercase letter, "
+"and one number."
 msgstr ""
+"A jelszónak tartalmaznia kell legalább egy nagybetűt, egy kisbetűt és egy "
+"számot."
 
-#: app/forms/admin.py:43 app/forms/admin.py:57
-#: app/templates/admin/user_details_modal.html:66
-#: app/templates/hybrid-password-form.html:102 app/templates/login.html:75
-#: app/templates/modals/create-admin.html:22
-#: app/templates/modals/edit-admin.html:22
-#: app/templates/welcome-jellyfin.html:117
 msgid "Username"
 msgstr "Felhasználónév"
 
-#: app/forms/admin.py:45 app/templates/choose-password.html:22
-#: app/templates/hybrid-password-form.html:134 app/templates/login.html:85
-#: app/templates/modals/create-admin.html:28 app/templates/profile.html:32
-#: app/templates/welcome-jellyfin.html:155
 msgid "Password"
 msgstr "Jelszó"
 
-#: app/forms/admin.py:47 app/forms/admin.py:65
-#: app/templates/modals/create-admin.html:35
-#: app/templates/modals/edit-admin.html:37
-#, fuzzy
 msgid "Confirm password"
-msgstr "Jelszó"
+msgstr "Jelszó megerősítése"
 
-#: app/forms/admin.py:50 app/forms/admin.py:68
-#, fuzzy
 msgid "Passwords must match."
-msgstr "Jelszó"
+msgstr "A jelszavaknak meg kell egyezniük."
 
-#: app/forms/admin.py:62 app/templates/password-reset-form.html:36
-#: app/templates/profile.html:53
-#, fuzzy
 msgid "New Password"
-msgstr "Jelszó"
+msgstr "Új jelszó"
 
-#: app/forms/admin.py:79
-#, fuzzy
 msgid "Please confirm the new password."
-msgstr "Jelszó"
+msgstr "Kérjük, erősítse meg az új jelszót."
 
-#: app/forms/settings.py:10
-#, fuzzy
+#, python-format
+msgid ""
+"This LDAP filter is not valid. Enter one complete filter in parentheses, for "
+"example %(example)s."
+msgstr ""
+"Ez az LDAP-szűrő érvénytelen. Adjon meg egy teljes szűrőt zárójelben, "
+"például %(example)s."
+
+msgid "User Sync Filter"
+msgstr ""
+
+msgid "Choose an admin group to allow admin login via LDAP."
+msgstr ""
+
 msgid "Server Type"
-msgstr "Szerver"
+msgstr "Szerver típusa"
 
-#: app/forms/settings.py:23
-#, fuzzy
 msgid "Server Name"
-msgstr "Felhasználónév"
+msgstr "Szerver neve"
 
-#: app/forms/settings.py:26
-#, fuzzy
 msgid "RomM Username"
-msgstr "Felhasználónév"
+msgstr "RomM felhasználónév"
 
-#: app/forms/settings.py:27
-#, fuzzy
 msgid "RomM Password"
-msgstr "Jelszó"
+msgstr "RomM jelszó"
 
-#: app/forms/settings.py:28 app/templates/admin/user_details_modal.html:74
-#: app/templates/tables/invite_card.html:143
 msgid "Libraries"
 msgstr "Könyvtárak"
 
-#: app/forms/settings.py:30 app/forms/settings.py:46
-#: app/templates/admin/user_modal.html:87 app/templates/modals/invite.html:220
-#: app/templates/modals/invite.html:254 app/templates/modals/invite.html:297
-#: app/templates/modals/invite.html:331 app/templates/modals/invite.html:343
 msgid "Allow Downloads"
 msgstr "Letöltések engedélyezése"
 
-#: app/forms/settings.py:33 app/templates/admin/user_modal.html:112
-#, fuzzy
 msgid "Allow Live TV"
-msgstr "Élő TV"
+msgstr "Élő TV engedélyezése"
 
-#: app/forms/settings.py:36
-msgid "Overseerr/Ombi URL"
-msgstr ""
+msgid "Seerr/Ombi URL"
+msgstr "Seerr/Ombi URL"
 
-#: app/forms/settings.py:38
-#, fuzzy
 msgid "Ombi API Key"
-msgstr "API Kulcs"
+msgstr "Ombi API kulcs"
 
-#: app/forms/settings.py:39
 msgid "Discord ID"
-msgstr ""
+msgstr "Discord ID"
 
-#: app/forms/settings.py:40
 msgid "External URL"
+msgstr "Külső URL"
+
+msgid ""
+"This page is out of date or your session expired. Reload the page and try "
+"again."
 msgstr ""
 
-#: app/services/servers.py:16
+#, python-format
+msgid "Too many attempts. Wait %(seconds)s seconds and try again."
+msgstr ""
+
+msgid ""
+"Wizarr does not connect to link-local or cloud metadata addresses "
+"(169.254.x.x, fe80::/10, fd00:ec2::254, 100.100.100.200). Use the LAN "
+"address or the host name of the server."
+msgstr ""
+
+msgid "The URL is not valid."
+msgstr ""
+
+msgid "The URL must start with http:// or https://."
+msgstr "Az URL-nek http:// vagy https:// formában kell kezdődnie."
+
+msgid "The URL must include a host name or an IP address."
+msgstr "Az URL-nek tartalmaznia kell egy hosztnevet vagy egy IP-címet."
+
+msgid ""
+"The server redirected to a different host or port. Wizarr does not follow "
+"it. Enter the address that the server redirects to."
+msgstr ""
+"A szerver egy másik hosztra vagy portra irányította át a forgalmat. A Wizarr "
+"nem követi ezt az átirányítást. Adja meg azt a címet, ahová a szerver "
+"átirányítja a forgalmat."
+
 #, python-format
 msgid "Server returned status code %(status_code)s"
 msgstr "Szerver %(status_code)s állapot kóddal tért vissza"
 
-#: app/services/servers.py:27
 #, python-format
 msgid "%(server_type)s server returned an error: %(error)s"
 msgstr "%(server_type)s szerver %(error)s hibával tért vissza"
 
-#: app/services/servers.py:34
 #, python-format
 msgid ""
-"Could not connect to the %(server_type)s server. Please check if the "
-"server is running and the URL is correct."
+"Could not connect to the %(server_type)s server. Please check if the server "
+"is running and the URL is correct."
 msgstr ""
 "Sikertelen csatlakozás a %(server_type)s szerverhez. Ellenőrizd, hogy a "
 "szerver valóban fut és az URL helyes."
 
-#: app/services/servers.py:40
 #, python-format
 msgid ""
-"Connection to %(server_type)s server timed out. Please check if the "
-"server is running and accessible."
+"Connection to %(server_type)s server timed out. Please check if the server "
+"is running and accessible."
 msgstr ""
-"A %(server_type)s szerverhez sikertelen a csatlakozás, időtúllépés miatt."
-" Kérlek ellenőrizd, hogy a szerver fut és elérhető."
+"A %(server_type)s szerverhez sikertelen a csatlakozás, időtúllépés miatt. "
+"Kérlek ellenőrizd, hogy a szerver fut és elérhető."
 
-#: app/services/servers.py:46
 #, python-format
 msgid ""
-"An error occurred while connecting to the %(server_type)s server: "
-"%(error)s"
+"An error occurred while connecting to the %(server_type)s server: %(error)s"
 msgstr ""
 "Hiba lépett fel a %(server_type)s szerverhez való csatlakozás közben: "
 "%(error)s"
 
-#: app/services/servers.py:53
 #, python-format
 msgid ""
-"An unexpected error occurred while connecting to the %(server_type)s "
-"server: %(error)s"
+"An unexpected error occurred while connecting to the %(server_type)s server: "
+"%(error)s"
 msgstr ""
-"Váratlan hiba lépett fel a %(server_type)s szervhez való csatlakozás "
-"közben: %(error)s"
+"Váratlan hiba lépett fel a %(server_type)s szervhez való csatlakozás közben: "
+"%(error)s"
 
-#: app/services/servers.py:66
 msgid "Plex"
 msgstr "Plex"
 
-#: app/services/servers.py:80
 msgid "Jellyfin"
 msgstr "Jellyfin"
 
-#: app/services/servers.py:87
 msgid "Emby"
 msgstr "Emby"
 
-#: app/services/servers.py:113
 msgid "Audiobookshelf"
 msgstr "Audiobookshelf"
 
-#: app/services/servers.py:143
 msgid "RomM"
 msgstr "RomM"
 
-#: app/services/servers.py:168
 msgid "Komga"
 msgstr "Komga"
 
-#: app/services/servers.py:220
 msgid "Kavita"
 msgstr "Kavita"
 
-#: app/services/servers.py:275
 msgid "Navidrome"
 msgstr "Navidrome"
 
-#: app/services/servers.py:297
-msgid "Invalid API token or insufficient permissions."
-msgstr "Érvénytelen API kulcs, vagy nem megfelelő jogosultságok."
+msgid "Invalid API token, or the token does not have the 'user:read' ACL."
+msgstr ""
+"Az API-token érvénytelen, vagy a token nem rendelkezik „user:read” ACL-"
+"joggal."
 
-#: app/services/servers.py:299
-msgid "API token lacks required permissions."
-msgstr "Az API kulcsnak nem megfelelőek a jogosultságai."
-
-#: app/services/servers.py:304
 msgid "Could not connect to Drop server."
 msgstr "Nem sikerült csatlakozni a Drop szerverhez."
 
-#: app/services/servers.py:306
 msgid "Connection to Drop server timed out."
 msgstr "A Drop szerver csatlakozás sikertelen, idő túllépés miatt."
 
-#: app/services/servers.py:309
 msgid "Drop API not found. Check the server URL."
 msgstr "Drop API nem található. Ellenőrizd a szerver URL-t."
 
-#: app/services/servers.py:312
 msgid "Drop"
 msgstr "Drop"
 
-#: app/services/wizard_reset.py:99
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "No default steps found for server type: {}"
-msgstr "Ilyen típusú szerverhez nincsenek lépések: {}"
+msgstr "A {} szerver típushoz nem találhatóak alapértelmezett lépések"
 
-#: app/templates/admin.html:3 app/templates/admin/user_details_modal.html:104
+msgid "This username is already taken. Choose another username."
+msgstr "Ez a felhasználónév már foglalt. Válasszon egy másik felhasználónevet."
+
+msgid "Please correct the highlighted fields."
+msgstr "Kérjük, javítsa ki a kiemelt mezőket."
+
 msgid "Admin"
 msgstr "Admin"
 
-#: app/templates/admin.html:133
+msgid ""
+"Wizarr receives requests through a reverse proxy, but TRUST_PROXY_HEADERS is "
+"off. The rate limits then count all visitors together. Set "
+"TRUST_PROXY_HEADERS=true when only the proxy can reach Wizarr."
+msgstr ""
+"A Wizarr egy fordított proxy-n keresztül fogadja a kéréseket, de a "
+"TRUST_PROXY_HEADERS beállítás ki van kapcsolva. Ilyenkor a "
+"forgalomkorlátozás az összes látogatót együttesen veszi figyelembe. Állítsa "
+"be a TRUST_PROXY_HEADERS=true értéket, ha a Wizarr-hoz kizárólag a proxy-n "
+"keresztül lehet hozzáférni."
+
+msgid "Read more"
+msgstr ""
+
+msgid "Close"
+msgstr "Bezár"
+
 msgid "Profile"
 msgstr "Profil"
 
-#: app/templates/admin.html:144
 msgid "Logout"
 msgstr "Kijelentkezés"
 
-#: app/templates/choose-password.html:10
 msgid "Complete your access"
 msgstr "Fejezd be a hozzáférésed"
 
-#: app/templates/choose-password.html:15
 msgid "Choose a password for the remaining servers"
 msgstr "Válassz jelszót a fennmaradó szerverekhez"
 
-#: app/templates/choose-password.html:33
-#: app/templates/hybrid-password-form.html:150
-#: app/templates/password-reset-form.html:50
-#: app/templates/welcome-jellyfin.html:174
 msgid "Confirm Password"
 msgstr "Jelszó újra"
 
-#: app/templates/choose-password.html:50
 msgid "Generate a strong random password instead"
 msgstr "Generálj egy erős, véletlenszerű jelszót inkább"
 
-#: app/templates/choose-password.html:55
 msgid "Continue"
 msgstr "Folytatás"
 
-#: app/templates/hybrid-password-form.html:9
+msgid "Invitation Code"
+msgstr "Meghívó kód"
+
+msgid "Wizarr"
+msgstr "Wizarr"
+
+msgid "Enter Code to Continue"
+msgstr "Írja be a kódot a folytatáshoz"
+
+msgid "Enter your code"
+msgstr "Írja be a kódját"
+
 msgid "Complete your account setup for local servers"
-msgstr ""
+msgstr "Fejezze be a fiók beállítását a helyi szerverekhez"
 
-#: app/templates/hybrid-password-form.html:15
 msgid "Complete Your Account Setup"
-msgstr ""
+msgstr "Fejezze be a fiók beállítását"
 
-#: app/templates/hybrid-password-form.html:30
 msgid "Plex Authentication Complete!"
-msgstr ""
+msgstr "A Plex hitelesítése befejeződött!"
 
-#: app/templates/hybrid-password-form.html:31
 msgid "Now please set a password for your local server accounts."
-msgstr ""
+msgstr "Kérjük, állítson be jelszót a helyi szerverfiókjaihoz."
 
-#: app/templates/hybrid-password-form.html:38
-#, fuzzy
 msgid "Local Servers"
-msgstr "Szerver"
+msgstr "Helyi szerverek"
 
-#: app/templates/hybrid-password-form.html:72
 msgid "Set Password for Local Servers"
-msgstr ""
+msgstr "Jelszó beállítása a helyi szerverekhez"
 
-#: app/templates/hybrid-password-form.html:86
 msgid "Error!"
-msgstr ""
+msgstr "Hiba!"
 
-#: app/templates/hybrid-password-form.html:107
-#, fuzzy
 msgid "Your username"
-msgstr "Felhasználónév"
+msgstr "Felhasználóneve"
 
-#: app/templates/hybrid-password-form.html:119
 msgid "Email Address"
-msgstr ""
+msgstr "E-mail-cím"
 
-#: app/templates/hybrid-password-form.html:125
 msgid "your.email@example.com"
-msgstr ""
+msgstr "your.email@example.com"
 
-#: app/templates/hybrid-password-form.html:139
-#, fuzzy
 msgid "Your password"
-msgstr "Jelszó"
+msgstr "Jelszava"
 
-#: app/templates/hybrid-password-form.html:156
-#: app/templates/welcome-jellyfin.html:177
 msgid "Confirm your password"
-msgstr ""
+msgstr "Erősítse meg a jelszavát"
 
-#: app/templates/hybrid-password-form.html:174
 msgid "I agree to the"
-msgstr ""
+msgstr "Egyetértek a"
 
-#: app/templates/hybrid-password-form.html:177
 msgid "Terms and Conditions"
-msgstr ""
+msgstr "Általános szerződési feltételek"
 
-#: app/templates/hybrid-password-form.html:185
 msgid "Complete Setup"
-msgstr ""
+msgstr "Beállítás befejezése"
 
-#: app/templates/hybrid-password-form.html:195
-#, fuzzy
 msgid "Setting up..."
-msgstr "Beállítások"
+msgstr "Beállítás folyamatban..."
 
-#: app/templates/hybrid-password-form.html:201
 msgid "What happens next?"
-msgstr ""
+msgstr "Mi fog történni ezután?"
 
-#: app/templates/hybrid-password-form.html:203
 msgid "Your Plex account is already set up and ready to use"
-msgstr ""
+msgstr "A Plex-fiókja már be van állítva és használatra kész"
 
-#: app/templates/hybrid-password-form.html:204
 msgid "This password will be used to create accounts on your local servers"
 msgstr ""
+"Ezt a jelszót a helyi szerverein történő fiókok létrehozásához fogjuk "
+"használni"
 
-#: app/templates/hybrid-password-form.html:205
 msgid "You'll be redirected to the setup wizard to complete configuration"
 msgstr ""
+"A rendszer átirányítja Önt a telepítővarázslóba, ahol befejezheti a "
+"telepítést"
 
-#: app/templates/hybrid-password-form.html:211
 msgid "Only want to use Plex?"
-msgstr ""
+msgstr "Csak a Plexet szeretné használni?"
 
-#: app/templates/hybrid-password-form.html:214
 msgid "Skip local servers"
-msgstr ""
+msgstr "Helyi szerverek kihagyása"
 
-#: app/templates/hybrid-password-form.html:229
-#, fuzzy
 msgid "Password too short"
-msgstr "Jelszó"
+msgstr "Jelszó túl rövid"
 
-#: app/templates/hybrid-password-form.html:232
 msgid "Password strength: Medium"
-msgstr ""
+msgstr "A jelszó erőssége: Közepes"
 
-#: app/templates/hybrid-password-form.html:235
 msgid "Password strength: Strong"
-msgstr ""
+msgstr "A jelszó erőssége: Erős"
 
-#: app/templates/hybrid-password-form.html:247
 msgid "Passwords do not match"
-msgstr ""
+msgstr "A jelszavak nem egyeznek"
 
-#: app/templates/invalid-invite.html:10
-#: app/templates/password-reset-error.html:9
-#: app/templates/password-reset-success.html:9
-#, fuzzy
-msgid "Wizarr"
-msgstr "Wizarr beállítása"
-
-#: app/templates/invalid-invite.html:15
 msgid "Invalid Invitation"
 msgstr "Érvénytelen meghívó"
 
-#: app/templates/invalid-invite.html:19
-msgid "This invitation link is no longer valid. Please request a new invitation."
-msgstr ""
+msgid ""
+"This invitation link is no longer valid. Please request a new invitation."
+msgstr "Ez a meghívó link már nem érvényes. Kérjen új meghívót!"
 
-#: app/templates/login.html:14
 msgid "Two-Factor Authentication"
-msgstr ""
+msgstr "Kétfaktoros hitelesítés"
 
-#: app/templates/login.html:16
 msgid "Login"
 msgstr "Bejelentkezés"
 
-#: app/templates/login.html:21
 msgid "This is the administrator login page."
-msgstr ""
+msgstr "Ez az adminisztrátori bejelentkezési oldal."
 
-#: app/templates/login.html:23
-#, fuzzy
 msgid "Go to your media server instead"
-msgstr "Adj hozzá tartalmat a média szervereidhez, hogy itt megjelenjenek"
+msgstr "Inkább térjen át a saját médiaszerverére"
 
-#: app/templates/login.html:43
 #, python-brace-format
 msgid "Welcome back, {}!"
-msgstr ""
+msgstr "Üdvözlünk újra, {}!"
 
-#: app/templates/login.html:45
 msgid "Please authenticate with your passkey to complete login."
 msgstr ""
+"Kérjük, hitelesítse magát Passkey segítségével a bejelentkezés befejezéséhez."
 
-#: app/templates/login.html:60
-#, fuzzy
 msgid "Authentication Method"
-msgstr "Hitelesítés sikertelen"
+msgstr "Hitelesítési módszer"
 
-#: app/templates/login.html:66
-#, fuzzy
 msgid "Local Account"
-msgstr "Fiók létrehozása"
+msgstr "Helyi fiók"
 
-#: app/templates/login.html:67 app/templates/settings/index.html:125
 msgid "LDAP"
-msgstr ""
+msgstr "LDAP"
 
-#: app/templates/login.html:103
 msgid "Remember me"
 msgstr "Emlékezz rám"
 
-#: app/templates/login.html:110
 msgid "Sign in"
 msgstr "Bejelentkezés"
 
-#: app/templates/login.html:128
 msgid "Authenticate with Passkey"
 msgstr ""
 
-#: app/templates/login.html:140
 msgid "Back to Login"
-msgstr ""
+msgstr "Vissza a bejelentkezéshez"
 
-#: app/templates/login.html:149
 msgid "Or"
-msgstr ""
+msgstr "Vagy"
 
-#: app/templates/login.html:162 app/templates/login.html:284
 msgid "Sign in with Passkey"
 msgstr ""
 
-#: app/templates/login.html:189
 msgid "Authenticating..."
 msgstr ""
 
-#: app/templates/login.html:262
 msgid "Failed to complete 2FA login"
-msgstr ""
+msgstr "A kétfaktoros hitelesítéssel történő bejelentkezés nem sikerült"
 
-#: app/templates/login.html:277
 msgid "Passkey authentication failed. Please try again or use your password."
 msgstr ""
 
-#: app/templates/password-reset-error.html:25
-#, fuzzy
 msgid "Password Reset Error"
-msgstr "Jelszó"
+msgstr "Jelszó-visszaállítási hiba"
 
-#: app/templates/password-reset-error.html:29
-#: app/templates/password-reset-form.html:29
-#, fuzzy
 msgid "Error:"
-msgstr "Hiba"
+msgstr "Hiba:"
 
-#: app/templates/password-reset-error.html:32
 msgid "This password reset link is invalid."
-msgstr ""
+msgstr "Ez a jelszó-visszaállítási link érvénytelen."
 
-#: app/templates/password-reset-error.html:34
 msgid "This password reset link has already been used."
 msgstr ""
 
-#: app/templates/password-reset-error.html:36
 msgid "This password reset link has expired."
 msgstr ""
 
-#: app/templates/password-reset-error.html:38
 msgid "This password reset link is malformed."
 msgstr ""
 
-#: app/templates/password-reset-error.html:40
 msgid "This password reset link is no longer valid."
 msgstr ""
 
-#: app/templates/password-reset-error.html:45
 msgid ""
 "Please contact your server administrator to request a new password reset "
 "link."
 msgstr ""
 
-#: app/templates/password-reset-error.html:47
-#, fuzzy
 msgid "Code:"
-msgstr "Bezár"
+msgstr "Kód:"
 
-#: app/templates/password-reset-error.html:51
 msgid "Common reasons for this error:"
 msgstr ""
 
-#: app/templates/password-reset-error.html:53
 msgid "The link has already been used"
-msgstr ""
+msgstr "A linket már használták"
 
-#: app/templates/password-reset-error.html:54
 msgid "The link has expired (24 hour limit)"
-msgstr ""
+msgstr "A link érvényessége lejárt (24 órás korlát)"
 
-#: app/templates/password-reset-error.html:55
 msgid "The link was not copied correctly"
-msgstr ""
+msgstr "A link nem megfelelően lett másolva"
 
-#: app/templates/password-reset-form.html:9
-#, fuzzy
 msgid "Reset Your Password"
-msgstr "Jelszó"
+msgstr "Jelszó visszaállítása"
 
-#: app/templates/password-reset-form.html:15
-#, fuzzy
 msgid "Choose a new password"
-msgstr "Jelszó"
+msgstr "Válasszon új jelszót"
 
-#: app/templates/password-reset-form.html:18
-#, fuzzy
 msgid "For user:"
-msgstr "Otthoni Felhasználó"
+msgstr "Felhasználó számára:"
 
-#: app/templates/password-reset-form.html:22
 msgid "This link expires on"
-msgstr ""
+msgstr "Ez a link lejár"
 
-#: app/templates/password-reset-form.html:43
 msgid "Enter new password (8-128 characters)"
-msgstr ""
+msgstr "Írja be az új jelszót (8–128 karakter)"
 
-#: app/templates/password-reset-form.html:57
-#, fuzzy
 msgid "Confirm new password"
-msgstr "Jelszó újra"
+msgstr "Új jelszó megerősítése"
 
-#: app/templates/password-reset-form.html:62
-#, fuzzy
 msgid "Password must be:"
-msgstr "Jelszó"
+msgstr "Jelszónak a következőnek kell lennie:"
 
-#: app/templates/password-reset-form.html:64
 msgid "Between 8 and 128 characters"
-msgstr ""
+msgstr "8 és 128 karakter között"
 
-#: app/templates/password-reset-form.html:65
 msgid "Match the confirmation"
 msgstr ""
 
-#: app/templates/password-reset-form.html:70
-#, fuzzy
 msgid "Reset Password"
-msgstr "Jelszó"
+msgstr "Jelszó visszaállítása"
 
-#: app/templates/password-reset-success.html:24
-#, fuzzy
 msgid "Password Reset Successful!"
-msgstr "Csatlakozási próba sikeres!"
+msgstr "A jelszó visszaállítása sikeresen megtörtént!"
 
-#: app/templates/password-reset-success.html:28
-#, fuzzy
 msgid "The password for"
-msgstr "Jelszó"
+msgstr "A jelszava a"
 
-#: app/templates/password-reset-success.html:28
-#, fuzzy
 msgid "has been successfully reset."
-msgstr "API kulcs sikeresen törölve"
+msgstr "sikeresen visszaállítva."
 
-#: app/templates/password-reset-success.html:31
 msgid "You can now use your new password to log in to your media server."
-msgstr ""
+msgstr "Mostantól az új jelszavával jelentkezhet be a médiaszerverére."
 
-#: app/templates/password-reset-success.html:36
 msgid "What's next?"
 msgstr ""
 
-#: app/templates/password-reset-success.html:37
 msgid "Log in to your media server with your username and new password."
 msgstr ""
+"Jelentkezzen be a médiaszerverére a felhasználónevével és az új jelszavával."
 
-#: app/templates/profile.html:17
+msgid "Signing you in"
+msgstr "Bejelentkezés"
+
+msgid "Finishing up with Plex. This only takes a moment."
+msgstr ""
+
+msgid "Back to your invitation"
+msgstr ""
+
+msgid "Nothing to finish"
+msgstr "Nincs mit befejezni"
+
+msgid "Open your invitation link again to sign in with Plex."
+msgstr ""
+
+msgid "All set"
+msgstr ""
+
+msgid "Taking you to the next step..."
+msgstr ""
+
+msgid "Sign-in failed"
+msgstr "A bejelentkezés nem sikerült"
+
+msgid "That took too long"
+msgstr "Túl sokáig tartott"
+
+msgid "We did not hear back from Plex. Please try signing in again."
+msgstr ""
+"Nem kaptunk választ a Plex-től. Kérjük, próbáljon meg újra bejelentkezni."
+
 msgid "Administrator"
 msgstr ""
 
-#: app/templates/profile.html:34
 msgid "Change your account password for security."
-msgstr ""
+msgstr "Biztonsági okokból módosítsa fiókjának jelszavát."
 
-#: app/templates/profile.html:42
-#, fuzzy
 msgid "Current Password"
-msgstr "Jelszó"
+msgstr "Jelenlegi jelszó"
 
-#: app/templates/profile.html:64
 msgid "Confirm New Password"
-msgstr ""
+msgstr "Új jelszó megerősítése"
 
-#: app/templates/profile.html:74
-#, fuzzy
 msgid "Change Password"
-msgstr "Jelszó"
+msgstr "Jelszó módosítása"
 
-#: app/templates/user-plex-login.html:9 app/templates/welcome-jellyfin.html:9
 #, python-format
 msgid "You've been invited to join the %(name)s server!"
 msgstr "Meghívást kaptál a %(name)s szerverre!"
 
-#: app/templates/user-plex-login.html:50 app/templates/welcome-jellyfin.html:40
 msgid "You've been invited!"
-msgstr ""
+msgstr "Meghívták!"
 
-#: app/templates/user-plex-login.html:54 app/templates/welcome-jellyfin.html:45
 #, fuzzy
 msgid "To join"
 msgstr "Csatlakozzon a"
 
-#: app/templates/user-plex-login.html:59 app/templates/welcome-jellyfin.html:51
 msgid "Join the ultimate media server experience."
 msgstr ""
 
-#: app/templates/user-plex-login.html:67
-#, fuzzy
-msgid "Enter Code to Continue"
-msgstr "Meghívó kódsorozat"
-
-#: app/templates/user-plex-login.html:68
-#, fuzzy
-msgid "Invitation Code"
-msgstr "Meghívó kód"
-
-#: app/templates/user-plex-login.html:79 app/templates/user-plex-login.html:94
-#, fuzzy
-msgid "Enter your code"
-msgstr "Meghívó kód"
-
-#: app/templates/user-plex-login.html:108
-#, fuzzy
 msgid "Join Server"
-msgstr "Csatlakozás a Plex kiszolgálóhoz"
+msgstr "Csatlakozás a szerverhez"
 
-#: app/templates/user-plex-login.html:115
-#: app/templates/welcome-jellyfin.html:226
 msgid "Secure invitation system powered by Wizarr"
 msgstr ""
 
-#: app/templates/users.html:3
+msgid "Pop-up blocked. Allow pop-ups for this site and try again."
+msgstr ""
+"A felugró ablakok blokkolva vannak. Engedélyezze a felugró ablakokat ezen a "
+"webhelyen, majd próbálja meg újra."
+
+msgid "Sign-in cancelled. Hit Join Server to try again."
+msgstr ""
+"A bejelentkezés megszakadt. Kattintson a „Csatlakozás a szerverhez” gombra "
+"az ismétléshez."
+
+msgid "Plex sign-in failed. Try again, or contact your server admin."
+msgstr ""
+"A Plex bejelentkezés nem sikerült. Próbálja meg újra, vagy lépjen "
+"kapcsolatba a szerver rendszergazdájával."
+
 msgid "Invite User"
 msgstr "Felhasználó Meghívása"
 
-#: app/templates/welcome-jellyfin.html:73
-#: app/templates/welcome-jellyfin.html:78
-#, fuzzy
 msgid "Accept Invitation"
-msgstr "Meghívó létrehozása"
+msgstr "Meghívó elfogadása"
 
-#: app/templates/welcome-jellyfin.html:74
 msgid "Get ready to join the magic"
 msgstr ""
 
-#: app/templates/welcome-jellyfin.html:91
-#: app/templates/welcome-jellyfin.html:206
-#, fuzzy
 msgid "Create Account"
 msgstr "Fiók létrehozása"
 
-#: app/templates/welcome-jellyfin.html:92
 #, fuzzy
 msgid "Set up your magical account"
 msgstr "Fiók beállítása"
 
-#: app/templates/welcome-jellyfin.html:120
 msgid "Enter your username"
-msgstr ""
+msgstr "Írja be a felhasználónevét"
 
-#: app/templates/welcome-jellyfin.html:136
 msgid "Email"
 msgstr "E-mail"
 
-#: app/templates/welcome-jellyfin.html:139
 msgid "Enter your email"
-msgstr ""
+msgstr "Írja be az e-mail címét"
 
-#: app/templates/welcome-jellyfin.html:158
-#, fuzzy
 msgid "Create a password"
-msgstr "Fiók létrehozása"
+msgstr "Jelszó létrehozása"
 
-#: app/templates/tables/user_card.html:150
-#: app/templates/welcome-jellyfin.html:193
 msgid "Invite Code"
 msgstr "Meghívó kód"
 
-#: app/templates/welcome-jellyfin.html:196
-#, fuzzy
 msgid "Enter invite code"
-msgstr "Meghívó kód"
+msgstr "Írja be a meghívó kódot"
 
-#: app/templates/welcome-jellyfin.html:216
-#, fuzzy
 msgid "Creating account..."
-msgstr "Fiók létrehozása"
+msgstr "Fiók létrehozása..."
 
-#: app/templates/admin/accepted_invites_card.html:12
 msgid "Latest Accepted Invites"
 msgstr "Utoljára Jóváhagyott Meghívások"
 
-#: app/templates/admin/accepted_invites_card.html:34
 msgid "Recently joined"
 msgstr "Utoljára csatlakozott"
 
-#: app/templates/admin/accepted_invites_card.html:51
 msgid "Showing"
 msgstr ""
 
-#: app/templates/admin/accepted_invites_card.html:51
-#: app/templates/admin/server_health_card.html:118
-#: app/templates/wizard/steps.html:53 app/templates/wizard/steps.html:93
 msgid "of"
 msgstr "-ból"
 
-#: app/templates/admin/accepted_invites_card.html:59
-#, fuzzy
 msgid "Prev"
 msgstr "Előző"
 
-#: app/templates/admin/accepted_invites_card.html:60
-#, fuzzy
 msgid "Page"
-msgstr "Frissítés"
+msgstr "Oldal"
 
-#: app/templates/admin/accepted_invites_card.html:65
-#: app/templates/wizard/steps.html:16 app/templates/wizard/steps.html:22
-#: app/templates/wizard/steps.html:243 app/templates/wizard/steps.html:253
 msgid "Next"
 msgstr "Következő"
 
-#: app/templates/admin/accepted_invites_card.html:137
 msgid "No recent invitations accepted"
 msgstr "Nincsenek utoljára jóváhagyott meghívások"
 
-#: app/templates/admin/accepted_invites_card.html:138
 msgid "Accepted invitations will appear here"
 msgstr "A jóváhagyott meghívások itt fognak megjelenni"
 
-#: app/templates/admin/home.html:6
 msgid "Dashboard"
 msgstr "Kezelőpult"
 
-#: app/templates/admin/home.html:14 app/templates/admin/invites.html:12
 msgid "New Invite"
 msgstr "Új meghívás"
 
-#: app/templates/admin/home.html:33
 msgid "Now Playing"
 msgstr "Most játszott"
 
-#: app/templates/admin/invites.html:5
 msgid "Invitations"
 msgstr "Meghívások"
 
-#: app/templates/admin/library_breakdown_card.html:11
 msgid "Library Breakdown"
 msgstr "Könyvtár lebontás"
 
-#: app/templates/admin/library_breakdown_card.html:80
 msgid "Per Server"
 msgstr "Per Szerver"
 
-#: app/templates/admin/library_breakdown_card.html:100
-#: app/templates/admin/library_breakdown_card.html:117
 msgid "No libraries found"
 msgstr "Nem található könyvtár"
 
-#: app/templates/admin/library_breakdown_card.html:118
 msgid "Configure your media servers to see library statistics"
 msgstr "A könyvtár statisztikák megjelenítéséhez hozz létre a média szervert"
 
-#: app/templates/admin/library_breakdown_card.html:132
 msgid "Failed to load libraries"
 msgstr "Könyvtárak betöltése sikertelen"
 
-#: app/templates/admin/library_breakdown_card.html:133
-#: app/templates/admin/recent_content_card.html:130
-#: app/templates/admin/server_health_card.html:155
-#: app/templates/admin/server_stats_card.html:76
 msgid "Unknown error occurred"
 msgstr "Ismeretlen hiba történt"
 
-#: app/templates/admin/now_playing_cards.html:11
 msgid "Unable to load now playing"
 msgstr "Nem lehet betölteni a most játszottakat"
 
-#: app/templates/admin/now_playing_cards.html:12
 msgid "There was an error connecting to your media servers"
 msgstr "Hiba lépett fel a média szerverekhez való csatlakozáskor"
 
-#: app/templates/admin/now_playing_cards.html:25
 #, fuzzy
 msgid "No one is streaming"
 msgstr "Senki nem néz éppen semmit"
 
-#: app/templates/admin/now_playing_cards.html:26
 msgid "No active media sessions found across your servers"
 msgstr "Nincsenek aktív média folyamok a szervereiden"
 
-#: app/templates/admin/recent_content_card.html:11
 msgid "Recently Added"
 msgstr "Frissen hozzáadva"
 
-#: app/templates/admin/recent_content_card.html:101
 msgid "Showing latest 10 items"
 msgstr "A legfrissebb 10 megjelenítése"
 
-#: app/templates/admin/recent_content_card.html:114
 msgid "No recent content found"
 msgstr "Nem található friss tartalom"
 
-#: app/templates/admin/recent_content_card.html:115
 msgid "Add some content to your media servers to see it here"
 msgstr "Adj hozzá tartalmat a média szervereidhez, hogy itt megjelenjenek"
 
-#: app/templates/admin/recent_content_card.html:129
 msgid "Failed to load recent content"
 msgstr "Nem sikerült betölteni a friss tartalmakat"
 
-#: app/templates/admin/server_health_card.html:11
 msgid "Server Health"
 msgstr "Szerver állapot"
 
-#: app/templates/admin/server_health_card.html:44
-#: app/templates/admin/server_stats_card.html:36
 msgid "Online"
 msgstr "Online"
 
-#: app/templates/admin/server_health_card.html:48
 msgid "Offline"
 msgstr "Offline"
 
-#: app/templates/admin/server_health_card.html:60
-#: app/templates/admin/server_stats_card.html:29
-#: app/templates/settings/notifications.html:75
-#: app/templates/tables/invite_card.html:13
 msgid "Active"
 msgstr "Aktív"
 
-#: app/templates/admin/server_health_card.html:66
-#: app/templates/admin/server_health_card.html:87
 msgid "Transcoding"
 msgstr "Transzkódolás"
 
-#: app/templates/admin/server_health_card.html:71
-#: app/templates/admin/server_stats_card.html:24
-#: app/templates/settings/ldap.html:197
 msgid "Users"
 msgstr "Felhasználók"
 
-#: app/templates/admin/server_health_card.html:81
 msgid "Active Sessions"
 msgstr "Aktív folyamok"
 
-#: app/templates/admin/server_health_card.html:104
 msgid "Server is currently unreachable"
 msgstr "A szerver jelenleg nem elérhető"
 
-#: app/templates/admin/server_health_card.html:120
 msgid "servers online"
 msgstr "online szerverek"
 
-#: app/templates/admin/server_health_card.html:124
 msgid "server(s) need attention"
 msgstr "szerver(ek) figyelmet igényel(nek)"
 
-#: app/templates/admin/server_health_card.html:139
 msgid "No servers configured"
 msgstr "Nincs konfigurált szerver"
 
-#: app/templates/admin/server_health_card.html:140
 msgid "Add media servers to monitor their health"
 msgstr "Adj hozzá média szervert, hogy lásd az állapotukat"
 
-#: app/templates/admin/server_health_card.html:154
 msgid "Failed to load server health"
 msgstr "Nem sikerült betölteni a szerver állapotát"
 
-#: app/templates/admin/server_stats_card.html:11
 msgid "Server Overview"
 msgstr "Szerver áttekintés"
 
-#: app/templates/admin/server_stats_card.html:19
 msgid "Items"
 msgstr "Elemek"
 
-#: app/templates/admin/server_stats_card.html:41
 msgid "Server Breakdown"
-msgstr ""
+msgstr "Szerverleállás"
 
-#: app/templates/admin/server_stats_card.html:62
 msgid "No active servers found"
 msgstr "Nincsenek aktív szerverek"
 
-#: app/templates/admin/server_stats_card.html:75
 msgid "Failed to load statistics"
 msgstr "Nem sikerült betölteni a statisztikákat"
 
-#: app/templates/admin/user_details_modal.html:8
 msgid "User Details"
 msgstr "Felhasználó részletek"
 
-#: app/templates/admin/user_details_modal.html:55
 msgid "Joined"
 msgstr "Csatlakozott"
 
-#: app/templates/admin/user_details_modal.html:62
 msgid "Account Details"
 msgstr "Fiók részletek"
 
-#: app/templates/admin/user_details_modal.html:69
-#: app/templates/tables/invite_card.html:113
-#: app/templates/tables/invite_card.html:115
-#: app/templates/tables/user_card.html:99
-#: app/templates/tables/user_card.html:121
-#: app/templates/tables/user_card.html:123
 msgid "Expires"
 msgstr "Lejár"
 
-#: app/templates/admin/user_details_modal.html:91
 msgid "All libraries"
 msgstr "Minden könyvtár"
 
-#: app/templates/admin/user_details_modal.html:97
 msgid "Permissions"
 msgstr "Engedélyek"
 
-#: app/templates/admin/user_details_modal.html:112
 msgid "Downloads"
 msgstr "Letöltések"
 
-#: app/templates/admin/user_details_modal.html:120
 msgid "Live TV"
 msgstr "Élő TV"
 
-#: app/templates/admin/user_details_modal.html:128
 msgid "Camera Upload"
 msgstr "Kamera feltöltések"
 
-#: app/templates/admin/user_details_modal.html:136
 msgid "Basic Access"
 msgstr "Alap hozzáférés"
 
-#: app/templates/admin/user_details_modal.html:148
-#: app/templates/components/admin_passkeys.html:61
-#: app/templates/components/admin_passkeys.html:77
-#: app/templates/components/passkey_error.html:19
-#: app/templates/modals/invite.html:437
-#: app/templates/modals/password-reset-link.html:143
-msgid "Close"
-msgstr "Bezár"
-
-#: app/templates/admin/user_modal.html:11
-#, fuzzy
 msgid "Edit User"
-msgstr "Szerver"
+msgstr "Felhasználó szerkesztése"
 
-#: app/templates/admin/user_modal.html:16
-#: app/templates/admin/user_modal.html:24
-#: app/templates/modals/connection-form.html:20
-#: app/templates/modals/password-reset-link.html:29
 msgid "Close modal"
 msgstr ""
 
-#: app/templates/admin/user_modal.html:30
+msgid "Update"
+msgstr "Frissítés"
+
+msgid ""
+"Wizarr keeps this address for the Jellyfin, Emby and local accounts of this "
+"user. Wizarr does not send it to the media server."
+msgstr ""
+"A Wizarr ezt a címet tárolja a felhasználó Jellyfin-, Emby- és helyi "
+"fiókjaihoz. A Wizarr nem továbbítja ezt a címet a médiaszervernek."
+
 msgid "Tabs"
 msgstr ""
 
-#: app/templates/admin/user_modal.html:42
-#: app/templates/tables/user_card.html:103
 msgid "Local"
-msgstr ""
+msgstr "Helyi"
 
-#: app/templates/admin/user_modal.html:52
-#: app/templates/admin/user_modal.html:249
-#: app/templates/tables/user_card.html:164
 msgid "Notes"
 msgstr "Megjegyzések"
 
-#: app/templates/admin/user_modal.html:81
-#, fuzzy
 msgid "Permission Management"
-msgstr "Felhasználónév"
+msgstr "Engedélyek kezelése"
 
-#: app/templates/admin/user_modal.html:93
 msgid "Toggle downloads permission"
 msgstr ""
 
-#: app/templates/admin/user_modal.html:118
 msgid "Toggle live TV permission"
 msgstr ""
 
-#: app/templates/admin/user_modal.html:138
-#, fuzzy
 msgid "Allow Camera Upload"
-msgstr "Kamera feltöltések"
+msgstr "Kamerafeltöltés engedélyezése"
 
-#: app/templates/admin/user_modal.html:144
 msgid "Toggle camera upload permission"
 msgstr ""
 
-#: app/templates/admin/user_modal.html:169
 #, fuzzy
 msgid "Library Access"
 msgstr "Könyvtárak"
 
-#: app/templates/admin/user_modal.html:172
-#, fuzzy
 msgid "No libraries available"
-msgstr "Nem található könyvtár"
+msgstr "Nincs elérhető könyvtár"
 
-#: app/templates/admin/user_modal.html:173
 msgid "Scan libraries from the invitation page to enable library restrictions"
 msgstr ""
 
-#: app/templates/admin/user_modal.html:205
 msgid "Click to toggle library access. Updates save automatically."
 msgstr ""
 
-#: app/templates/admin/user_modal.html:211
-#, fuzzy
 msgid "Expiry Management"
-msgstr "Felhasználónév"
+msgstr "Lejárat kezelése"
 
-#: app/templates/admin/user_modal.html:218
 msgid "Expiry date"
 msgstr "Lejárati dátum"
 
-#: app/templates/admin/user_modal.html:228
-msgid "Update"
-msgstr "Frissítés"
-
-#: app/templates/admin/user_modal.html:233
 msgid "Current expiry"
 msgstr "Jelenlegi lejárat"
 
-#: app/templates/admin/user_modal.html:235
 msgid "No expiry set"
 msgstr "Nincs lejárat beállítva"
 
-#: app/templates/admin/user_modal.html:253
-#, fuzzy
 msgid "User notes"
-msgstr "Megjegyzés frissítése"
+msgstr "Felhasználói megjegyzések"
 
-#: app/templates/admin/user_modal.html:257
 msgid "Add notes about this user..."
 msgstr "Adj hozzá megjegyzést ehhez a felhasználóhoz..."
 
-#: app/templates/admin/user_modal.html:263
 msgid "Update Notes"
 msgstr "Megjegyzés frissítése"
 
-#: app/templates/admin/users.html:192
+msgid "Sync users from media servers"
+msgstr "Felhasználók szinkronizálása a médiaszerverekről"
+
+msgid "Sync"
+msgstr "Szinkronizálás"
+
 msgid "Link"
 msgstr "Össze csatolás"
 
-#: app/templates/admin/users.html:198
 msgid "Unlink"
 msgstr "Csatlakozás bontása"
 
-#: app/templates/admin/users.html:204 app/templates/servers/index.html:31
-#: app/templates/settings/connections.html:137
 msgid "Delete"
 msgstr "Töröl"
 
-#: app/templates/components/admin_passkeys.html:4
 #, python-brace-format
 msgid "Passkeys for {}"
 msgstr "Belépési kulcsok a {}-hoz"
 
-#: app/templates/components/admin_passkeys.html:30
-#: app/templates/tables/invite_card.html:100
 msgid "Created"
 msgstr "Létrehozva"
 
-#: app/templates/components/admin_passkeys.html:34
-#: app/templates/components/passkey_list.html:22
 msgid "Last used"
 msgstr "Utoljára használva"
 
-#: app/templates/components/admin_passkeys.html:56
 msgid "Reset All Passkeys"
 msgstr "Minden hozzáférési kulcs visszaállítása"
 
-#: app/templates/components/admin_passkeys.html:73
 msgid "No passkeys registered for this user."
 msgstr "Nincs hozzáférési kulcs regisztrálva ehhez a felhasználóhoz."
 
-#: app/templates/components/admin_passkeys.html:84
 msgid "Are you sure you want to delete this passkey?"
 msgstr "Biztosan szeretnéd törölni ezt a hozzáférési kulcsot?"
 
-#: app/templates/components/admin_passkeys.html:96
 msgid "Failed to delete passkey"
 msgstr "A hozzáférési kulcs törlése sikertelen"
 
-#: app/templates/components/admin_passkeys.html:101
 msgid "An error occurred while deleting the passkey"
 msgstr "Hiba történt a hozzáférési kulcs törlésekor"
 
-#: app/templates/components/admin_passkeys.html:107
 #, python-brace-format
 msgid "Are you sure you want to reset ALL passkeys for {}?"
 msgstr ""
-"Biztos vagy benne, hogy MINDEN hozzáférési kulcsot szeretnél törölni "
-"ehhez {}?"
+"Biztos vagy benne, hogy MINDEN hozzáférési kulcsot szeretnél törölni ehhez "
+"{}?"
 
-#: app/templates/components/admin_passkeys.html:107
 msgid "This action cannot be undone."
 msgstr "Ezt a lépést nem lehet vissza vonni."
 
-#: app/templates/components/admin_passkeys.html:116
 msgid "All passkeys have been reset"
 msgstr "Minden hozzáférési kulcs vissza állítva"
 
-#: app/templates/components/admin_passkeys.html:119
 msgid "Failed to reset passkeys"
 msgstr "A hozzáférési kulcs vissza állítása sikertelen"
 
-#: app/templates/components/admin_passkeys.html:124
 msgid "An error occurred while resetting passkeys"
 msgstr "Hiba lépett fel a hozzáférési kulcsok visszaállításakor"
 
-#: app/templates/components/passkey_add_form.html:4
 msgid "Add New Passkey"
 msgstr "Új hozzáférési kulcs hozzáadása"
 
-#: app/templates/components/passkey_add_form.html:10
 msgid "Passkey Name"
 msgstr "Hozzáférési kulcs neve"
 
-#: app/templates/components/passkey_add_form.html:16
 msgid "e.g., My iPhone, Work Laptop"
 msgstr "pl. Telefonom, Munkahelyi Laptop"
 
-#: app/templates/components/passkey_add_form.html:24
-#: app/templates/components/passkey_register.html:19
-#: app/templates/modals/bundle-add-steps.html:35
-#: app/templates/modals/connection-form.html:162
-#: app/templates/modals/create-admin.html:48
-#: app/templates/modals/create-api-key.html:82
-#: app/templates/modals/create-notification-agent.html:163
-#: app/templates/modals/create-server.html:168
-#: app/templates/modals/edit-admin.html:50
-#: app/templates/modals/edit-identity.html:49
-#: app/templates/modals/edit-notification-agent.html:168
-#: app/templates/modals/edit-server.html:178
-#: app/templates/modals/invite.html:388
-#: app/templates/modals/wizard-bundle-form.html:34
-#: app/templates/modals/wizard-import-form.html:102
-#: app/templates/modals/wizard-preset-form.html:59
-#: app/templates/modals/wizard-simple-step-form.html:48
-#: app/templates/modals/wizard-step-form.html:139
-#: app/templates/settings/connections/form.html:183
-#: app/templates/settings/wizard/bundle_form.html:18
-#: app/templates/settings/wizard/form.html:38
-#: app/templates/settings/wizard/preset_form.html:38
-#: app/templates/settings/wizard/simple_form.html:28
 msgid "Cancel"
 msgstr "Mégse"
 
-#: app/templates/components/passkey_add_form.html:28
-#: app/templates/components/passkey_register.html:4
 msgid "Create Passkey"
 msgstr "Hozzáférési kulcs létrehozása"
 
-#: app/templates/components/passkey_list.html:20
 msgid "Added"
 msgstr "Hozzáadva"
 
-#: app/templates/components/passkey_list.html:51
 msgid "No passkeys registered"
 msgstr "Nincs hozzáférési kulcs regisztrálva"
 
-#: app/templates/components/passkey_list.html:52
 msgid "Add your first passkey for enhanced security"
 msgstr "Hozd létre az első hozzáférési kulcsod a nagyobb biztonságért"
 
-#: app/templates/components/passkey_management.html:17
 msgid "Passkeys"
 msgstr "Hozzáférési kulcsok"
 
-#: app/templates/components/passkey_management.html:25
-#: app/templates/components/passkey_management.html:37
 msgid "Passkeys require HTTPS connection"
 msgstr "A hozzáférési kulcsokhoz HTTPS kapcsolat kell"
 
-#: app/templates/components/passkey_management.html:25
 msgid "Add Passkey"
 msgstr "Hozzáférési kulcs hozzáadása"
 
-#: app/templates/components/passkey_management.html:40
 msgid "To use passkeys, please access this page over HTTPS."
-msgstr "A hozzáférési kulcs használatához, nyisd meg az oldalt HTTPS-en keresztül."
+msgstr ""
+"A hozzáférési kulcs használatához, nyisd meg az oldalt HTTPS-en keresztül."
 
-#: app/templates/components/passkey_management.html:44
 msgid "Manage your passkeys for passwordless authentication."
 msgstr ""
 
-#: app/templates/components/passkey_management.html:53
 msgid "Loading passkeys..."
 msgstr ""
 
-#: app/templates/components/passkey_register.html:8
 msgid "Creating passkey for"
 msgstr ""
 
-#: app/templates/components/passkey_register.html:11
 msgid "Please follow your device's prompts to complete setup"
 msgstr ""
 
-#: app/templates/components/passkey_register.html:107
 msgid "Failed to register passkey"
 msgstr ""
 
-#: app/templates/components/passkey_register.html:112
 msgid "Failed to complete passkey registration"
 msgstr ""
 
-#: app/templates/error/401.html:15
+msgid "Request refused."
+msgstr ""
+
+msgid "Go back"
+msgstr ""
+
 msgid "Permission denied."
 msgstr "Engedély megtagadva."
 
-#: app/templates/error/401.html:18
 msgid "You are attempting to do something you shouldn't be doing..."
 msgstr "Olyasmit próbálsz csinálni, amit nem kellene..."
 
-#: app/templates/error/404.html:15
 msgid "Something's missing."
 msgstr "Valami hiányzik."
 
-#: app/templates/error/404.html:18
 msgid "Sorry, we can't find that page. It doesn't seem to exist!"
 msgstr "Sajnáljuk, nem találjuk az oldalt. Úgy tűnik, hogy nem létezik!"
 
-#: app/templates/error/500.html:15
+msgid "Slow down."
+msgstr ""
+
 msgid "Internal Server Error."
 msgstr "Belső szerver hiba."
 
-#: app/templates/error/500.html:18
 msgid " Something has gone wrong. Please try again later."
 msgstr " Valami elromlott. Kérjük, próbálja meg később újra."
 
-#: app/templates/modals/bundle-add-steps.html:13
 msgid "Add steps to bundle"
 msgstr ""
 
-#: app/templates/modals/bundle-add-steps.html:26
-#: app/templates/settings/wizard/bundles.html:106
-#: app/templates/settings/wizard/bundles.html:188
-#: app/templates/settings/wizard/bundles.html:269
-#: app/templates/settings/wizard/steps.html:86
-#: app/templates/settings/wizard/steps.html:166
-#, fuzzy
 msgid "Untitled"
-msgstr "Korlátlan"
+msgstr "Cím nélkül"
 
-#: app/templates/modals/bundle-add-steps.html:29
 msgid "All steps are already included."
 msgstr ""
 
-#: app/templates/modals/bundle-add-steps.html:39
-#: app/templates/modals/create-admin.html:43
 msgid "Add"
 msgstr ""
 
-#: app/templates/modals/connection-form.html:9
-#: app/templates/settings/connections/form.html:4
-#: app/templates/settings/connections/form.html:61
 msgid "Add New Connection"
-msgstr ""
+msgstr "Új kapcsolat hozzáadása"
 
-#: app/templates/modals/connection-form.html:11
-#: app/templates/settings/connections/form.html:6
-#: app/templates/settings/connections/form.html:51
-#: app/templates/settings/connections/form.html:63
 msgid "Edit Connection"
-msgstr ""
+msgstr "Kapcsolat szerkesztése"
 
-#: app/templates/modals/connection-form.html:76
-#: app/templates/settings/connections/form.html:125
-msgid "Overseerr/Jellyseerr Information"
-msgstr ""
+msgid "Seerr Information"
+msgstr "Seerr információ"
 
-#: app/templates/modals/connection-form.html:78
-#: app/templates/settings/connections/form.html:127
 msgid ""
-"Overseerr and Jellyseerr automatically import new users by default. No "
-"API connection is required for Wizarr integration."
+"Seerr creates an account the first time someone signs in, so by default an "
+"invited user has no account there until they visit and log in themselves. "
+"Overseerr and Jellyseerr, which merged into Seerr, work the same way."
 msgstr ""
+"A Seerr akkor hoz létre fiókot, amikor valaki először bejelentkezik, így "
+"alapértelmezés szerint egy meghívott felhasználónak nincs fiókja a "
+"rendszerben, amíg meg nem látogatja az oldalt és be nem jelentkezik. Az "
+"Overseerr és a Jellyseerr – amelyek összeolvadtak a Seerr-ré – ugyanúgy "
+"működnek."
 
-#: app/templates/modals/connection-form.html:82
-#: app/templates/settings/connections/form.html:130
-msgid "To enable auto-import:"
-msgstr ""
-
-#: app/templates/modals/connection-form.html:84
 msgid ""
-"Go to your Overseerr/Jellyseerr Settings → Users → Enable 'Auto-approve "
-"new users' and 'Import Jellyfin/Plex users'"
+"Set the Service URL and turn on account creation below, and Wizarr signs "
+"them in during the invite so their account exists before they arrive. This "
+"uses the service's own sign-in route rather than an API key, so it needs "
+"'Enable New Plex Sign-In' under its Settings → Users."
 msgstr ""
+"Állítsa be az alábbiakban a szolgáltatás URL-jét, és engedélyezze a fiók "
+"létrehozását; így a Wizarr a meghívás során bejelentkezik a felhasználók "
+"nevében, így fiókjuk már létezik, mire megérkeznek. Ez a szolgáltatás saját "
+"bejelentkezési útvonalát használja API-kulcs helyett, ezért a Beállítások → "
+"Felhasználók menüpont alatt engedélyezni kell az „Új Plex-bejelentkezés "
+"engedélyezése” opciót."
 
-#: app/templates/modals/connection-form.html:139
+msgid ""
+"Must be https if the service has CSRF protection enabled, which sets its "
+"cookies Secure."
+msgstr ""
+"Ha a szolgáltatásnál engedélyezve van a CSRF-védelem – ami a cookie-kat "
+"„Secure”ként állítja be –, akkor https-kapcsolatot kell használni."
+
 msgid "Testing connection..."
-msgstr ""
+msgstr "Kapcsolat ellenőrzése..."
 
-#: app/templates/modals/connection-form.html:147
-#: app/templates/settings/connections/form.html:188
-#, fuzzy
 msgid "Create Connection"
-msgstr "Meghívó létrehozása"
+msgstr "Kapcsolat létrehozása"
 
-#: app/templates/modals/connection-form.html:149
-#: app/templates/settings/connections/form.html:190
 msgid "Update Connection"
-msgstr ""
+msgstr "Kapcsolat frissítése"
 
-#: app/templates/modals/connection-form.html:158
-#: app/templates/settings/ldap.html:99
 msgid "Test Connection"
-msgstr ""
+msgstr "Kapcsolat tesztelése"
 
-#: app/templates/modals/create-admin.html:12
 msgid "Add Administrator"
 msgstr ""
 
-#: app/templates/modals/create-api-key.html:13
-#, fuzzy
 msgid "API Key Created"
-msgstr "Létrehozva"
+msgstr "API-kulcs létrehozva"
 
-#: app/templates/modals/create-api-key.html:15
-#: app/templates/settings/api_keys.html:17
-#: app/templates/settings/general.html:244
-#, fuzzy
 msgid "Create API Key"
-msgstr "Ügynök Létrehozása"
+msgstr "API-kulcs létrehozása"
 
-#: app/templates/modals/create-api-key.html:30
 msgid "API Key Created Successfully"
-msgstr ""
+msgstr "API-kulcs létrehozása sikeresen megtörtént"
 
-#: app/templates/modals/create-api-key.html:33
 msgid ""
-"Your API key has been created. Please copy it now as it will not be shown"
-" again."
+"Your API key has been created. Please copy it now as it will not be shown "
+"again."
 msgstr ""
+"API-kulcsa létrehozásra került. Kérjük, másolja ki most, mivel ezután az már "
+"nem fog megjelenni."
 
-#: app/templates/modals/create-api-key.html:40
-#, fuzzy
 msgid "Copy to clipboard"
-msgstr "A linket a vágólapra másoltuk!"
+msgstr "Másolás a vágólapra"
 
-#: app/templates/modals/create-api-key.html:48
-#, fuzzy
 msgid "Name:"
-msgstr "Felhasználónév"
+msgstr "Név:"
 
-#: app/templates/modals/create-api-key.html:55
 msgid "Done"
-msgstr ""
+msgstr "Kész"
 
-#: app/templates/modals/create-api-key.html:69
 msgid "API Key Name"
-msgstr ""
+msgstr "API-kulcs neve"
 
-#: app/templates/modals/create-api-key.html:74
 msgid "Enter a descriptive name to help you identify this API key later."
 msgstr ""
+"Adjon meg egy leíró nevet, amely később segít azonosítani ezt az API-kulcsot."
 
-#: app/templates/modals/create-notification-agent.html:32
 msgid "New Agent"
 msgstr "Új ügynök"
 
-#: app/templates/modals/create-notification-agent.html:74
-#: app/templates/modals/edit-notification-agent.html:59
-#, fuzzy
+msgid "User Key"
+msgstr "Felhasználói kulcs"
+
+msgid "API Token"
+msgstr "API-token"
+
 msgid "Channel ID"
-msgstr "Törölje"
+msgstr "Csatorna-azonosító"
 
-#: app/templates/modals/create-notification-agent.html:84
-#: app/templates/modals/edit-notification-agent.html:76
 msgid "Bot Token"
-msgstr ""
+msgstr "Bot Token"
 
-#: app/templates/modals/create-notification-agent.html:90
-#: app/templates/modals/edit-notification-agent.html:84
-#, fuzzy
 msgid "Chat ID"
-msgstr "Törölje"
+msgstr "Chat azonosító"
 
-#: app/templates/modals/create-notification-agent.html:101
-#: app/templates/modals/edit-notification-agent.html:102
-#, fuzzy
 msgid "Username (optional)"
-msgstr "(opcionális)"
+msgstr "Felhasználónév (opcionális)"
 
-#: app/templates/modals/create-notification-agent.html:109
-#: app/templates/modals/edit-notification-agent.html:111
 msgid "Password (optional)"
 msgstr "Jelszó (nem kötelező)"
 
-#: app/templates/modals/create-notification-agent.html:118
-#: app/templates/modals/edit-notification-agent.html:121
 msgid "Agent URL"
-msgstr ""
+msgstr "Ügynök URL"
 
-#: app/templates/modals/create-notification-agent.html:127
-#: app/templates/modals/edit-notification-agent.html:131
-#, fuzzy
 msgid "Notification Events"
-msgstr "Értesítési Ügynökök"
+msgstr "Értesítési esetek"
 
-#: app/templates/modals/create-notification-agent.html:138
-#: app/templates/modals/edit-notification-agent.html:143
-#: app/templates/settings/notifications.html:84
-#, fuzzy
 msgid "User Joined"
-msgstr "Csatlakozott"
+msgstr "Felhasználó csatlakozott"
 
-#: app/templates/modals/create-notification-agent.html:150
-#: app/templates/modals/edit-notification-agent.html:155
-#: app/templates/settings/notifications.html:89
 msgid "Update Available"
-msgstr ""
+msgstr "Frissítés érhető el"
 
-#: app/templates/modals/create-notification-agent.html:158
 msgid "Test & Create Agent"
 msgstr "Teszt és ügynök létrehozása"
 
-#: app/templates/modals/create-server.html:12
-#: app/templates/servers/index.html:6 app/templates/settings/servers.html:107
-#, fuzzy
 msgid "Add Server"
-msgstr "Szerver"
+msgstr "Szerver hozzáadása"
 
-#: app/templates/modals/create-server.html:163
+msgid "Hide new users from login screens"
+msgstr "Az új felhasználók elrejtése a bejelentkezési képernyőkről"
+
 msgid "Test & Add"
-msgstr ""
+msgstr "Teszt és hozzáadás"
 
-#: app/templates/modals/edit-admin.html:12
 msgid "Edit Administrator"
 msgstr ""
 
-#: app/templates/modals/edit-admin.html:29
-#, fuzzy
 msgid "New Password (optional)"
-msgstr "Jelszó (nem kötelező)"
+msgstr "Új jelszó (opcionális)"
 
-#: app/templates/modals/edit-admin.html:45
-#: app/templates/modals/edit-identity.html:44
-#: app/templates/modals/edit-server.html:173
-#: app/templates/modals/wizard-bundle-form.html:36
-#: app/templates/modals/wizard-simple-step-form.html:50
-#: app/templates/modals/wizard-step-form.html:141
-#: app/templates/settings/wizard/bundle_form.html:16
-#: app/templates/settings/wizard/form.html:30
-#: app/templates/settings/wizard/simple_form.html:26
 msgid "Save"
 msgstr "Mentés"
 
-#: app/templates/modals/edit-identity.html:12
-#, fuzzy
 msgid "Edit Identity"
-msgstr "Szerkesztés lejárat"
+msgstr "Identitás szerkesztése"
 
-#: app/templates/modals/edit-identity.html:33
 msgid "Nickname"
-msgstr ""
+msgstr "Becenév"
 
-#: app/templates/modals/edit-notification-agent.html:12
-#, fuzzy
 msgid "Edit Agent"
-msgstr "Új ügynök"
+msgstr "Ügynök szerkesztése"
 
-#: app/templates/modals/edit-notification-agent.html:24
-#: app/templates/servers/index.html:10
-#, fuzzy
 msgid "Name"
-msgstr "Felhasználónév"
+msgstr "Név"
 
-#: app/templates/modals/edit-notification-agent.html:36
-#, fuzzy
 msgid "Notification Service"
-msgstr "Értesítési Ügynökök"
+msgstr "Értesítési szolgáltatás"
 
-#: app/templates/modals/edit-notification-agent.html:163
-#, fuzzy
 msgid "Test & Save Changes"
-msgstr "Teszt és ügynök létrehozása"
+msgstr "Teszt és változások mentése"
 
-#: app/templates/modals/edit-server.html:12
-#, fuzzy
 msgid "Edit Server"
-msgstr "Szerver"
+msgstr "Szerver szerkesztése"
 
-#: app/templates/modals/invite.html:14 app/templates/modals/invite.html:383
+msgid "Loading…"
+msgstr "Betöltés…"
+
+msgid "Please select at least one server for the invitation."
+msgstr "Kérjük, válasszon ki legalább egy szervert a meghívóhoz."
+
 msgid "Create Invitation"
 msgstr "Meghívó létrehozása"
 
-#: app/templates/modals/invite.html:16
-#, fuzzy
 msgid "Invitation Created"
-msgstr "Meghívások"
+msgstr "Meghívó létrehozva"
 
-#: app/templates/modals/invite.html:46
 msgid "Invite Code String"
 msgstr "Meghívó kódsorozat"
 
-#: app/templates/modals/invite.html:47
-#, fuzzy
 msgid "optional"
-msgstr "(opcionális)"
+msgstr "opcionális"
 
-#: app/templates/modals/invite.html:55
 msgid "E.g. XMFGEJIKNQ"
-msgstr ""
+msgstr "E.g. XMFGEJIKNQ"
 
-#: app/templates/modals/invite.html:61
 msgid "Expiration"
 msgstr "Lejárat"
 
-#: app/templates/modals/invite.html:66
 msgid "1 day"
 msgstr "1 nap"
 
-#: app/templates/modals/invite.html:67
 msgid "1 week"
 msgstr "1 hét"
 
-#: app/templates/modals/invite.html:68
 msgid "1 month"
 msgstr "1 hónap"
 
-#: app/templates/modals/invite.html:77
 msgid "Wizard bundle"
 msgstr ""
 
-#: app/templates/modals/invite.html:82
 msgid "Automatic"
-msgstr ""
+msgstr "Automatikus"
 
-#: app/templates/modals/invite.html:91
+msgid "Target servers"
+msgstr "Cél szerverek"
+
+msgid "Invite to Plex Home"
+msgstr "Meghívás a Plex Home-ra"
+
+msgid "Allow Live TV Access"
+msgstr "Élő TV-nézés engedélyezése"
+
+msgid "Allow Mobile Uploads"
+msgstr "Mobilfeltöltések engedélyezése"
+
+msgid "Max Active Sessions"
+msgstr "Aktív munkamenetek maximális száma"
+
+msgid "simultaneous devices"
+msgstr "egyidejűleg használt eszközök"
+
+msgid ""
+"Number of devices that can stream simultaneously. Set to 0 for unlimited."
+msgstr ""
+"Az egyszerre streamelésre alkalmas eszközök száma. A korlátlan számhoz "
+"állítsa be 0-ra."
+
+msgid "Select Libraries"
+msgstr "Könyvtárak kiválasztása"
+
 msgid "Advanced Options"
 msgstr "Speciális beállítások"
 
-#: app/templates/modals/invite.html:98
-#, fuzzy
 msgid "Invite Settings"
-msgstr "Meghívó kódsorozat"
+msgstr "Meghívó beállítások"
 
-#: app/templates/modals/invite.html:108
 msgid "Unlimited Usages"
 msgstr "Korlátlan használat"
 
-#: app/templates/modals/invite.html:114 app/templates/modals/invite.html:136
-#: app/templates/tables/invite_card.html:129
 msgid "Duration"
 msgstr "Időtartam"
 
-#: app/templates/modals/invite.html:115
-#, fuzzy
 msgid "in days"
-msgstr "(napokban)"
+msgstr "napokban"
 
-#: app/templates/modals/invite.html:128
-msgid "Show Information"
-msgstr "Információk megjelenítése"
-
-#: app/templates/modals/invite.html:137
-#, fuzzy
 msgid ""
 "When set, invited user(s) will be removed from the Plex server after a "
 "number of days. (1-999)"
 msgstr ""
-"Ha be van állítva, akkor a meghívott felhasználó(k) eltávolításra "
-"kerülnek a Plex kiszolgálóról, miután a\n"
-"                                        szám után\n"
-"                                        nap után. (1-999)"
+"Ha ezt beállítja, a meghívott felhasználók egy bizonyos számú nap elteltével "
+"törlésre kerülnek a Plex-kiszolgálóról. (1–999)"
 
-#: app/templates/modals/invite.html:153
-#, fuzzy
 msgid "LDAP Integration"
-msgstr "Meghívó létrehozása"
+msgstr "LDAP-integráció"
 
-#: app/templates/modals/invite.html:165
-#, fuzzy
 msgid "Create LDAP User"
-msgstr "Ügynök Létrehozása"
+msgstr "LDAP felhasználó létrehozása"
 
-#: app/templates/modals/invite.html:168
 msgid "Automatically create an LDAP user when this invitation is accepted"
 msgstr ""
+"A meghívó elfogadásakor automatikusan hozzon létre egy LDAP-felhasználót"
 
-#: app/templates/modals/invite.html:175
-#, fuzzy
-msgid "Target servers"
-msgstr "Szerver"
-
-#: app/templates/modals/invite.html:209
-msgid "Invite to Plex Home"
-msgstr "Meghívás a Plex Home-ra"
-
-#: app/templates/modals/invite.html:231 app/templates/modals/invite.html:265
-#: app/templates/modals/invite.html:308
-msgid "Allow Live TV Access"
-msgstr ""
-
-#: app/templates/modals/invite.html:242 app/templates/modals/invite.html:319
-#, fuzzy
-msgid "Allow Mobile Uploads"
-msgstr "Letöltések engedélyezése"
-
-#: app/templates/modals/invite.html:273
-#, fuzzy
-msgid "Max Active Sessions"
-msgstr "Aktív folyamok"
-
-#: app/templates/modals/invite.html:274
-msgid "simultaneous devices"
-msgstr ""
-
-#: app/templates/modals/invite.html:284
-msgid "Number of devices that can stream simultaneously. Set to 0 for unlimited."
-msgstr ""
-
-#: app/templates/modals/invite.html:359
-#, fuzzy
-msgid "Select Libraries"
-msgstr "Könyvtárak"
-
-#: app/templates/modals/invite.html:372 app/templates/modals/invite.html:476
-#, fuzzy
-msgid "Loading…"
-msgstr "Bejelentkezés"
-
-#: app/templates/modals/invite.html:403
 msgid "Successfully generated an Invitation!"
 msgstr "Sikeresen generált meghívót!"
 
-#: app/templates/modals/invite.html:409
-#, fuzzy
 msgid "Invitation Link"
-msgstr "Meghívások"
+msgstr "Meghívó link"
 
-#: app/templates/modals/invite.html:421
-#: app/templates/modals/password-reset-link.html:81
 msgid "Copy"
-msgstr ""
+msgstr "Másolás"
 
-#: app/templates/modals/invite.html:426
 msgid "Link has been copied to clipboard!"
 msgstr "A linket a vágólapra másoltuk!"
 
-#: app/templates/modals/invite.html:432
-#, fuzzy
 msgid "Create Another"
-msgstr "Fiók létrehozása"
+msgstr "Új létrehozása"
 
-#: app/templates/modals/invite.html:486
-msgid "Please select at least one server for the invitation."
-msgstr ""
-
-#: app/templates/modals/password-reset-link.html:14
-#, fuzzy
 msgid "Password Reset Link"
-msgstr "Jelszó (nem kötelező)"
+msgstr "Jelszó-visszaállítási link"
 
-#: app/templates/modals/password-reset-link.html:16
 msgid "Generate Password Reset Link"
-msgstr ""
+msgstr "Jelszó-visszaállítási link létrehozása"
 
-#: app/templates/modals/password-reset-link.html:59
-#, fuzzy
 msgid "Password reset link for"
-msgstr "Jelszó"
+msgstr "Jelszó-visszaállítási link a következőhöz"
 
-#: app/templates/modals/password-reset-link.html:62
-#, fuzzy
 msgid "Link expires:"
-msgstr "Lejár"
+msgstr "A link lejár:"
 
-#: app/templates/modals/password-reset-link.html:68
 msgid "Reset Link (Click to copy)"
-msgstr ""
+msgstr "Visszaállítási link (Kattintson a másoláshoz)"
 
-#: app/templates/modals/password-reset-link.html:85
-msgid "Send this link to the user. They can use it once to reset their password."
+msgid ""
+"Send this link to the user. They can use it once to reset their password."
 msgstr ""
+"Küldje el ezt a linket a felhasználónak. A felhasználó egyszer használhatja "
+"fel a jelszavának visszaállításához."
 
-#: app/templates/modals/password-reset-link.html:90
 msgid "Reset Code"
 msgstr ""
 
-#: app/templates/modals/password-reset-link.html:97
-#, fuzzy
 msgid "Security Notes:"
-msgstr "Megjegyzés frissítése"
+msgstr "Biztonsági megjegyzések:"
 
-#: app/templates/modals/password-reset-link.html:99
-#, fuzzy
 msgid "This link can only be used once"
-msgstr "Ezt a lépést nem lehet vissza vonni."
+msgstr "Ez a link csak egyszer használható fel"
 
-#: app/templates/modals/password-reset-link.html:100
 msgid "It expires in 24 hours"
-msgstr ""
+msgstr "24 óra múlva lejár"
 
-#: app/templates/modals/password-reset-link.html:101
 msgid "Send it securely (email, message, etc.)"
-msgstr ""
+msgstr "Biztonságosan küldje el (e-mailben, üzenetben stb.)"
 
-#: app/templates/modals/password-reset-link.html:108
-#, fuzzy
 msgid "Generate a secure password reset link for"
-msgstr "Generálj egy erős, véletlenszerű jelszót inkább"
+msgstr "Biztonságos jelszó-visszaállítási link létrehozása a következő számára"
 
-#: app/templates/modals/password-reset-link.html:122
-#, fuzzy
 msgid "Generate Reset Link"
-msgstr "Szerver Beállítások"
+msgstr "Visszaállítási link létrehozása"
 
-#: app/templates/modals/password-reset-link.html:125
 msgid "The link will be valid for 24 hours and can only be used once."
-msgstr ""
+msgstr "A link 24 órán át érvényes, és csak egyszer használható fel."
 
-#: app/templates/modals/password-reset-link.html:137
-#, fuzzy
 msgid "Copy Link"
-msgstr "Össze csatolás"
+msgstr "Link másolása"
 
-#: app/templates/modals/password-reset-link.html:165
-#, fuzzy
 msgid "Copied!"
-msgstr "Csatlakozott"
+msgstr "Másolva!"
 
-#: app/templates/modals/password-reset-link.html:185
-#, fuzzy
 msgid "Reset link copied to clipboard!"
-msgstr "A linket a vágólapra másoltuk!"
+msgstr "A visszaállítási linket a vágólapra másoltuk!"
 
-#: app/templates/modals/password-reset-link.html:187
 msgid "Please manually copy the link"
-msgstr ""
+msgstr "Kérjük, másolja át kézzel a linket"
 
-#: app/templates/modals/wizard-import-form.html:13
 msgid "Import Wizard Steps"
 msgstr ""
 
-#: app/templates/modals/wizard-import-form.html:47
-#: app/templates/settings/wizard/import_form.html:28
 msgid "Click to upload"
-msgstr ""
+msgstr "Kattintson a feltöltéshez"
 
-#: app/templates/modals/wizard-import-form.html:47
-#: app/templates/settings/wizard/import_form.html:28
 msgid "or drag and drop"
 msgstr ""
 
-#: app/templates/modals/wizard-import-form.html:49
 msgid "JSON files only"
-msgstr ""
+msgstr "Csak JSON-fájlok"
 
-#: app/templates/modals/wizard-import-form.html:62
-#: app/templates/settings/wizard/import_form.html:52
-#, fuzzy
 msgid "Import Options"
-msgstr "Jelszó (nem kötelező)"
+msgstr "Importálási beállítások"
 
-#: app/templates/modals/wizard-import-form.html:70
 msgid ""
 "When checked, existing steps will be replaced. When unchecked, imported "
 "steps will be merged with existing ones."
 msgstr ""
+"Ha be van jelölve, a meglévő lépések felülíródnak. Ha nincs bejelölve, az "
+"importált lépések összevonásra kerülnek a meglévőkkel."
 
-#: app/templates/modals/wizard-import-form.html:90
 msgid "Important Notice"
-msgstr ""
+msgstr "Fontos tudnivaló"
 
-#: app/templates/modals/wizard-import-form.html:92
 msgid ""
-"This action will modify your wizard steps configuration. Make sure to "
-"backup your current steps before importing if you want to preserve them."
+"This action will modify your wizard steps configuration. Make sure to backup "
+"your current steps before importing if you want to preserve them."
 msgstr ""
+"Ez a művelet módosítja a varázsló lépéseinek beállításait. Ha meg szeretné "
+"őrizni a jelenlegi lépéseket, az importálás előtt feltétlenül készítsen "
+"róluk biztonsági másolatot."
 
-#: app/templates/modals/wizard-import-form.html:111
 msgid "Import Steps"
 msgstr ""
 
-#: app/templates/modals/wizard-preset-form.html:13
-#: app/templates/settings/wizard/preset_form.html:3
 msgid "Add Preset Wizard Step"
 msgstr ""
 
-#: app/templates/modals/wizard-preset-form.html:29
-#: app/templates/modals/wizard-simple-step-form.html:24
-#: app/templates/modals/wizard-step-form.html:29
 msgid "Choose when this step should be shown to users"
 msgstr ""
 
-#: app/templates/modals/wizard-preset-form.html:39
-#: app/templates/settings/wizard/preset_form.html:17
 msgid "Your Discord server ID"
 msgstr ""
 
-#: app/templates/modals/wizard-preset-form.html:44
-#: app/templates/settings/wizard/preset_form.html:22
-msgid "URL to your Overseerr/Ombi instance"
-msgstr ""
+msgid "URL to your Seerr/Ombi instance"
+msgstr "Seerr/Ombi instanciájának URL-címe"
 
-#: app/templates/modals/wizard-preset-form.html:61
-#: app/templates/settings/wizard/_sub_nav.html:125
-#: app/templates/settings/wizard/preset_form.html:36
-#, fuzzy
 msgid "Create Step"
-msgstr "Ügynök Létrehozása"
+msgstr "Lépés létrehozása"
 
-#: app/templates/modals/wizard-step-form.html:46
 msgid "Add..."
 msgstr ""
 
-#: app/templates/modals/wizard-step-form.html:66
 msgid "Widgets"
 msgstr ""
 
-#: app/templates/modals/wizard-step-form.html:78
-#, fuzzy
 msgid "Recently Added Media"
-msgstr "Frissen hozzáadva"
+msgstr "Legutóbb hozzáadott média"
 
-#: app/templates/modals/wizard-step-form.html:79
-#, fuzzy
 msgid "Show recent content"
-msgstr "Nem található friss tartalom"
+msgstr "Legújabb tartalmak megjelenítése"
 
-#: app/templates/modals/wizard-step-form.html:95
+msgid "Collection Media"
+msgstr ""
+
+msgid "Show media from a Plex collection"
+msgstr "Média megjelenítése Plex gyűjteményből"
+
 msgid "Button"
-msgstr ""
+msgstr "Gomb"
 
-#: app/templates/modals/wizard-step-form.html:96
 msgid "Add a clickable link button"
-msgstr ""
+msgstr "Kattintható linkgomb hozzáadása"
 
-#: app/templates/modals/wizard-step-form.html:101
-#, fuzzy
 msgid "Elements"
-msgstr "Ügynök Létrehozása"
+msgstr "Elemek"
 
-#: app/templates/modals/wizard-step-form.html:115
 msgid "Card"
-msgstr ""
+msgstr "Kártya"
 
-#: app/templates/modals/wizard-step-form.html:116
 msgid "Add a styled content card"
-msgstr ""
+msgstr "Stílusos tartalomkártya hozzáadása"
 
-#: app/templates/partials/api_keys_grid.html:36
-#, fuzzy
 msgid "Delete API Key"
-msgstr "Töröl"
+msgstr "API-kulcs törlése"
 
-#: app/templates/partials/api_keys_grid.html:58
 msgid "No API keys"
 msgstr ""
 
-#: app/templates/partials/api_keys_grid.html:59
 msgid "Get started by creating a new API key."
 msgstr ""
 
-#: app/templates/servers/index.html:4 app/templates/settings/servers.html:4
-#, fuzzy
+msgid "Content Restrictions"
+msgstr ""
+
+msgid ""
+"Plex hides content from the invited user with these filters. Separate values "
+"with commas. Leave a field empty for no filter. Requires Plex Pass."
+msgstr ""
+"A Plex ezekkel a szűrőkkel rejti el a tartalmakat a meghívott felhasználó "
+"elől. Az értékeket vesszővel válassza el egymástól. Ha nem szeretne szűrőt "
+"alkalmazni, hagyja üresen a mezőt. Plex Pass előfizetés szükséges."
+
+msgid "Movies"
+msgstr "Filmek"
+
+msgid "E.g. G, PG, PG-13"
+msgstr "Pl. hu/6, hu/12"
+
+msgid "E.g. R, NC-17"
+msgstr ""
+
+msgid "TV Shows"
+msgstr "Sorozatok"
+
+msgid "E.g. TV-Y, TV-G"
+msgstr ""
+
+msgid "E.g. TV-MA"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Exclude labels"
+msgstr ""
+
+msgid "E.g. private"
+msgstr ""
+
+msgid "Allow only labels"
+msgstr ""
+
+msgid "E.g. kids"
+msgstr ""
+
+msgid "Allow only ratings"
+msgstr ""
+
+msgid "Exclude ratings"
+msgstr "Értékelések kizárása"
+
 msgid "Media Servers"
-msgstr "Szerver"
+msgstr "Médiaszerverek"
 
-#: app/templates/servers/index.html:11
-#: app/templates/settings/connections.html:36
 msgid "Type"
-msgstr ""
+msgstr "Típus"
 
-#: app/templates/servers/index.html:12
-#: app/templates/settings/connections.html:38
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
-#: app/templates/servers/index.html:13 app/templates/settings/servers.html:56
 msgid "Verified"
-msgstr ""
+msgstr "Ellenőrzött"
 
-#: app/templates/servers/index.html:14
-#: app/templates/settings/connections.html:39
-#, fuzzy
 msgid "Actions"
-msgstr "Meghívások"
+msgstr "Akciók"
 
-#: app/templates/servers/index.html:26
-#: app/templates/settings/connections.html:122
 msgid "Edit"
-msgstr ""
+msgstr "Szerkesztés"
 
-#: app/templates/servers/index.html:30
 msgid "Delete this server?"
-msgstr ""
+msgstr "Törölje ezt a szervert?"
 
-#: app/templates/servers/index.html:37
 msgid "No servers configured yet."
-msgstr ""
+msgstr "Még nincs beállítva szerver."
 
-#: app/templates/settings/admins.html:4
-#, fuzzy
 msgid "Administrators"
-msgstr "Meghívások"
+msgstr "Adminisztrátorok"
 
-#: app/templates/settings/admins.html:24
 msgid "Manage Passkeys"
 msgstr ""
 
-#: app/templates/settings/admins.html:59
 msgid "No administrators yet."
 msgstr ""
 
-#: app/templates/settings/admins.html:68
-#, fuzzy
 msgid "Add Admin"
-msgstr "Admin"
+msgstr "Admin hozzáadása"
 
-#: app/templates/settings/api_keys.html:5
 msgid "API Keys"
-msgstr ""
+msgstr "API-kulcsok"
 
-#: app/templates/settings/connections.html:7
-#: app/templates/settings/connections/form.html:37
-#: app/templates/settings/index.html:93
 msgid "Connections"
-msgstr ""
+msgstr "Kapcsolatok"
 
-#: app/templates/settings/connections.html:9
 msgid "Manage external service connections for automated user invitations"
 msgstr ""
 
-#: app/templates/settings/connections.html:23
-#: app/templates/settings/connections/form.html:49
-#, fuzzy
 msgid "Add Connection"
-msgstr "Speciális beállítások"
+msgstr "Kapcsolat hozzáadása"
 
-#: app/templates/settings/connections.html:35
 msgid "Connection Name"
-msgstr ""
+msgstr "Kapcsolat neve"
 
-#: app/templates/settings/connections.html:37
-#, fuzzy
 msgid "Media Server"
-msgstr "Szerver"
+msgstr "Médiaszerver"
 
-#: app/templates/settings/connections.html:53
-msgid "Overseerr (Info)"
-msgstr ""
+msgid "Seerr"
+msgstr "Seerr"
 
-#: app/templates/settings/connections.html:65
+msgid "Seerr (Info)"
+msgstr "Seerr (Infó)"
+
 msgid "Ombi"
-msgstr ""
+msgstr "Ombi"
 
-#: app/templates/settings/connections.html:77
 msgid "Audiobookrequest"
-msgstr ""
+msgstr "Audiobookrequest"
 
-#: app/templates/settings/connections.html:107
 msgid "Auto-import enabled"
-msgstr ""
+msgstr "Automatikus importálás engedélyezve"
 
-#: app/templates/settings/connections.html:127
 msgid "Are you sure you want to delete this connection?"
-msgstr ""
+msgstr "Biztosan törölni szeretné ezt a kapcsolatot?"
 
-#: app/templates/settings/connections.html:157
 msgid "No connections configured"
-msgstr ""
+msgstr "Nincs beállított kapcsolat"
 
-#: app/templates/settings/connections.html:159
 msgid ""
-"Connect your external services to automate user invitations when invites "
-"are created for specific media servers."
+"Connect your external services to automate user invitations when invites are "
+"created for specific media servers."
 msgstr ""
 
-#: app/templates/settings/connections.html:171
 msgid "Add Your First Connection"
-msgstr ""
+msgstr "Adja hozzá az első kapcsolatot"
 
-#: app/templates/settings/general.html:8
-#, fuzzy
 msgid "General Settings"
-msgstr "Szerver Beállítások"
+msgstr "Általános beállítások"
 
-#: app/templates/settings/general.html:10
 msgid "Configure your application's basic settings and preferences"
 msgstr ""
 
-#: app/templates/settings/general.html:14
-#, fuzzy
 msgid "Version"
-msgstr "Engedélyek"
+msgstr "Verzió"
 
-#: app/templates/settings/general.html:42
 msgid "Display"
 msgstr ""
 
-#: app/templates/settings/general.html:43
 msgid "Configure how your application appears to users"
 msgstr ""
 
-#: app/templates/settings/general.html:66
+msgid ""
+"Which server's posters fill the background of the public join page. 'The "
+"server the invite is for' shows nothing without a valid invite."
+msgstr ""
+
 msgid "Access Control"
 msgstr ""
 
-#: app/templates/settings/general.html:67
 msgid "Manage user access and permissions"
 msgstr ""
 
-#: app/templates/settings/general.html:75
 msgid "Control access to the wizard setup process"
 msgstr ""
 
-#: app/templates/settings/general.html:96
-#, fuzzy
 msgid "User Management"
-msgstr "Felhasználónév"
+msgstr "Felhasználókezelés"
 
-#: app/templates/settings/general.html:98
 msgid "Configure how users are managed when invitations expire"
 msgstr ""
 
-#: app/templates/settings/general.html:125
-#, fuzzy
 msgid "Server Capabilities"
-msgstr "online szerverek"
+msgstr "Szerver képességei"
 
-#: app/templates/settings/general.html:129
 msgid "Supports Disable:"
 msgstr ""
 
-#: app/templates/settings/general.html:140
-#, fuzzy
 msgid "Delete Only:"
-msgstr "Ügynök Létrehozása"
+msgstr "Csak törlés:"
 
-#: app/templates/settings/general.html:150
 msgid ""
-"If 'Disable User' is selected but the server does not support it, the "
-"user will be deleted instead."
+"If 'Disable User' is selected but the server does not support it, the user "
+"will be deleted instead."
 msgstr ""
 
-#: app/templates/settings/general.html:159
 msgid "Choose what happens to users when their invitation expires"
 msgstr ""
 
-#: app/templates/settings/general.html:169
 msgid "Immediately process all expired users based on the expiry action above"
 msgstr ""
 
-#: app/templates/settings/general.html:220
 msgid "API Key Management"
 msgstr ""
 
-#: app/templates/settings/general.html:222
 msgid "Manage API keys for accessing Wizarr programmatically"
 msgstr ""
 
-#: app/templates/settings/general.html:230
 msgid "Your API Keys"
 msgstr ""
 
-#: app/templates/settings/general.html:231
 msgid "Create and manage API keys for external applications"
 msgstr ""
 
-#: app/templates/settings/general.html:255
 msgid "Loading API keys..."
-msgstr ""
+msgstr "API-kulcsok betöltése..."
 
-#: app/templates/settings/general.html:271 app/templates/settings/ldap.html:260
-#, fuzzy
 msgid "Save Settings"
-msgstr "Szerver Beállítások"
+msgstr "Beállítások mentése"
 
-#: app/templates/settings/connections/form.html:26
-#: app/templates/settings/index.html:3 app/templates/settings/index.html:10
 msgid "Settings"
 msgstr "Beállítások"
 
-#: app/templates/settings/index.html:11
 msgid "Manage your application settings and preferences"
 msgstr ""
 
-#: app/templates/settings/index.html:29
 msgid "General"
 msgstr ""
 
-#: app/templates/settings/index.html:44
 msgid "Alerts"
 msgstr ""
 
-#: app/templates/settings/index.html:59
-#, fuzzy
 msgid "Servers"
-msgstr "Szerver"
+msgstr "Szerverek"
 
-#: app/templates/settings/index.html:75
-#, fuzzy
 msgid "Activity"
-msgstr "Aktív"
+msgstr "Aktivitás"
 
-#: app/templates/settings/index.html:108
-#, fuzzy
 msgid "Admins"
-msgstr "Admin"
+msgstr "Adminisztrátorok"
 
-#: app/templates/settings/index.html:141
 msgid "Wizard"
 msgstr ""
 
-#: app/templates/settings/index.html:159
-#, fuzzy
 msgid "Audit"
-msgstr "Admin"
+msgstr "Audit"
 
-#: app/templates/settings/ldap.html:8
-#, fuzzy
 msgid "LDAP Settings"
-msgstr "Szerver Beállítások"
+msgstr "LDAP beállítások"
 
-#: app/templates/settings/ldap.html:9
-#, fuzzy
 msgid "Experimental"
-msgstr "Ügynök Létrehozása"
+msgstr "Kísérleti"
 
-#: app/templates/settings/ldap.html:12
 msgid "Configure LDAP for user authentication and management"
 msgstr ""
 
-#: app/templates/settings/ldap.html:31
 msgid "Enable LDAP"
 msgstr ""
 
-#: app/templates/settings/ldap.html:32
 msgid "Turn on LDAP integration"
 msgstr ""
 
-#: app/templates/settings/ldap.html:44
-#, fuzzy
 msgid "Connection"
-msgstr "Speciális beállítások"
+msgstr "Kapcsolat"
 
-#: app/templates/settings/ldap.html:45
-#, fuzzy
 msgid "LDAP server connection"
-msgstr "Meghívó létrehozása"
+msgstr "LDAP-szerver kapcsolat"
 
-#: app/templates/settings/ldap.html:50
 msgid "e.g., ldap://server:3890 or ldaps://server:6360"
-msgstr ""
+msgstr "pl. ldap://szerver:3890 vagy ldaps://szerver:6360"
 
-#: app/templates/settings/ldap.html:56
-#, fuzzy
 msgid "Use TLS"
-msgstr "Felhasználó részletek"
+msgstr "TLS használata"
 
-#: app/templates/settings/ldap.html:66
 msgid "Verify Cert"
 msgstr ""
 
-#: app/templates/settings/ldap.html:83
 msgid "Encrypted before storage"
 msgstr ""
 
-#: app/templates/settings/ldap.html:107
-#, fuzzy
 msgid "User & Group Settings"
-msgstr "Szerver Beállítások"
+msgstr "Felhasználó és csoportbeállítások"
 
-#: app/templates/settings/ldap.html:108
 msgid "Where to find users and groups"
 msgstr ""
 
-#: app/templates/settings/ldap.html:119
+msgid ""
+"Optional. User sync imports only the users that match this filter and the "
+"user object class. Login does not use this filter."
+msgstr ""
+"Opcionális. A felhasználószinkronizálás csak azokat a felhasználókat "
+"importálja, amelyek megfelelnek ennek a szűrőnek és a felhasználói "
+"objektumosztálynak. A bejelentkezés nem használja ezt a szűrőt."
+
 msgid "Optional - only needed for admin group restriction"
 msgstr ""
 
-#: app/templates/settings/ldap.html:137
 msgid "Sync Groups"
 msgstr ""
 
-#: app/templates/settings/ldap.html:140
 msgid "Sync LDAP groups to populate admin group selection"
 msgstr ""
 
-#: app/templates/settings/ldap.html:157
-#, fuzzy
 msgid "Advanced Settings"
-msgstr "Szerver Beállítások"
+msgstr "Speciális beállítások"
 
-#: app/templates/settings/ldap.html:162
 msgid ""
 "Defaults are optimized for LLDAP. Only change if using a different LDAP "
 "server."
 msgstr ""
+"Az alapértelmezett beállítások az LLDAP-hez vannak optimalizálva. Csak akkor "
+"módosítsa azokat, ha más LDAP-kiszolgálót használ."
 
-#: app/templates/settings/ldap.html:199
 msgid "Manage all users - both LDAP and local authentication"
 msgstr ""
+"Összes felhasználó kezelése – mind LDAP-n keresztül, mind helyi "
+"hitelesítéssel"
 
-#: app/templates/settings/ldap.html:215
 msgid "Sync from LDAP"
 msgstr ""
 
-#: app/templates/settings/ldap.html:219
 msgid ""
-"Users can authenticate via LDAP or locally. Sync automatically imports "
-"new users from LDAP."
+"Users can authenticate via LDAP or locally. Sync automatically imports new "
+"users from LDAP."
 msgstr ""
 
-#: app/templates/settings/ldap.html:226
-#, fuzzy
 msgid "Admin Authentication"
-msgstr "Nincs függőben lévő 2FA hitelesítés"
+msgstr "Rendszergazdai hitelesítés"
 
-#: app/templates/settings/ldap.html:227
 msgid "Allow administrators to log in using LDAP"
 msgstr ""
 
-#: app/templates/settings/ldap.html:232
 msgid "Allow Admin Login via LDAP"
 msgstr ""
 
-#: app/templates/settings/ldap.html:233
 msgid "Enable admin login using LDAP credentials"
 msgstr ""
 
-#: app/templates/settings/ldap.html:246
-msgid "Optional: Restrict admin access to members of this LDAP group"
+msgid ""
+"Required for admin login via LDAP: only members of this LDAP group can sign "
+"in as admins"
 msgstr ""
 
-#: app/templates/settings/notifications.html:8
 msgid "Notification Agents"
 msgstr "Értesítési Ügynökök"
 
-#: app/templates/settings/notifications.html:10
 msgid "Configure notification services to alert you about important events"
 msgstr ""
 
-#: app/templates/settings/notifications.html:21
-#: app/templates/settings/notifications.html:125
-#, fuzzy
 msgid "Add Agent"
-msgstr "Új ügynök"
+msgstr "Ügynök hozzáadása"
 
-#: app/templates/settings/notifications.html:51
-#, fuzzy
 msgid "Edit agent"
-msgstr "Új ügynök"
+msgstr "Ügynök szerkesztése"
 
-#: app/templates/settings/notifications.html:60
 msgid "Are you sure you want to delete"
 msgstr ""
 
-#: app/templates/settings/notifications.html:62
-#, fuzzy
 msgid "Delete agent"
-msgstr "Ügynök Létrehozása"
+msgstr "Ügynök törlése"
 
-#: app/templates/settings/notifications.html:72
 msgid "Status"
 msgstr ""
 
-#: app/templates/settings/notifications.html:79
-#, fuzzy
 msgid "Events"
-msgstr "Szerver"
+msgstr "Események"
 
-#: app/templates/settings/notifications.html:112
-#, fuzzy
 msgid "No notification agents"
-msgstr "Értesítési Ügynökök"
+msgstr "Nincs értesítési ügynök"
 
-#: app/templates/settings/notifications.html:114
 msgid "Get started by creating your first notification agent"
-msgstr ""
+msgstr "Kezdje azzal, hogy létrehozza az első értesítési ügynökét"
 
-#: app/templates/settings/servers.html:56
-#, fuzzy
 msgid "Unverified"
-msgstr "Korlátlan"
+msgstr "Nem ellenőrzött"
 
-#: app/templates/settings/servers.html:62
 msgid "Checking..."
-msgstr ""
+msgstr "Ellenőrzés..."
 
-#: app/templates/settings/connections/form.html:68
 msgid "Create a new external service connection for automated user invitations"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:70
 msgid "Update the connection settings"
-msgstr ""
+msgstr "Kapcsolati beállítások frissítése"
 
-#: app/templates/settings/connections/form.html:88
 msgid "Select the type of connection to configure"
-msgstr ""
+msgstr "Válassza ki a beállítani kívánt kapcsolat típusát"
 
-#: app/templates/settings/connections/form.html:99
 msgid "A friendly name to identify this connection"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:111
 msgid "Which media server should trigger invitations to this external service"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:132
-msgid "Open your Overseerr/Jellyseerr admin panel"
+msgid "To have Wizarr create the account instead:"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:133
-msgid "Navigate to Settings → Users"
+msgid "Set the Service URL below"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:134
-msgid "Enable 'Auto-approve new users'"
+msgid "Turn on account creation below"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:135
-msgid "Enable 'Import Jellyfin/Plex users'"
+msgid "In the service, enable Settings → Users → 'Enable New Plex Sign-In'"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:151
+msgid ""
+"This uses the service's own sign-in route, so there is no API key to "
+"configure."
+msgstr ""
+
 msgid "The full URL to your external service instance"
 msgstr ""
 
-#: app/templates/settings/connections/form.html:176
 msgid "API key from your external service settings"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:14
-#, fuzzy
 msgid "Default Steps"
-msgstr "Alapértelmezett"
+msgstr "Alapértelmezett lépések"
 
-#: app/templates/settings/wizard/_sub_nav.html:26
 msgid "Custom Bundles"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:42
-#: app/templates/settings/wizard/_sub_nav.html:62
 msgid "Import"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:79
-#: app/templates/settings/wizard/import_form.html:163
 msgid "Import Configuration"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:80
 msgid "Import steps or bundles from JSON file"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:95
-#, fuzzy
 msgid "Create"
-msgstr "Létrehozva"
+msgstr "Létrehozás"
 
-#: app/templates/settings/wizard/_sub_nav.html:126
 msgid "Add a new wizard step"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:130
-#, fuzzy
 msgid "Add Step to Bundle"
-msgstr "Létrehozva"
+msgstr "Lépés hozzáadása a csomaghoz"
 
-#: app/templates/settings/wizard/_sub_nav.html:152
 msgid "No bundles available yet"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:169
 msgid "Add Preset"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:170
 msgid "Create step from template"
 msgstr ""
 
-#: app/templates/settings/wizard/_sub_nav.html:186
-#, fuzzy
 msgid "Create Bundle"
-msgstr "Létrehozva"
+msgstr "Csomag létrehozása"
 
-#: app/templates/settings/wizard/_sub_nav.html:187
 msgid "Create a collection of steps"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:10
 msgid "No bundles found."
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:27
-#: app/templates/settings/wizard/index.html:60
-#: app/templates/settings/wizard/steps.html:50
 msgid "Preview Wizard"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:38
 #, python-format
 msgid "Export %(bundle_name)s Bundle"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:65
 msgid "Are you sure you want to delete this bundle?"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:82
-#: app/templates/settings/wizard/steps.html:65
-#, fuzzy
 msgid "Before Invite Acceptance"
-msgstr "Nincsenek utoljára jóváhagyott meghívások"
+msgstr "A meghívó elfogadása előtt"
 
-#: app/templates/settings/wizard/bundles.html:84
-#: app/templates/settings/wizard/steps.html:67
 msgid "Steps shown to users before they accept the invitation"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:127
-#: app/templates/settings/wizard/bundles.html:209
-#: app/templates/settings/wizard/bundles.html:290
-#: app/templates/settings/wizard/index.html:104
-#: app/templates/settings/wizard/steps.html:106
-#: app/templates/settings/wizard/steps.html:186
 msgid "Are you sure you want to delete this step?"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:158
-#: app/templates/settings/wizard/steps.html:138
-#, fuzzy
 msgid "No pre-invite steps configured"
-msgstr "Nincs konfigurált szerver"
+msgstr "Nincs beállítva meghívás előtti lépés"
 
-#: app/templates/settings/wizard/bundles.html:164
-#: app/templates/settings/wizard/steps.html:145
 #, fuzzy
 msgid "After Invite Acceptance"
 msgstr "Meghívó kód"
 
-#: app/templates/settings/wizard/bundles.html:166
-#: app/templates/settings/wizard/steps.html:147
 msgid "Steps shown to users after they accept the invitation"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:240
-#: app/templates/settings/wizard/steps.html:218
-#, fuzzy
 msgid "No post-invite steps configured"
-msgstr "Nincs konfigurált szerver"
+msgstr "A meghívás utáni lépések nincsenek beállítva"
 
-#: app/templates/settings/wizard/bundles.html:247
 msgid "Additional Categories"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:249
 msgid "Steps that use custom categories keep their order here."
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:317
-#, fuzzy
 msgid "Orphaned Steps"
-msgstr "Árva lépés törölve"
+msgstr "Árva lépések"
 
-#: app/templates/settings/wizard/bundles.html:319
 msgid ""
 "These entries no longer have an associated step. Remove them to keep the "
 "bundle tidy."
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:324
 msgid "Step deleted (orphaned)"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:331
 msgid "Are you sure you want to remove this orphaned step?"
 msgstr ""
 
-#: app/templates/settings/wizard/bundles.html:334
 msgid "Remove orphaned step"
 msgstr ""
 
-#: app/templates/settings/wizard/form.html:36
-#: app/templates/settings/wizard/index.html:65
-#, fuzzy
 msgid "Preview"
-msgstr "Előző"
+msgstr "Előnézet"
 
-#: app/templates/settings/wizard/import_form.html:4
 msgid "Import Wizard Configuration"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:6
 msgid ""
-"Import wizard steps or bundles from a JSON file to quickly set up or "
-"restore your wizard configuration."
+"Import wizard steps or bundles from a JSON file to quickly set up or restore "
+"your wizard configuration."
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:13
 msgid "Select JSON File"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:30
 msgid "Steps or Bundle JSON files only (MAX. 10MB)"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:61
 msgid ""
 "When checked, all existing wizard steps and bundles will be removed and "
 "replaced with the imported configuration. When unchecked, imported items "
 "will be added alongside existing ones."
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:82
 msgid "Important: Backup Recommended"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:84
-msgid "This action will modify your wizard configuration. Consider the following:"
+msgid ""
+"This action will modify your wizard configuration. Consider the following:"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:86
 msgid "Export your current steps and bundles first as a backup"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:87
 msgid "Imported steps will use the file's step ordering and server types"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:88
 msgid "Imported bundles will preserve their step associations and ordering"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:89
 msgid ""
-"If replacing existing configuration, all current steps and bundles will "
-"be permanently removed"
+"If replacing existing configuration, all current steps and bundles will be "
+"permanently removed"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:90
 msgid "Invalid or malformed JSON files will be rejected"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:106
 msgid "Expected JSON Format"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:108
 msgid "The JSON file can contain steps or bundles:"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:111
 msgid "For steps export:"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:123
 msgid "For bundle export:"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:152
 msgid "Back to Steps"
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:237
 msgid "Please select a JSON file to import."
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:244
 msgid "Please select a valid JSON file."
 msgstr ""
 
-#: app/templates/settings/wizard/import_form.html:251
 msgid ""
-"This will permanently replace all existing wizard configuration (steps "
-"and bundles). Are you sure you want to continue?"
+"This will permanently replace all existing wizard configuration (steps and "
+"bundles). Are you sure you want to continue?"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:13
 msgid "Wizard Steps"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:15
 msgid "Manage your wizard steps and bundles for user onboarding"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:36
 msgid "No wizard steps found"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:37
 msgid "Get started by creating your first wizard step"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:53
 msgid "Server"
 msgstr "Szerver"
 
-#: app/templates/settings/wizard/index.html:54
 msgid "steps configured"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:86
 #, fuzzy
 msgid "Untitled Step"
 msgstr "Korlátlan használat"
 
-#: app/templates/settings/wizard/index.html:87
-#: app/templates/wizard/steps.html:53 app/templates/wizard/steps.html:93
 msgid "Step"
 msgstr ""
 
-#: app/templates/settings/wizard/index.html:95
-#, fuzzy
 msgid "Edit step"
-msgstr "Szerkesztés lejárat"
+msgstr "Lépés szerkesztése"
 
-#: app/templates/settings/wizard/index.html:106
-#, fuzzy
 msgid "Delete step"
-msgstr "Töröl"
+msgstr "Lépés törlése"
 
-#: app/templates/settings/wizard/steps.html:10
 msgid "No steps found."
 msgstr ""
 
-#: app/templates/settings/wizard/steps.html:23
 #, python-format
 msgid ""
-"Are you sure you want to reset all steps for %(server)s to defaults? This"
-" will delete all custom steps and reimport the default ones."
+"Are you sure you want to reset all steps for %(server)s to defaults? This "
+"will delete all custom steps and reimport the default ones."
 msgstr ""
 
-#: app/templates/settings/wizard/steps.html:26
 #, python-format
 msgid "Reset %(server)s Steps to Defaults"
 msgstr ""
 
-#: app/templates/settings/wizard/steps.html:38
 #, python-format
 msgid "Export %(server)s Steps"
 msgstr ""
 
-#: app/templates/setup/admin_account.html:12
 msgid "Setup Wizarr"
 msgstr "Wizarr beállítása"
 
-#: app/templates/setup/admin_account.html:43
 msgid "Create an account"
 msgstr "Fiók létrehozása"
 
-#: app/templates/tables/invite_card.html:9
+msgid "Pagination"
+msgstr ""
+
+msgid "Show more"
+msgstr ""
+
 msgid "Unlimited"
 msgstr "Korlátlan"
 
-#: app/templates/tables/invite_card.html:21
 msgid "There are currently no invitations."
 msgstr "Jelenleg nincsenek meghívók."
 
-#: app/templates/tables/invite_card.html:61
-#, fuzzy
 msgid "Used by"
-msgstr "Használt"
+msgstr "Használja"
 
-#: app/templates/tables/invite_card.html:63
 msgid "Used"
 msgstr "Használt"
 
-#: app/templates/tables/invite_card.html:66
-#, fuzzy
 msgid "Not used yet"
-msgstr "Használt"
+msgstr "Még nem használt"
 
-#: app/templates/tables/invite_card.html:71
-#, fuzzy
 msgid "Bundle"
-msgstr "Létrehozva"
+msgstr "Csomag"
 
-#: app/templates/tables/invite_card.html:129
 msgid "days"
 msgstr "napok"
 
-#: app/templates/tables/invite_card.html:151
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: app/templates/tables/invite_card.html:168
 msgid "Copy invite link"
 msgstr ""
 
-#: app/templates/tables/invite_card.html:188
-#, fuzzy
 msgid "Delete invite"
-msgstr "Töröl"
+msgstr "Meghívó törlése"
 
-#: app/templates/tables/user_card.html:4
 msgid "There are currently no users."
 msgstr "Jelenleg nincsenek felhasználók."
 
-#: app/templates/tables/user_card.html:42
 msgid "Edit nickname"
 msgstr ""
 
-#: app/templates/tables/user_card.html:54
-#, fuzzy
 msgid "Home User"
-msgstr "Otthoni Felhasználó"
+msgstr "Otthoni felhasználó"
 
-#: app/templates/tables/user_card.html:138
-#, fuzzy
 msgid "Invited"
-msgstr "Meghívó kód"
+msgstr "Meghívott"
 
-#: app/templates/tables/user_card.html:177
 msgid "Disabled"
 msgstr ""
 
-#: app/templates/tables/user_card.html:183
 msgid "Downloads enabled"
 msgstr ""
 
-#: app/templates/tables/user_card.html:197
 msgid "Live TV enabled"
 msgstr ""
 
-#: app/templates/tables/user_card.html:216
-#, fuzzy
 msgid "View details"
-msgstr "Felhasználó részletek"
+msgstr "Részletek megtekintése"
 
-#: app/templates/tables/user_card.html:234
-#, fuzzy
 msgid "Edit user"
-msgstr "Szerver"
+msgstr "Felhasználó szerkesztése"
 
-#: app/templates/tables/user_card.html:255
-#, fuzzy
 msgid "Reset password"
-msgstr "Jelszó"
+msgstr "Jelszó visszaállítása"
 
-#: app/templates/tables/user_card.html:275
-#, fuzzy
 msgid "Remove user"
-msgstr "Otthoni Felhasználó"
+msgstr "Felhasználó eltávolítása"
 
-#: app/templates/wizard/steps.html:17 app/templates/wizard/steps.html:43
-#: app/templates/wizard/steps.html:83
-#, fuzzy
+msgid "Setup Guide"
+msgstr ""
+
+msgid "Select your server to open its setup guide."
+msgstr ""
+
+#, python-format
+msgid "Open the setup guide for %(name)s"
+msgstr ""
+
+msgid ""
+"This page is for invited users. Open the link from your invitation to start."
+msgstr ""
+
+msgid ""
+"If you already accepted your invitation, ask the server administrator for "
+"help."
+msgstr ""
+
 msgid "Before Invitation"
-msgstr "Meghívó létrehozása"
+msgstr "Meghívás előtt"
 
-#: app/templates/wizard/steps.html:18 app/templates/wizard/steps.html:45
-#: app/templates/wizard/steps.html:85
-#, fuzzy
 msgid "After Invitation"
-msgstr "Meghívó létrehozása"
+msgstr "Meghívás után"
 
-#: app/templates/wizard/steps.html:146 app/templates/wizard/steps.html:214
 msgid "Previous"
 msgstr "Előző"
 
-#: app/templates/wizard/steps.html:182 app/templates/wizard/steps.html:248
 msgid "Click the link in this step to be able to continue"
 msgstr ""
 
-#~ msgid "Change Server Settings"
-#~ msgstr ""
+msgid "What is Audiobookshelf?"
+msgstr ""
 
-#~ msgid "Invite Used"
-#~ msgstr ""
+msgid "Welcome to Our Audiobookshelf Server"
+msgstr ""
 
-#~ msgid "User"
-#~ msgstr ""
+msgid ""
+"Great news — you now have access to our **audiobook & podcast library** "
+"through Audiobookshelf!"
+msgstr ""
 
-#~ msgid "Home User"
+msgid ""
+"Audiobookshelf is a self-hosted audiobook and podcast server that lets "
+"people share their audio collections with friends and family. If you're "
+"here, it means you've been invited to join ours — welcome!"
+msgstr ""
+
+msgid "What You'll Get"
+msgstr ""
+
+msgid "Access to our constantly updated audiobooks and podcasts"
+msgstr ""
+
+msgid "Listen on-demand or download for offline listening"
+msgstr ""
+
+msgid "Track your progress across all devices"
+msgstr ""
+
+msgid "Download Audiobookshelf Clients"
+msgstr ""
+
+msgid ""
+"Audiobookshelf has many clients from which you can listen to our audiobooks!"
+msgstr ""
+
+msgid "Listen Anywhere"
+msgstr ""
+
+msgid ""
+"Audiobookshelf works almost everywhere — install the app on your favourite "
+"devices:"
+msgstr ""
+"Az Audiobookshelf szinte mindenhol működik — telepítse az alkalmazást "
+"kedvenc eszközeire:"
+
+msgid "Web App"
+msgstr "Webalkalmazás"
+
+msgid "Tips for the best experience"
+msgstr "Tippek a legjobb élményhez"
+
+msgid "Get the best listening experience"
+msgstr ""
+
+msgid ""
+"Audiobookshelf offers great features, but here's how to make sure you get "
+"the best experience:"
+msgstr ""
+"Az Audiobookshelf remek funkciókat kínál, de íme, hogyan biztosíthatja a "
+"legjobb felhasználói élményt:"
+
+msgid "Download for offline listening"
+msgstr "Letöltés offline hallgatáshoz"
+
+msgid "Tap any audiobook → Download to enjoy without internet"
+msgstr ""
+"Érintse meg bármelyik hangoskönyvet → Töltse le, hogy internet nélkül is "
+"élvezhesse"
+
+msgid "Adjust playback speed"
+msgstr "Lejátszási sebesség beállítása"
+
+msgid "Player controls → set speed from 0.5x to 3x"
+msgstr "Lejátszási beállítások → sebesség beállítása 0,5x és 3x között"
+
+msgid "Enable sleep timer"
+msgstr "Alvásidőzítő bekapcsolása"
+
+msgid "Perfect for bedtime listening — auto-stops playback"
+msgstr ""
+"Tökéletes lefekvés előtti hallgatáshoz — a lejátszás automatikusan leáll"
+
+msgid "Happy listening!"
+msgstr "Kellemes hallgatást!"
+
+msgid "Go to Audiobookshelf"
+msgstr "Ugrás az Audiobookshelf-hez"
+
+msgid "What is Emby?"
+msgstr "Mi az Emby?"
+
+msgid "Welcome to Our Emby Server"
+msgstr ""
+
+msgid "Great news — you now have access to our **media library** through Emby!"
+msgstr ""
+
+msgid ""
+"Emby is a powerful media server that lets people share their film and TV "
+"libraries with friends and family. If you're here, it means you've been "
+"invited to join ours — welcome!"
+msgstr ""
+"Az Emby egy nagyteljesítményű médiaszerver, amely lehetővé teszi a "
+"felhasználók számára, hogy film- és tévéműsor-gyűjteményüket megosszák "
+"barátaikkal és családtagjaikkal. Ha ide érkezett, az azt jelenti, hogy "
+"meghívták Önt a mi közösségünkbe — üdvözöljük!"
+
+msgid "Access to our constantly updated list of movies and shows"
+msgstr "Hozzáférés a folyamatosan frissülő film- és sorozatlistánkhoz"
+
+msgid "Watch on-demand or download for offline viewing"
+msgstr "Nézze igény szerint, vagy töltse le offline megtekintéshez"
+
+msgid "Personalised watchlists & recommendations"
+msgstr "Személyre szabott figyelőlisták és ajánlások"
+
+msgid "Download Emby Clients"
+msgstr "Emby kliens letöltése"
+
+msgid "Emby has many clients from which you can view our media!"
+msgstr ""
+"Az Emby-nek számos kliense van, amelyek segítségével megtekintheted a "
+"médiáinkat!"
+
+msgid "Watch Anywhere"
+msgstr "Nézze bárhol"
+
+msgid ""
+"Emby works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+"Az Emby szinte mindenhol működik — telepítse az alkalmazást a kedvenc "
+"eszközeire:"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "iOS & Android phones/tablets"
+msgstr "iOS és Android okostelefonok/táblagépek"
+
+msgid "Desktop"
+msgstr "Asztali számítógép"
+
+msgid "Windows, macOS, Linux"
+msgstr "Windows, macOS, Linux"
+
+msgid "Smart TVs & Streaming Devices"
+msgstr "Okostévék és streaming-eszközök"
+
+msgid "Apple TV, Fire TV, Roku, Chromecast, Android TV"
+msgstr "Apple TV, Fire TV, Roku, Chromecast, Android TV"
+
+msgid "Consoles"
+msgstr "Konzolok"
+
+msgid "PlayStation & Xbox"
+msgstr "PlayStation & Xbox"
+
+msgid "Watch instantly in your browser"
+msgstr "Azonnali megtekintés a böngészőben"
+
+msgid "⬇️ Download Emby Clients"
+msgstr "⬇️ Emby kliensek letöltése"
+
+msgid "Get the best quality"
+msgstr "Szerezze be a legjobb minőséget"
+
+msgid ""
+"Emby offers great quality, but here's how to make sure you get the best "
+"experience:"
+msgstr ""
+"Az Emby kiváló minőséget nyújt, de íme, hogyan biztosíthatja a legjobb "
+"felhasználói élményt:"
+
+msgid "Force original quality"
+msgstr "Eredeti minőség kényszerítése"
+
+msgid "Settings → Playback → set"
+msgstr "Beállítások → Lejátszás → beállítás"
+
+msgid "to"
+msgstr ""
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Enable hardware decoding"
+msgstr "Hardveres dekódolás engedélyezése"
+
+msgid "Settings → Playback → enable for smoother 4K"
+msgstr "Beállítások → Lejátszás → engedélyezés a simább 4K-lejátszáshoz"
+
+msgid "Use a wired connection"
+msgstr "Használjon vezetékes kapcsolatot"
+
+msgid "if you're on a smart-TV for stutter-free 4K."
+msgstr "ha okostévén nézi, akkor akadozásmentes 4K-minőséget élvezhet."
+
+msgid "Happy viewing!"
+msgstr "Jó műsort!"
+
+msgid "Go to Emby"
+msgstr "Ugrás az Emby-re"
+
+msgid "What is Jellyfin?"
+msgstr "Mi a Jellyfin?"
+
+msgid "Welcome to Our Jellyfin Server"
+msgstr "Üdvözöljük a Jellyfin szerverünkön!"
+
+msgid ""
+"Great news — you now have access to our **media library** through Jellyfin!"
+msgstr ""
+"Nagyszerű hír — mostantól a Jellyfin segítségével hozzáférhet a "
+"**médiakönyvtárunkhoz**!"
+
+msgid ""
+"Jellyfin is a free, open-source media server that lets people share their "
+"film and TV libraries with friends and family. If you're here, it means "
+"you've been invited to join ours — welcome!"
+msgstr ""
+"A Jellyfin egy ingyenes, nyílt forráskódú médiaszerver, amely lehetővé teszi "
+"a felhasználók számára, hogy film- és tévéműsor-gyűjteményüket megosszák "
+"barátaikkal és családtagjaikkal. Ha ide érkezett, az azt jelenti, hogy "
+"meghívták Önt a mi közösségünkbe – üdvözöljük!"
+
+msgid "Download Jellyfin Clients"
+msgstr "Jellyfin kliensek letöltése"
+
+msgid "Jellyfin has many clients from which you can view our media!"
+msgstr ""
+"A Jellyfinnek számos kliense van, amelyeken keresztül nézheti a tartalmunkat!"
+
+msgid ""
+"Jellyfin works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+"A Jellyfin szinte mindenhol működik — telepítse az alkalmazást kedvenc "
+"eszközeire:"
+
+msgid "⬇️ Download Jellyfin Clients"
+msgstr "⬇️ Jellyfin kliens letöltése"
+
+msgid ""
+"Jellyfin offers great quality, but here's how to make sure you get the best "
+"experience:"
+msgstr ""
+"A Jellyfin kiváló minőséget nyújt, de íme néhány tipp, hogyan biztosíthatja "
+"a legjobb felhasználói élményt:"
+
+msgid "Go to Jellyfin"
+msgstr "Ugrás a Jellyfinre"
+
+msgid "Welcome to your digital library"
+msgstr "Üdvözöljük a digitális könyvtárában!"
+
+msgid "Great news! You now have access to our comic and manga collection."
+msgstr ""
+"Nagyszerű hír! Mostantól hozzáférhet a képregény- és manga-gyűjteményünkhöz."
+
+msgid ""
+"Kavita lets people share their digital libraries with friends. Read comics, "
+"manga, and books directly in your browser or mobile app."
+msgstr ""
+"A Kavita lehetővé teszi, hogy az emberek megosszák digitális könyvtáraikat "
+"barátaikkal. Olvasson képregényeket, mangákat és könyveket közvetlenül a "
+"böngészőjében vagy a mobilalkalmazásában."
+
+msgid "How do I read stuff?"
+msgstr "Hogyan olvassak el valamit?"
+
+msgid ""
+"Open Kavita in your browser, sign in with your new account, and start "
+"reading. You can also use mobile apps for a better experience."
+msgstr ""
+"Nyissa meg a Kavita alkalmazást a böngészőjében, jelentkezzen be az új "
+"fiókjával, és máris kezdheti az olvasást. A még kényelmesebb használat "
+"érdekében mobilalkalmazásokat is használhat."
+
+msgid "Open Kavita"
+msgstr "Kavita megnyitása"
+
+msgid "Want to read on your phone?"
+msgstr "Telefonján szeretne olvasni?"
+
+msgid "Download a comic reader app for the best mobile experience."
+msgstr ""
+"Töltse le a képregény-olvasó alkalmazást a legjobb mobilélmény érdekében."
+
+msgid "Android"
+msgstr "Android"
+
+msgid "Popular manga reader with Kavita support"
+msgstr "Népszerű manga-olvasó, Kavita-támogatással"
+
+msgid "Great for comics and books"
+msgstr "Kiválóan alkalmas képregényekhez és könyvekhez"
+
+msgid "iOS"
+msgstr "iOS"
+
+msgid "Premium comic reader with Kavita integration"
+msgstr "Prémium képregény-olvasó Kavita-integrációval"
+
+msgid "Full-featured comic reader"
+msgstr "Teljes funkcionalitású képregény-olvasó"
+
+msgid "Connect your app"
+msgstr "Csatlakoztassa az alkalmazását"
+
+msgid "Use this OPDS URL in your reader app:"
+msgstr "Használja ezt az OPDS-URL-t az olvasóalkalmazásában:"
+
+msgid "Login with your Kavita username and password."
+msgstr "Jelentkezzen be a Kavita felhasználónevével és jelszavával."
+
+msgid "Your library includes"
+msgstr "A könyvtára a következőket tartalmazza:"
+
+msgid ""
+"Browse collections of comics, manga, light novels, and digital books. "
+"Everything is organized by series and automatically tracks your reading "
+"progress."
+msgstr ""
+"Böngésszen a képregények, mangák, könnyű regények és digitális könyvek "
+"gyűjteményei között. Minden sorozat szerint rendezett, és az alkalmazás "
+"automatikusan nyomon követi az olvasási előrehaladását."
+
+msgid "Cool features"
+msgstr "Remek funkciók"
+
+msgid "Pick up exactly where you left off"
+msgstr "Folytassa pont ott, ahol abbahagyta"
+
+msgid "Create custom reading lists"
+msgstr "Saját olvasási listák létrehozása"
+
+msgid "Find content by title, author, or genre"
+msgstr "Tartalom keresése cím, szerző vagy műfaj szerint"
+
+msgid "Easy on the eyes for night reading"
+msgstr "Kényelmes az éjszakai olvasáshoz"
+
+msgid "Get the best reading experience"
+msgstr "Élvezze a legjobb olvasási élményt"
+
+msgid "Kavita has some handy settings to make reading more comfortable:"
+msgstr ""
+"A Kavita néhány praktikus beállítással rendelkezik, amelyek kényelmesebbé "
+"teszik az olvasást:"
+
+msgid "Set reading direction"
+msgstr "Olvasási irány beállítása"
+
+msgid "Settings → Reader → set manga to right-to-left"
+msgstr "Beállítások → Olvasó → a manga irányának beállítása jobbról balra"
+
+msgid "Enable dark mode"
+msgstr "Sötét mód engedélyezése"
+
+msgid "Perfect for night reading"
+msgstr "Tökéletes éjszakai olvasáshoz"
+
+msgid "Use keyboard shortcuts"
+msgstr "Billentyűparancsok használata"
+
+msgid "Space for next page, arrows to navigate"
+msgstr ""
+
+msgid "What is Komga?"
+msgstr "Mi a Komga?"
+
+msgid "Welcome to Our Komga Server"
+msgstr "Üdvözöljük a Komga szerverünkön!"
+
+msgid ""
+"Great news — you now have access to our **digital comic and manga library** "
+"through Komga!"
+msgstr ""
+"Nagyszerű hír — mostantól a Komga segítségével hozzáférhet a **digitális "
+"képregény- és manga-könyvtárunkhoz**!"
+
+msgid ""
+"Komga is a free, open-source media server designed specifically for comics, "
+"manga, and digital books. If you're here, it means you've been invited to "
+"join our library — welcome!"
+msgstr ""
+"A Komga egy ingyenes, nyílt forráskódú médiaszerver, amelyet kifejezetten "
+"képregények, mangák és digitális könyvek tárolására fejlesztettek ki. Ha ide "
+"látogatott, az azt jelenti, hogy meghívták a könyvtárunkba — üdvözöljük!"
+
+msgid "Access to our constantly updated collection of comics and manga"
+msgstr ""
+"Hozzáférés a folyamatosan frissülő képregény- és manga-gyűjteményünkhöz"
+
+msgid "Read online directly in your browser"
+msgstr "Olvassa el közvetlenül a böngészőjében"
+
+msgid "Download for offline reading on your favorite devices"
+msgstr ""
+
+msgid "Track your reading progress automatically"
+msgstr "Kövesse nyomon olvasási előrehaladását automatikusan"
+
+msgid "Support for multiple formats (CBZ, CBR, PDF, EPUB)"
+msgstr "Többféle formátum támogatása (CBZ, CBR, PDF, EPUB)"
+
+msgid "Download Komga Clients"
+msgstr "Komga kliensek letöltése"
+
+msgid ""
+"Komga has many compatible readers from which you can enjoy your comics and "
+"manga!"
+msgstr ""
+"A Komga számos kompatibilis olvasóeszközt kínál, amelyekkel élvezheti "
+"képregényeit és mangáit!"
+
+msgid "Read Anywhere"
+msgstr "Olvasson bárhol"
+
+msgid ""
+"Komga works with many popular comic readers — install apps on your favorite "
+"devices:"
+msgstr ""
+"A Komga számos népszerű képregény-olvasóval kompatibilis - telepítse az "
+"alkalmazásokat kedvenc eszközeire:"
+
+msgid "iOS (Panels, Chunky) & Android (Mihon/Tachiyomi, Komga Client)"
+msgstr "iOS (Panels, Chunky) & Android (Mihon/Tachiyomi, Komga Client)"
+
+msgid "Windows (CDisplayEx, YACReader), macOS & Linux (YACReader)"
+msgstr "Windows (CDisplayEx, YACReader), macOS & Linux (YACReader)"
+
+msgid "Tablets"
+msgstr "Tabletek"
+
+msgid "iPad & Android tablets with comic reader apps"
+msgstr "iPad és Android táblagépek képregény-olvasó alkalmazásokkal"
+
+msgid "Read instantly in your browser at"
+msgstr "Olvassa el azonnal a böngészőjében itt:"
+
+msgid "E-Readers"
+msgstr ""
+
+msgid "KOReader and other OPDS-compatible readers"
+msgstr "KOReader és más OPDS-kompatibilis olvasók"
+
+msgid "📚 View Compatible Readers"
+msgstr "📚 Kompatibilis olvasók megtekintése"
+
+msgid "Library Features"
+msgstr "Könyvtári funkciók"
+
+msgid "Komga Features"
+msgstr "Komga funkciók"
+
+msgid "Discover all the features available to enhance your reading experience!"
+msgstr ""
+"Fedezze fel az összes olyan funkciót, amelyekkel még kellemesebbé teheti az "
+"olvasási élményét!"
+
+msgid "Reading Experience"
+msgstr ""
+
+msgid "Webtoon Mode"
+msgstr "Webtoon mód"
+
+msgid "Perfect for manga and webtoons with continuous scrolling"
+msgstr ""
+"Tökéletes választás a folyamatos görgetéssel olvasható mangákhoz és "
+"webtoonokhoz"
+
+msgid "Page-by-Page"
+msgstr "Oldalról oldalra"
+
+msgid "Traditional comic book reading experience"
+msgstr "Hagyományos képregény-olvasási élmény"
+
+msgid "Zoom & Pan"
+msgstr ""
+
+msgid "Get detailed views of artwork"
+msgstr ""
+
+msgid "Auto Bookmarks"
+msgstr ""
+
+msgid "Your progress is saved automatically"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Series Collections"
+msgstr ""
+
+msgid "Browse comics organized by series"
+msgstr ""
+
+msgid "Custom Collections"
+msgstr "Egyéni gyűjtemények"
+
+msgid "Curated collections by themes and genres"
+msgstr ""
+
+msgid "Smart Tags"
+msgstr ""
+
+msgid "Filter by genres, authors, publishers, and more"
+msgstr "Szűrés műfajra, szerzőre, kiadóra és egyebekre"
+
+msgid "Advanced Search"
+msgstr "Bővített keresés"
+
+msgid "Find specific titles instantly"
+msgstr "Azonnali keresés konkrét címekre"
+
+msgid "Personal Features"
+msgstr ""
+
+msgid "Reading Progress"
+msgstr "Olvasási előrehaladás"
+
+msgid "Track which issues you've completed"
+msgstr "Kövesse nyomon, mely feladatokat fejezett be"
+
+msgid "Continue Reading"
+msgstr "Olvasás folytatása"
+
+msgid "Reading Lists"
+msgstr ""
+
+msgid "Create and manage custom reading lists"
+msgstr ""
+
+msgid "On Deck"
+msgstr ""
+
+msgid "See your next suggested reads"
+msgstr "Tekintse meg a következő ajánlott olvasmányokat"
+
+msgid ""
+"Komga offers a great reading experience, but here's how to make it even "
+"better:"
+msgstr "A Komga remek olvasási élményt nyújt, de íme, hogyan teheti még jobbá:"
+
+msgid "Choose the right reader mode"
+msgstr "Válassza ki a megfelelő olvasási módot"
+
+msgid "Use webtoon mode for manga, page-by-page for traditional comics"
+msgstr ""
+"Mangákhoz használja a webtoon módot, a hagyományos képregényekhez pedig az "
+"oldalankénti módot"
+
+msgid "Adjust reading direction"
+msgstr "Olvasási irány beállítása"
+
+msgid "Settings → Reader → set right-to-left for manga"
+msgstr ""
+"Beállítások → Olvasó → a manga esetében a jobbról balra irány beállítása"
+
+msgid "Easier on your eyes during night reading sessions"
+msgstr "Kíméli a szemet az éjszakai olvasás során"
+
+msgid "Use full-screen mode"
+msgstr "Teljesképernyős mód használata"
+
+msgid "Press F11 in browser for distraction-free reading"
+msgstr ""
+"A zavaró tényezőktől mentes olvasáshoz nyomja meg az F11 billentyűt a "
+"böngészőben"
+
+msgid "Download for offline"
+msgstr "Letöltés offline használatra"
+
+msgid "Download comics to mobile apps for reading without internet"
+msgstr ""
+"Töltse le a képregényeket mobilalkalmazásokba, hogy internet nélkül is "
+"olvassa azokat"
+
+msgid "Happy reading!"
+msgstr "Kellemes olvasást!"
+
+msgid "Go to Komga"
+msgstr "Ugrás a Komgára"
+
+msgid "What is Plex?"
+msgstr "Mi az a Plex?"
+
+msgid "Welcome to Our Plex Server"
+msgstr "Üdvözöljük a Plex szerverünkön!"
+
+msgid "Great news — you now have access to our **media library** through Plex!"
+msgstr ""
+"Nagyszerű hír — mostantól a Plexen keresztül is hozzáférhet a "
+"**médiakönyvtárunkhoz**!"
+
+msgid ""
+"Plex lets people share their film and TV libraries with friends and family. "
+"If you're here, it means you've been invited to join ours — welcome!"
+msgstr ""
+"A Plex segítségével az emberek megoszthatják film- és tévéműsor-"
+"gyűjteményüket barátaikkal és családtagjaikkal. Ha ide látogatott, az azt "
+"jelenti, hogy meghívták a mi gyűjteményünkbe – üdvözlünk!"
+
+msgid "Download Plex Clients"
+msgstr "Plex kliensek letöltése"
+
+msgid "Plex has many clients from which you can view our media!"
+msgstr ""
+"A Plexnek számos kliensalkalmazása van, amelyek segítségével nézheti a "
+"tartalmainkat!"
+
+msgid ""
+"Plex works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+"A Plex szinte mindenhol működik — telepítse az alkalmazást kedvenc "
+"eszközeire:"
+
+msgid "Apple TV, Fire TV, Roku, Chromecast"
+msgstr "Apple TV, Fire TV, Roku, Chromecast"
+
+msgid "⬇️ Download Plex Clients"
+msgstr "⬇️ Plex kliens letöltése"
+
+msgid ""
+"Plex sometimes defaults to low quality or shows its own adverts first. "
+"Here's how to fix that:"
+msgstr ""
+"A Plex néha alapértelmezésként alacsony minőséget állít be, vagy először a "
+"saját hirdetéseit jeleníti meg. Így lehet ezt kiküszöbölni:"
+
+msgid "Disable trailers & extras"
+msgstr "Trailerek és extrák letiltása"
+
+msgid "Settings → Experience → untick"
+msgstr "Beállítások → Felhasználói élmény → jelölés eltávolítása"
+
+msgid "Show cinematic trailers"
+msgstr "Filmelőzetesek megtekintése"
+
+msgid "Original"
+msgstr "Eredeti"
+
+msgid "Go to Plex"
+msgstr "Ugrás a Plexre"
+
+msgid "Welcome to RomM"
+msgstr "Üdvözöljük a RomM-nél!"
+
+msgid "Great news! You now have access to our game collection."
+msgstr "Nagyszerű hír! Mostantól hozzáférhet a játékgyűjteményünkhöz."
+
+msgid "Open RomM"
+msgstr "RomM megnyitása"
+
+#~ msgid "No pending 2FA authentication"
+#~ msgstr "Nincs függőben lévő 2FA hitelesítés"
+
+#~ msgid "Show Information"
+#~ msgstr "Információk megjelenítése"
+
+#~ msgid "Invalid API token or insufficient permissions."
+#~ msgstr "Érvénytelen API kulcs, vagy nem megfelelő jogosultságok."
+
+#~ msgid "API token lacks required permissions."
+#~ msgstr "Az API kulcsnak nem megfelelőek a jogosultságai."
+
+#~ msgid "No one is watching"
+#~ msgstr "Senki nem néz éppen semmit"
+
+#~ msgid "Edit expiry"
+#~ msgstr "Szerkesztés lejárat"
+
+#~ msgid "Server-specific Expiry Management"
+#~ msgstr "Szerver specifikus lejárat beállítása"
+
+#~ msgid ""
+#~ "This user exists on multiple servers. You can set different expiry dates "
+#~ "for each server."
 #~ msgstr ""
+#~ "Ez a felhasználó több szerveren létezik. Különböző lejárati dátumot tudsz "
+#~ "beállítani neki minden szerveren."
+
+#~ msgid "Expiry date (leave blank for never)"
+#~ msgstr "Lejárati idő (hagyd üresen, ha nincs)"
+
+#~ msgid "Invitation Details"
+#~ msgstr "Meghívás részletek"
+
+#~ msgid "Code"
+#~ msgstr "Kód"
+
+#~ msgid "Invitation expires"
+#~ msgstr "Meghívás lejár"
 
 #~ msgid "Passwords do not match."
 #~ msgstr "A jelszók nem egyeznek."
@@ -3372,16 +3350,13 @@ msgstr ""
 #~ msgid "It is likely that your token does not work."
 #~ msgstr "Valószínű, hogy nem működik a tokened."
 
-#~ msgid "Unable to connect to your Plex server. See Logs for more information."
+#~ msgid ""
+#~ "Unable to connect to your Plex server. See Logs for more information."
 #~ msgstr ""
-#~ "Nincs kapcsolat a Plex szervereddel. "
-#~ "További információ a naplófájlokban."
+#~ "Nincs kapcsolat a Plex szervereddel. További információ a naplófájlokban."
 
 #~ msgid "Unable to connect to your Jellyfin server."
 #~ msgstr "Nincs kapcsolat a Jellyfin szervereddel."
-
-#~ msgid "Confirm password"
-#~ msgstr "Jelszó megerősítése"
 
 #~ msgid ""
 #~ "Server Display\n"
@@ -3389,12 +3364,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Szerver megjelenjtési\n"
 #~ "                 neve"
-
-#~ msgid "Server"
-#~ msgstr "Szerver"
-
-#~ msgid "Server URL"
-#~ msgstr "Szerver URL"
 
 #~ msgid ""
 #~ "Server\n"
@@ -3416,201 +3385,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Kérés\n"
 #~ "                példány (Ombi, Overseerr...)"
-
-#~ msgid "Ombi API Key (Only used for user import currently.)"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Discord\n"
-#~ "                Server ID"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Custom\n"
-#~ "                HTML"
-#~ msgstr ""
-
-#~ msgid "Attention!"
-#~ msgstr ""
-
-#~ msgid "Update available. Click here."
-#~ msgstr ""
-
-#~ msgid "Automatic Media Requests"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "We are excited to offer you a "
-#~ "wide selection of media to choose "
-#~ "from. If you're having trouble finding"
-#~ "\n"
-#~ "    something you like, don't worry! "
-#~ "We have a user-friendly request "
-#~ "system that can automatically search for"
-#~ " the\n"
-#~ "    media you're looking for. "
-#~ msgstr ""
-
-#~ msgid "Request any available Movie or TV Show"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Requested media will be automatically "
-#~ "downloaded and added to the library "
-#~ "(if available)"
-#~ msgstr ""
-
-#~ msgid "If enabled, receive notifications"
-#~ msgstr ""
-
-#~ msgid "Check it Out"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Join & Download Jellyfin\n"
-#~ "            for this device"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Great news! You now have access to"
-#~ " our server's media collection. Let's "
-#~ "make sure you know how to use\n"
-#~ ""
-#~ "        it with Jellyfin."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Planning on watching Movies on this "
-#~ "device? Download Jellyfin for this "
-#~ "device."
-#~ msgstr ""
-
-#~ msgid "Download"
-#~ msgstr ""
-
-#~ msgid "Eh, So, What is Jellyfin exactly?"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Jellyfin is a platform that lets "
-#~ "you stream all your favorite movies, "
-#~ "TV shows, and music in one place."
-#~ "\n"
-#~ "        It's like having your own "
-#~ "personal movie theater right at your "
-#~ "fingertips! Think of it as a "
-#~ "digital library of\n"
-#~ "        your favorite content that you"
-#~ " can access from anywhere, on any "
-#~ "device - your phone, tablet, laptop, "
-#~ "smart TV,\n"
-#~ "        you name it."
-#~ msgstr ""
-
-#~ msgid "Right, so how do I watch stuff?"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "It couldn't be simpler! Jellyfin is "
-#~ "available on a wide variety of "
-#~ "devices including laptops, tablets,\n"
-#~ "        smartphones, and TVs. All you"
-#~ " need to do is download the "
-#~ "Jellyfin app on your device, sign "
-#~ "in with your account,\n"
-#~ "        and\n"
-#~ "        you're ready to start streaming your media. It's that easy!"
-#~ msgstr ""
-
-#~ msgid "Open Jellyfin"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Join & Download Plex\n"
-#~ "            for this device"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Great news! You now have access to"
-#~ " our server's media collection. Let's "
-#~ "make sure you know how to use\n"
-#~ ""
-#~ "        it with Plex."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Planning on watching Movies on this "
-#~ "device? Download Plex for this device."
-#~ msgstr ""
-
-#~ msgid "Eh, So, What is Plex exactly?"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Great question! Plex is a software "
-#~ "that allows individuals to share their"
-#~ " media collections with others. If\n"
-#~ "    you've received this invitation, it"
-#~ " means someone wants to share their"
-#~ " library with you. With Plex, you'll"
-#~ " have\n"
-#~ "    access to all of the movies,"
-#~ " TV shows, music, and photos that "
-#~ "are stored on their server. Enjoy!"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "It couldn't be simpler! Plex is "
-#~ "available on a wide variety of "
-#~ "devices including laptops, tablets,\n"
-#~ "    smartphones, and TVs. All you "
-#~ "need to do is download the Plex"
-#~ " app on your device, sign in "
-#~ "with your account, and\n"
-#~ "    you're ready to start streaming your media. It's that easy!"
-#~ msgstr ""
-
-#~ msgid "How can I make sure to have the best experience?"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "Because Plex is a free service, "
-#~ "they promote their own content before"
-#~ " the awesome content your friend is"
-#~ " now\n"
-#~ "    sharing with you - they also,"
-#~ " by default, play content at a "
-#~ "lower quality. "
-#~ msgstr ""
-
-#~ msgid "No need to worry though, this can be easily resolved"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "We highly\n"
-#~ "      recommend you to go through those steps first!"
-#~ msgstr ""
-
-#~ msgid "Configure Plex in your browser"
-#~ msgstr ""
-
-#~ msgid "Configure Plex's app on your computer, mobile device or TV"
-#~ msgstr ""
-
-#~ msgid "Open Plex"
-#~ msgstr ""
-
-#~ msgid "User Configuration"
-#~ msgstr ""
-
-#~ msgid "User Policy"
-#~ msgstr ""
-
-#~ msgid "Name"
-#~ msgstr ""
-
-#~ msgid "Actions"
-#~ msgstr ""
 
 #~ msgid "Home"
 #~ msgstr "Kezdőlap"
@@ -3683,54 +3457,11 @@ msgstr ""
 #~ msgid "libs"
 #~ msgstr "Könyvtárak"
 
-#~ msgid "Downloads disabled"
-#~ msgstr ""
-
-#~ msgid "Live TV disabled"
-#~ msgstr ""
-
-#~ msgid "This wizard bundle has no steps configured."
-#~ msgstr ""
-
 #~ msgid "Pre-Invite"
 #~ msgstr "Előző"
 
 #~ msgid "Post-Invite"
 #~ msgstr "Meghívó kód"
 
-#~ msgid "Add step"
-#~ msgstr ""
-
-#~ msgid "Edit expiry"
-#~ msgstr "Szerkesztés lejárat"
-
-#~ msgid "Server-specific Expiry Management"
-#~ msgstr "Szerver specifikus lejárat beállítása"
-
-#~ msgid ""
-#~ "This user exists on multiple servers."
-#~ " You can set different expiry dates"
-#~ " for each server."
-#~ msgstr ""
-#~ "Ez a felhasználó több szerveren létezik."
-#~ " Különböző lejárati dátumot tudsz "
-#~ "beállítani neki minden szerveren."
-
-#~ msgid "Expiry date (leave blank for never)"
-#~ msgstr "Lejárati idő (hagyd üresen, ha nincs)"
-
-#~ msgid "Invitation Details"
-#~ msgstr "Meghívás részletek"
-
-#~ msgid "Code"
-#~ msgstr "Kód"
-
-#~ msgid "Invitation expires"
-#~ msgstr "Meghívás lejár"
-
-#~ msgid "Username must be 3 to 15 characters."
-#~ msgstr ""
-
 #~ msgid "Partial"
 #~ msgstr "(opcionális)"
-

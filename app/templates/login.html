@@ -20,7 +20,8 @@
             <p class="text-sm text-gray-500 dark:text-gray-400">
               {{ _("This is the administrator login page.") }}
               {% if media_server_url %}
-                <a href="{{ media_server_url }}" class="text-primary hover:underline">{{ _("Go to your media server instead") }}</a>
+                <a href="{{ media_server_url }}"
+                   class="text-primary hover:underline">{{ _("Go to your media server instead") }}</a>
               {% endif %}
             </p>
           {% endif %}
@@ -52,7 +53,8 @@
             <form class="space-y-4 md:space-y-6"
                   action="{{ url_for('auth.login') }}"
                   method="post"
-                  x-data="{ authMethod: '{{ selected_auth_method|default("local") }}' }">
+                  x-data="{ authMethod: '{{ selected_auth_method|default('local') }}' }">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               {% if ldap_enabled %}
                 <div>
                   <label for="auth_method"
@@ -110,6 +112,23 @@
                 {{ _("Sign in") }}
               </button>
             </form>
+          {% endif %}
+          {% if not show_2fa and oidc_enabled %}
+            <div class="relative my-2">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">{{ _("Or") }}</span>
+              </div>
+            </div>
+            <a href="{{ url_for('auth.oidc_login') }}"
+               class="w-full flex items-center justify-center px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+              </svg>
+              {{ _("Sign in with {}").format(oidc_provider_name or _("SSO")) }}
+            </a>
           {% endif %}
           {% if show_2fa or has_passkeys %}
             <div class="mt-4">
@@ -177,7 +196,7 @@
             // Handle back to login button
             if (backToLoginBtn) {
                 backToLoginBtn.addEventListener('click', function() {
-                    window.location.href = '/login';
+                    window.location.href = {{ url_for('auth.login') | tojson }};
                 });
             }
 
@@ -190,7 +209,7 @@
             `;
 
                     // Begin authentication (usernameless)
-                    const beginResponse = await fetch('/webauthn/authenticate/begin', {
+                    const beginResponse = await fetch({{ url_for('webauthn.authenticate_begin') | tojson }}, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
@@ -224,7 +243,7 @@
                     const credentialId = uint8ArrayToBase64url(new Uint8Array(credential.rawId));
 
                     // Complete authentication
-                    const completeResponse = await fetch('/webauthn/authenticate/complete', {
+                    const completeResponse = await fetch({{ url_for('webauthn.authenticate_complete') | tojson }}, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
@@ -257,7 +276,7 @@
                                     }
                                 });
                                 if (completeLoginResponse.ok) {
-                                    window.location.href = '/';
+                                    window.location.href = {{ url_for('public.root') | tojson }};
                                 } else {
                                     throw new Error('{{ _("Failed to complete 2FA login") }}');
                                 }

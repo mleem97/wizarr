@@ -11,17 +11,83 @@
 from __future__ import annotations
 
 import logging
+import os
+import re
+import threading
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from http.cookiejar import DefaultCookiePolicy
 from typing import TYPE_CHECKING
 
 import requests
 
 from app.extensions import db
 from app.models import MediaServer, Settings, User
+from app.services import outbound
+from app.services.email import send_user_lifecycle_email
 from app.services.notifications import notify
 
 if TYPE_CHECKING:
+    from collections.abc import Collection
+
     from app.services.media.user_details import MediaUserDetails
+
+# ---------------------------------------------------------------------------
+# Shared HTTP session
+# ---------------------------------------------------------------------------
+
+# Timeout as (connect, read) seconds. The short connect timeout makes an
+# offline host fail fast. The long read timeout keeps slow calls (for example
+# a large user list) working.
+DEFAULT_TIMEOUT: tuple[float, float] = (5, 60)
+
+# Number of hosts that keep a pool, and number of kept connections per host.
+_POOL_HOSTS = 32
+_POOL_CONNECTIONS_PER_HOST = 16
+
+_http_session: requests.Session | None = None
+_http_session_pid: int | None = None
+_http_session_lock = threading.Lock()
+
+
+def get_http_session() -> requests.Session:
+    """Return the process-wide pooled ``requests.Session`` for outbound calls.
+
+    We use one module Session with a mounted HTTPAdapter, not one Session per
+    thread. The now-playing, health and library-scan calls run in short-lived
+    worker threads, so a per-thread Session would open new connections on each
+    call. The urllib3 pool in the adapter is thread-safe, so all threads can
+    share it.
+
+    The Session refuses all cookies. Before, each call used a new Session, so
+    no cookie went from one call to the next. This keeps that behavior and
+    prevents cookies from one server going to another.
+
+    The Session applies the checks of ``outbound.guarded_session``: it does
+    not connect to link-local or cloud metadata addresses, and it does not
+    follow a redirect to another host or port.
+
+    The Session is made again after a fork, so that a gunicorn worker never
+    uses sockets that its parent process opened.
+    """
+    global _http_session, _http_session_pid
+
+    pid = os.getpid()
+    session = _http_session
+    if session is not None and _http_session_pid == pid:
+        return session
+
+    with _http_session_lock:
+        if _http_session is None or _http_session_pid != pid:
+            new_session = outbound.guarded_session(
+                pool_connections=_POOL_HOSTS,
+                pool_maxsize=_POOL_CONNECTIONS_PER_HOST,
+            )
+            new_session.cookies.set_policy(DefaultCookiePolicy(allowed_domains=[]))
+            _http_session = new_session
+            _http_session_pid = pid
+        return _http_session
+
 
 # ---------------------------------------------------------------------------
 # Registry helpers
@@ -29,6 +95,9 @@ if TYPE_CHECKING:
 
 # Holds mapping of server_type -> MediaClient subclass
 CLIENTS: dict[str, type[MediaClient]] = {}
+
+# The one e-mail check every client and the join flow use.
+EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
 
 def register_media_client(name: str):
@@ -48,6 +117,55 @@ def register_media_client(name: str):
 
 
 # ---------------------------------------------------------------------------
+# Capabilities
+# ---------------------------------------------------------------------------
+
+# Order the public join form shows its fields in. ``confirm_password`` always
+# travels with ``password``.
+JOIN_FIELD_ORDER = ("username", "email", "password")
+
+
+@dataclass(frozen=True)
+class ClientCapabilities:
+    """What a server type supports, declared on its client.
+
+    Code that needs to know what a type can do asks ``capabilities_for()``
+    instead of keeping its own list of server types, so a new client only has
+    to declare itself here.
+    """
+
+    # Fields an invitee fills in on the public join form. A server that only
+    # needs an address declares ("email",).
+    join_fields: tuple[str, ...] = JOIN_FIELD_ORDER
+    # The server can disable a user without deleting them. Expiry with the
+    # "disable" action deletes instead when this is False.
+    disable: bool = False
+
+
+DEFAULT_CAPABILITIES = ClientCapabilities()
+
+
+def capabilities_for(server_type: str) -> ClientCapabilities:
+    """The capabilities a server type's client declares (defaults if unknown)."""
+    client = CLIENTS.get(server_type)
+    return client.capabilities if client else DEFAULT_CAPABILITIES
+
+
+def join_fields_for(server_types) -> list[str]:
+    """Fields the public join form must collect for an invite to these servers.
+
+    The union of what each server type declares, in form order. No servers at
+    all also gets the full form.
+    """
+    wanted: set[str] = set()
+    for server_type in server_types:
+        wanted.update(capabilities_for(server_type).join_fields)
+    if not wanted:
+        wanted.update(JOIN_FIELD_ORDER)
+    return [field for field in JOIN_FIELD_ORDER if field in wanted]
+
+
+# ---------------------------------------------------------------------------
 # Base class
 # ---------------------------------------------------------------------------
 
@@ -64,8 +182,32 @@ class MediaClient(ABC):
        compatibility – these will be removed in a future release.
     """
 
+    @classmethod
+    def check_connection(cls, url: str, token: str) -> tuple[bool, str]:  # noqa: ARG003
+        """Check that a server of this type answers at ``url`` with ``token``.
+
+        Used when a server is created or edited. Clients override this; the
+        default refuses, so a client without a check can never be saved by
+        accident against a server it cannot talk to.
+        """
+        name = getattr(cls, "_server_type", cls.__name__)
+        return False, f"No connection check is implemented for server type '{name}'"
+
     url: str | None
     token: str | None
+
+    # Timeout for outbound calls, as (connect, read) seconds or one number.
+    # Set it on an instance to use shorter timeouts, for example for health
+    # checks and now-playing polls. A class attribute, so that clients made
+    # with ``__new__`` (as in tests) also have it.
+    timeout: float | tuple[float, float] = DEFAULT_TIMEOUT
+
+    # Number of failed remote calls of this instance. Some ``list_users()``
+    # methods catch a remote error and return the stored users. The user sync
+    # throttle reads this value, so that it does not count such a call as a
+    # successful sync.
+    remote_errors: int = 0
+    capabilities: ClientCapabilities = DEFAULT_CAPABILITIES
 
     # NOTE: keep *url_key* & *token_key* keyword arguments so older subclass
     # calls (e.g. super().__init__(url_key="server_url")) continue to work.
@@ -117,6 +259,30 @@ class MediaClient(ABC):
         self.url = row.url  # type: ignore
         self.token = row.api_key  # type: ignore
 
+    def _skip_prune_on_empty_remote(
+        self, remote_is_empty: bool, known_users: list[User]
+    ) -> bool:
+        """Return True when an empty remote user set must NOT prune local users.
+
+        ``list_users`` runs automatically when the Users page loads. A
+        successful fetch that yields no users is far more likely to be a
+        transient upstream condition or an identity/filter mismatch than the
+        admin genuinely removing everyone, so pruning here would silently delete
+        every local user (and cascade to their activity sessions) with no
+        confirmation. When this returns True the caller should return its
+        existing users unchanged; explicit deletion from the UI is unaffected.
+        """
+        if remote_is_empty and known_users:
+            logging.warning(
+                "%s returned no users for server_id=%s but %d are known locally; "
+                "skipping prune to avoid deleting them.",
+                type(self).__name__,
+                getattr(self, "server_id", None),
+                len(known_users),
+            )
+            return True
+        return False
+
     def generate_image_proxy_url(self, image_url: str) -> str:
         """
         Generate a secure proxy URL for an image.
@@ -129,13 +295,15 @@ class MediaClient(ABC):
         """
         from urllib.parse import quote_plus
 
+        from flask import url_for
+
         from app.services.image_proxy import ImageProxyService
 
         # Generate opaque token for this URL
         token = ImageProxyService.generate_token(image_url, server_id=self.server_id)
 
-        # Return proxy URL with token
-        return f"/image-proxy?token={quote_plus(token)}"
+        # Return proxy URL with token (respects APPLICATION_ROOT)
+        return url_for("public.image_proxy", token=quote_plus(token), _external=False)
 
     def _create_user_with_identity_linking(self, user_kwargs: dict) -> User:
         """Create a User record with intelligent identity linking based on invitation type.
@@ -161,7 +329,6 @@ class MediaClient(ABC):
         # Check if this is part of a multi-server invitation
         if code:
             from app.models import Invitation
-            from app.services.media.service import EMAIL_RE
 
             invitation = Invitation.query.filter_by(code=code).first()
 
@@ -191,6 +358,18 @@ class MediaClient(ABC):
     @abstractmethod
     def libraries(self):
         raise NotImplementedError
+
+    def libraries_scan_authoritative(self, scan_result) -> bool:  # noqa: ARG002
+        """Whether `scan_result` (this call's `libraries()` return value) can be
+        trusted to reconcile libraries that are missing from it as removed.
+
+        Default True: most backends are queried directly, so a result either
+        reflects the server's real state or the request raised and never got
+        here. Override this only if a backend's scan source can silently
+        return a partial view of a healthy server without raising - see
+        PlexClient, whose account-level global-id lookup does exactly that.
+        """
+        return True
 
     @abstractmethod
     def create_user(self, *args, **kwargs):
@@ -241,7 +420,9 @@ class MediaClient(ABC):
         Returns:
             bool: True if successful, False otherwise
         """
-        logging.warning(f"{self.__class__.__name__} does not implement password resets")
+        logging.warning(
+            "%s does not implement password resets", self.__class__.__name__
+        )
         return False
 
     def update_user_permissions(
@@ -345,7 +526,9 @@ class MediaClient(ABC):
                 import logging
 
                 logging.warning(
-                    f"Failed to cache metadata for user {user.username}: {e}"
+                    "Failed to cache metadata for user %s: %s",
+                    user.username,
+                    e,
                 )
                 continue
 
@@ -354,11 +537,11 @@ class MediaClient(ABC):
                 db.session.commit()
                 import logging
 
-                logging.info(f"Cached metadata for {cached_count} users")
+                logging.info("Cached metadata for %s users", cached_count)
             except Exception as e:
                 import logging
 
-                logging.error(f"Failed to commit metadata cache: {e}")
+                logging.error("Failed to commit metadata cache: %s", e)
                 db.session.rollback()
 
     def _get_user_identifier_for_details(self, user: User) -> str | int | None:
@@ -400,12 +583,15 @@ class MediaClient(ABC):
         self,
         library_id: str | None = None,  # noqa: ARG002
         limit: int = 10,  # noqa: ARG002
+        library_names: Collection[str] | None = None,  # noqa: ARG002
     ) -> list[dict]:
         """Get recently added items from the media server.
 
         Args:
             library_id: Optional library ID to filter by
             limit: Maximum number of items to return
+            library_names: Optional library names to filter by. Case does
+                not matter. ``None`` uses all libraries.
 
         Returns:
             list: A list of recently added items with standardized keys:
@@ -534,8 +720,26 @@ class MediaClient(ABC):
                     tags="tada",
                     event_type="user_joined",
                 )
-            except Exception as e:
-                logging.warning(f"Failed to send join notification: {e}")
+            except Exception as exc:
+                logging.warning("Failed to send join notification: %s", exc)
+
+            try:
+                user = (
+                    User.query.filter_by(
+                        code=code, server_id=getattr(self, "server_id", None)
+                    )
+                    .order_by(User.id.desc())
+                    .first()
+                )
+                if user:
+                    send_user_lifecycle_email(
+                        user,
+                        event_type="activated",
+                        server_name=user.server.name if user.server else None,
+                        expires_at=user.expires,
+                    )
+            except Exception as exc:
+                logging.warning("Failed to send activation email: %s", exc)
 
         return success, message
 
@@ -634,22 +838,31 @@ class RestApiMixin(MediaClient):
     # ------------------------------------------------------------------
 
     def _request(self, method: str, path: str, **kwargs):
-        """Make HTTP request with consistent error handling and logging."""
+        """Make HTTP request with consistent error handling and logging.
+
+        The call uses the shared pooled session, so it reuses TCP/TLS
+        connections. A ``timeout`` keyword overrides ``self.timeout`` for this
+        call only.
+        """
         if self.url is None:
             raise ValueError("Media server URL is not configured")
 
         url = f"{self.url.rstrip('/')}{path}"
-        headers = {**self._headers(), **kwargs.pop("headers", {})}
+        timeout = kwargs.pop("timeout", None) or self.timeout
 
         logging.info("%s %s", method.upper(), url)
         try:
-            response = requests.request(
-                method, url, headers=headers, timeout=60, **kwargs
+            # Some clients get an auth token in _headers(). Count a failure
+            # there as a remote error too.
+            headers = {**self._headers(), **kwargs.pop("headers", {})}
+            response = get_http_session().request(
+                method, url, headers=headers, timeout=timeout, **kwargs
             )
             logging.info("→ %s", response.status_code)
             response.raise_for_status()
             return response
         except Exception as e:
+            self.remote_errors += 1
             logging.error("Request failed: %s", e)
             raise
 

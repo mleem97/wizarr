@@ -40,8 +40,15 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Build translations (include fuzzy entries so pending translations are bundled)
 RUN uv run --frozen --no-dev pybabel compile --use-fuzzy -d app/translations
 
-# Ensure static directories exist and build static assets
-RUN mkdir -p app/static/js app/static/css && npm --prefix app/static/ run build
+# Ensure static directories exist and build static assets.
+# Then remove node_modules and the build inputs: the runtime image does not
+# need them, and Flask would serve them under /static/ (package-lock.json
+# gives the exact version of each frontend dependency).
+RUN mkdir -p app/static/js app/static/css \
+    && DOCKER_BUILD=true npm --prefix app/static/ run build \
+    && rm -rf app/static/node_modules \
+    && rm -rf app/static/package.json app/static/package-lock.json \
+        app/static/copy-assets.js app/static/watch-tailwind.sh app/static/src
 
 # ─── Stage 3: Runtime ─────────────────────────────────────────────────────
 FROM ghcr.io/astral-sh/uv:python3.13-alpine
@@ -49,6 +56,8 @@ FROM ghcr.io/astral-sh/uv:python3.13-alpine
 # Set default environment variables for user/group IDs
 ENV PUID=1000
 ENV PGID=1000
+ENV HOST=0.0.0.0
+ENV PORT=5690
 
 # Install runtime dependencies only
 RUN apk add --no-cache curl tzdata su-exec
@@ -77,14 +86,14 @@ ENV APP_VERSION=${APP_VERSION}
 # Set Flask environment to production
 ENV FLASK_ENV=production
 
-# Healthcheck: curl to localhost:5690/health
+# Healthcheck: curl to localhost:${PORT:-5690}/health
 # Increased start-period to 60s to account for:
 # - Database migrations
-# - Library scanning
 # - Wizard step imports
-# - Worker initialization (4 workers * ~10s each)
+# - Worker initialization
+# (The library scan runs in the background after startup.)
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-  CMD curl -fs http://localhost:5690/health || exit 1
+  CMD ["sh", "-c", "curl -fs http://localhost:${PORT:-5690}/health || exit 1"]
 
 # Expose port 5690
 EXPOSE 5690
@@ -102,6 +111,5 @@ ENTRYPOINT ["docker-entrypoint.sh"]
 # By default we run Gunicorn under wizarruser
 CMD ["uv", "run", "--frozen", "--no-dev", "gunicorn", \
      "--config", "gunicorn.conf.py", \
-     "--bind", "0.0.0.0:5690", \
      "--umask", "007", \
      "run:app"]

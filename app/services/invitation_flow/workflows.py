@@ -3,10 +3,13 @@ Simple workflow implementations for invitation flows.
 """
 
 import logging
+import re
+import secrets
 from abc import ABC, abstractmethod
 from typing import Any
 
 from flask import session, url_for
+from flask_babel import gettext as _
 
 from app.models import Invitation, MediaServer
 from app.services.media.service import get_client_for_media_server
@@ -61,6 +64,98 @@ def _get_server_colors(server_type: str | None) -> dict[str, str]:
     )
 
 
+def _join_fields(servers: list[MediaServer] | None) -> list[str]:
+    from app.services.media.client_base import JOIN_FIELD_ORDER, join_fields_for
+
+    if servers is None:
+        return list(JOIN_FIELD_ORDER)
+    return join_fields_for(server.server_type for server in servers)
+
+
+def _trim_join_form(form, join_fields: list[str]):
+    """Drop the fields these servers don't ask for, so they're neither shown
+    nor validated."""
+    for field in ("username", "email", "password"):
+        if field not in join_fields and field in form:
+            del form[field]
+    if "password" not in join_fields and "confirm_password" in form:
+        del form["confirm_password"]
+    return form
+
+
+def _create_join_form_template_data(
+    invitation: Invitation,
+    servers: list[MediaServer],
+    *,
+    form=None,
+    error: str | None = None,
+) -> dict[str, Any]:
+    """Build the complete template context for form-based invite screens."""
+    from app.forms.join import JoinForm
+    from app.services.server_name_resolver import resolve_invitation_server_name
+
+    join_fields = _join_fields(servers)
+    if form is None:
+        form = JoinForm()
+    _trim_join_form(form, join_fields)
+    form.code.data = invitation.code
+
+    primary_server = servers[0] if servers else None
+    server_type = primary_server.server_type if primary_server else "jellyfin"
+    server_name = resolve_invitation_server_name(servers)
+    colors = _get_server_colors(server_type)
+
+    context = {
+        "template_name": "welcome-jellyfin.html",
+        "form": form,
+        "join_fields": join_fields,
+        "server_type": server_type,
+        "server_name": server_name,
+        "servers": servers,
+        "emby_connect_onboarding": _uses_emby_connect_onboarding(servers),
+        "gradient_start": colors["gradient_start"],
+        "gradient_end": colors["gradient_end"],
+        "shadow_color": colors["shadow_color"],
+        "show_form": bool(error) or bool(getattr(form, "errors", None)),
+    }
+    if error:
+        context["error"] = error
+    return context
+
+
+def _uses_emby_connect_onboarding(servers: list[MediaServer]) -> bool:
+    return bool(servers) and all(
+        server.server_type == "emby"
+        and bool(getattr(server, "emby_connect_onboarding", False))
+        for server in servers
+    )
+
+
+def _create_emby_connect_form_data(
+    form_data: dict[str, Any],
+) -> tuple[bool, dict[str, Any], str | None]:
+    email = (form_data.get("email") or "").strip().lower()
+    if not re.fullmatch(r"[^@]+@[^@]+\.[^@]+", email):
+        return (
+            False,
+            form_data,
+            "Enter the email address used for your Emby Connect account.",
+        )
+
+    local_part = re.sub(r"[^a-z0-9]+", "", email.split("@", 1)[0])[:12] or "emby"
+    password = secrets.token_urlsafe(24)
+    updated = dict(form_data)
+    updated.update(
+        {
+            "username": f"{local_part}{secrets.token_hex(3)}",
+            "email": email,
+            "password": password,
+            "confirm_password": password,
+        }
+    )
+    return True, updated, None
+
+
 class InvitationWorkflow(ABC):
     """Base class for invitation workflows."""
 
@@ -112,7 +207,7 @@ class InvitationWorkflow(ABC):
 
                     # Mark invitation as used for this server
                     from app.models import Invitation
-                    from app.services.invites import mark_server_used
+                    from app.services.invites import find_joined_user, mark_server_used
 
                     invitation = Invitation.query.filter_by(
                         code=invitation_code
@@ -121,30 +216,16 @@ class InvitationWorkflow(ABC):
                         # Find the user that was created for this server
                         # Flush and commit to ensure we can see the newly created user
                         from app.extensions import db
-                        from app.models import User
 
                         db.session.flush()
                         db.session.commit()
 
-                        user = User.query.filter_by(
-                            code=invitation_code, server_id=server.id
-                        ).first()
-
-                        # If user not found, log debug info
-                        if not user:
-                            import logging
-
-                            all_users_for_server = User.query.filter_by(
-                                server_id=server.id
-                            ).all()
-                            all_users_with_code = User.query.filter_by(
-                                code=invitation_code
-                            ).all()
-                            logging.error(
-                                f"User lookup failed for code={invitation_code}, server_id={server.id}. "
-                                f"Server has {len(all_users_for_server)} users, "
-                                f"code has {len(all_users_with_code)} users globally."
-                            )
+                        user = find_joined_user(
+                            invitation_code,
+                            server.id,
+                            username=form_data.get("username", ""),
+                            email=form_data.get("email", ""),
+                        )
                         # Only set used_by for unlimited invites if not already set
                         # For limited invites, used_by should track the single user
                         if user and (
@@ -166,7 +247,9 @@ class InvitationWorkflow(ABC):
                         for conn_result in connection_results:
                             if conn_result["status"] == "success":
                                 self.logger.info(
-                                    f"User {form_data.get('username')} invited to {conn_result['connection_name']}"
+                                    "User %r invited to %s",
+                                    form_data.get("username"),
+                                    conn_result["connection_name"],
                                 )
                             elif conn_result["status"] == "error":
                                 self.logger.warning(
@@ -177,10 +260,16 @@ class InvitationWorkflow(ABC):
                             f"Error inviting user to connections for server {server.name}: {e}"
                         )
                 else:
+                    self.logger.warning(
+                        "Account creation failed for server %s (%s): %s",
+                        server.name,
+                        server.server_type,
+                        msg,
+                    )
                     failed.append(result)
 
             except Exception as e:
-                self.logger.error(f"Failed to process server {server.name}: {e}")
+                self.logger.exception("Failed to process server %s", server.name)
                 failed.append(
                     ServerResult(
                         server=server,
@@ -192,16 +281,80 @@ class InvitationWorkflow(ABC):
 
         return successful, failed
 
+    def _validate_join_form(
+        self, form_data: dict[str, Any], servers: list[MediaServer] | None = None
+    ) -> tuple[bool, dict[str, Any], Any]:
+        """Validate submitted account data using the public join form rules.
+
+        Only the fields the servers' clients declare are validated; the rest
+        come back as empty strings.
+        """
+        from werkzeug.datastructures import MultiDict
+
+        from app.forms.join import JoinForm
+
+        form = _trim_join_form(
+            JoinForm(formdata=MultiDict(form_data)), _join_fields(servers)
+        )
+        if not form.validate():
+            return False, form_data, form
+
+        validated_data = dict(form_data)
+        validated_data.update(
+            {
+                name: (form[name].data or "") if name in form else ""
+                for name in (
+                    "username",
+                    "email",
+                    "password",
+                    "confirm_password",
+                    "code",
+                )
+            }
+        )
+        return True, validated_data, form
+
     def _create_success_result(
         self,
         invitation: Invitation,
         successful: list[ServerResult],
         failed: list[ServerResult],
     ) -> InvitationResult:
-        """Create success result with wizard redirect."""
+        """Create a completion result appropriate to the invited media service."""
         invitation_code = invitation.code
-        session["wizard_access"] = invitation_code
         bundle_id = getattr(invitation, "wizard_bundle_id", None)
+
+        # Navidrome accounts are standalone music accounts: invitees should not
+        # enter Wizarr's admin wizard or be asked to log in to Wizarr afterward.
+        # Show a public onboarding page instead, and deliberately clear wizard
+        # access/session flags for this Navidrome-only path.
+        if (
+            successful
+            and not failed
+            and all(result.server.server_type == "navidrome" for result in successful)
+        ):
+            server = successful[0].server
+            return InvitationResult(
+                status=ProcessingStatus.SUCCESS,
+                message="Navidrome account created successfully",
+                successful_servers=successful,
+                failed_servers=failed,
+                template_data={
+                    "template_name": "navidrome-onboarding.html",
+                    "server_name": server.name or "Navidrome",
+                    "navidrome_url": (
+                        server.external_url or server.url or ""
+                    ).rstrip("/"),
+                },
+                session_data={
+                    "wizard_access": None,
+                    "wizard_bundle_id": None,
+                    "invitation_in_progress": None,
+                    "invite_code": None,
+                },
+            )
+
+        session["wizard_access"] = invitation_code
         if bundle_id:
             session["wizard_bundle_id"] = bundle_id
         else:
@@ -214,7 +367,7 @@ class InvitationWorkflow(ABC):
             status = ProcessingStatus.PARTIAL_SUCCESS
             message = f"Accounts created on {len(successful)} of {len(successful) + len(failed)} servers"
 
-        redirect_url = "/wizard/"
+        redirect_url = url_for("wizard.start")
         if bundle_id:
             redirect_url = url_for("wizard.bundle_view", idx=0)
 
@@ -239,37 +392,12 @@ class FormBasedWorkflow(InvitationWorkflow):
         self, invitation: Invitation, servers: list[MediaServer]
     ) -> InvitationResult:
         """Show form-based authentication form."""
-        from app.forms.join import JoinForm
-        from app.services.server_name_resolver import resolve_invitation_server_name
-
-        form = JoinForm()
-        form.code.data = invitation.code
-
-        # Determine primary server type for UI
-        primary_server = servers[0] if servers else None
-        server_type = primary_server.server_type if primary_server else "jellyfin"
-
-        # Resolve the server name to display
-        server_name = resolve_invitation_server_name(servers)
-
-        # Get server-specific color scheme for theming
-        colors = _get_server_colors(server_type)
-
         return InvitationResult(
             status=ProcessingStatus.AUTHENTICATION_REQUIRED,
             message="Authentication required",
             successful_servers=[],
             failed_servers=[],
-            template_data={
-                "template_name": "welcome-jellyfin.html",
-                "form": form,
-                "server_type": server_type,
-                "server_name": server_name,
-                "servers": servers,
-                "gradient_start": colors["gradient_start"],
-                "gradient_end": colors["gradient_end"],
-                "shadow_color": colors["shadow_color"],
-            },
+            template_data=_create_join_form_template_data(invitation, servers),
             session_data={"invitation_in_progress": True},
         )
 
@@ -280,6 +408,34 @@ class FormBasedWorkflow(InvitationWorkflow):
         form_data: dict[str, Any],
     ) -> InvitationResult:
         """Process form submission."""
+        if _uses_emby_connect_onboarding(servers):
+            form_valid, validated_data, error_message = _create_emby_connect_form_data(
+                form_data
+            )
+            if not form_valid:
+                from werkzeug.datastructures import MultiDict
+
+                from app.forms.join import JoinForm
+
+                return self._create_auth_error_result(
+                    invitation,
+                    servers,
+                    error_message or "Please correct the highlighted fields.",
+                    form=JoinForm(formdata=MultiDict(form_data)),
+                )
+        else:
+            form_valid, validated_data, form = self._validate_join_form(
+                form_data, servers
+            )
+            if not form_valid:
+                return self._create_auth_error_result(
+                    invitation,
+                    servers,
+                    "Please correct the highlighted fields.",
+                    form=form,
+                )
+        form_data = validated_data
+
         # Authenticate
         strategy = StrategyFactory.create_strategy(servers)
         auth_success, auth_message, _user_data = strategy.authenticate(
@@ -295,6 +451,18 @@ class FormBasedWorkflow(InvitationWorkflow):
         ldap_handler = InvitationLDAPHandler(invitation)
 
         if ldap_handler.should_create_ldap_user():
+            # An existing directory account stays as it is.
+            if ldap_handler.user_exists(form_data.get("username", "")):
+                form.username.errors.append(
+                    _("This username is already taken. Choose another username.")
+                )
+                return self._create_auth_error_result(
+                    invitation,
+                    servers,
+                    _("Please correct the highlighted fields."),
+                    form=form,
+                )
+
             ldap_success, ldap_result = ldap_handler.create_ldap_user(
                 username=form_data.get("username", ""),
                 email=form_data.get("email", ""),
@@ -302,12 +470,29 @@ class FormBasedWorkflow(InvitationWorkflow):
             )
 
             if not ldap_success:
+                # The details can hold DNs and directory errors: log them for
+                # the admin, and show the invitee a general message.
+                self.logger.error(
+                    "LDAP user creation failed for invitation %s: %s",
+                    invitation.code,
+                    ldap_result,
+                )
                 return self._create_auth_error_result(
-                    invitation, servers, f"Failed to create LDAP user: {ldap_result}"
+                    invitation,
+                    servers,
+                    _(
+                        "Your account could not be created. "
+                        "Contact the server administrator."
+                    ),
                 )
 
         # Process servers
         successful, failed = self._process_servers(servers, form_data, invitation.code)
+
+        # No media account was made: remove the directory user of this signup,
+        # so that a retry can use the same username.
+        if not successful:
+            ldap_handler.remove_created_user()
 
         # Mark newly created users as LDAP users if LDAP user was created
         if successful and ldap_handler.should_create_ldap_user():
@@ -324,34 +509,21 @@ class FormBasedWorkflow(InvitationWorkflow):
         return self._create_server_error_result(invitation, servers, failed)
 
     def _create_auth_error_result(
-        self, invitation: Invitation, servers: list[MediaServer], error_message: str
+        self,
+        invitation: Invitation,
+        servers: list[MediaServer],
+        error_message: str,
+        form: Any | None = None,
     ) -> InvitationResult:
         """Create result for authentication errors."""
-        from app.forms.join import JoinForm
-        from app.services.server_name_resolver import resolve_invitation_server_name
-
-        form = JoinForm()
-        form.code.data = invitation.code
-
-        primary_server = servers[0] if servers else None
-        server_type = primary_server.server_type if primary_server else "jellyfin"
-
-        # Resolve the server name to display
-        server_name = resolve_invitation_server_name(servers)
-
         return InvitationResult(
             status=ProcessingStatus.FAILURE,
             message=error_message,
             successful_servers=[],
             failed_servers=[],
-            template_data={
-                "template_name": "welcome-jellyfin.html",
-                "form": form,
-                "server_type": server_type,
-                "server_name": server_name,
-                "servers": servers,
-                "error": error_message,
-            },
+            template_data=_create_join_form_template_data(
+                invitation, servers, form=form, error=error_message
+            ),
             session_data={"invitation_in_progress": True},
         )
 
@@ -362,18 +534,6 @@ class FormBasedWorkflow(InvitationWorkflow):
         failed: list[ServerResult],
     ) -> InvitationResult:
         """Create result for server failures."""
-        from app.forms.join import JoinForm
-        from app.services.server_name_resolver import resolve_invitation_server_name
-
-        form = JoinForm()
-        form.code.data = invitation.code
-
-        primary_server = servers[0] if servers else None
-        server_type = primary_server.server_type if primary_server else "jellyfin"
-
-        # Resolve the server name to display
-        server_name = resolve_invitation_server_name(servers)
-
         error_messages = [
             f"{result.server.name}: {result.message}" for result in failed
         ]
@@ -384,14 +544,9 @@ class FormBasedWorkflow(InvitationWorkflow):
             message=error_text,
             successful_servers=[],
             failed_servers=failed,
-            template_data={
-                "template_name": "welcome-jellyfin.html",
-                "form": form,
-                "server_type": server_type,
-                "server_name": server_name,
-                "servers": servers,
-                "error": error_text,
-            },
+            template_data=_create_join_form_template_data(
+                invitation, servers, error=error_text
+            ),
             session_data={"invitation_in_progress": True},
         )
 
@@ -435,14 +590,12 @@ class PlexOAuthWorkflow(InvitationWorkflow):
         form_data: dict[str, Any],
     ) -> InvitationResult:
         """Process OAuth submission."""
-        # Check if we have OAuth token
-        oauth_token = form_data.get("oauth_token") or session.get("plex_oauth_token")
+        # Check if we have OAuth token. The session does not keep it: nothing
+        # has checked it with Plex here.
+        oauth_token = form_data.get("oauth_token")
 
         if not oauth_token:
             return self.show_initial_form(invitation, servers)
-
-        # Store token in session for server processing
-        session["plex_oauth_token"] = oauth_token
 
         # Process servers
         successful, failed = self._process_servers(servers, form_data, invitation.code)
@@ -487,117 +640,96 @@ class PlexOAuthWorkflow(InvitationWorkflow):
 
 
 class MixedWorkflow(InvitationWorkflow):
-    """Workflow for mixed Plex + other server authentication."""
+    """Workflow for mixed Plex + other server authentication.
+
+    The Plex sign-in (POST /join) shares the Plex servers and records the Plex
+    user of this browser (app/services/plex_join.py). Then the password step
+    (/j/<code>/password) makes the accounts on the other servers with the
+    name of that Plex user. This workflow makes no account itself.
+    """
 
     def show_initial_form(
         self, invitation: Invitation, servers: list[MediaServer]
     ) -> InvitationResult:
-        """Show initial form based on authentication state."""
-        plex_token = session.get("plex_oauth_token")
-        other_servers = [s for s in servers if s.server_type != "plex"]
+        """Show the Plex sign-in, or go to the password step after it."""
+        from app.services import plex_join
 
-        if not plex_token:
-            # Start with Plex OAuth
-            from app.services.server_name_resolver import resolve_invitation_server_name
-
-            # Resolve the server name to display
-            server_name = resolve_invitation_server_name(servers)
-
-            # Get server-specific color scheme for theming (Plex for mixed workflow)
-            colors = _get_server_colors("plex")
-
+        if plex_join.recorded_user(invitation) is not None:
             return InvitationResult(
-                status=ProcessingStatus.OAUTH_PENDING,
-                message="Plex OAuth authentication required",
+                status=ProcessingStatus.REDIRECT_REQUIRED,
+                message="Plex sign-in done",
                 successful_servers=[],
                 failed_servers=[],
-                template_data={
-                    "template_name": "user-plex-login.html",
-                    "code": invitation.code,
-                    "oauth_url": f"/oauth/plex?code={invitation.code}",
-                    "server_name": server_name,
-                    "gradient_start": colors["gradient_start"],
-                    "gradient_end": colors["gradient_end"],
-                    "shadow_color": colors["shadow_color"],
-                },
-                session_data={"invitation_in_progress": True},
+                redirect_url=url_for("public.password_prompt", code=invitation.code),
             )
 
-        if other_servers:
-            # Show password form for local servers
-            # Use first local server's colors
-            local_server_type = other_servers[0].server_type if other_servers else None
-            colors = _get_server_colors(local_server_type)
+        from app.services.server_name_resolver import resolve_invitation_server_name
 
-            return InvitationResult(
-                status=ProcessingStatus.AUTHENTICATION_REQUIRED,
-                message="Password required for local servers",
-                successful_servers=[],
-                failed_servers=[],
-                template_data={
-                    "template_name": "hybrid-password-form.html",
-                    "code": invitation.code,
-                    "plex_authenticated": True,
-                    "plex_token": plex_token,
-                    "local_servers": other_servers,
-                    "gradient_start": colors["gradient_start"],
-                    "gradient_end": colors["gradient_end"],
-                    "shadow_color": colors["shadow_color"],
-                },
-                session_data={"invitation_in_progress": True},
-            )
+        # Resolve the server name to display
+        server_name = resolve_invitation_server_name(servers)
 
-        # Only Plex servers, proceed with processing
-        return self.process_submission(invitation, servers, {})
+        # Get server-specific color scheme for theming (Plex for mixed workflow)
+        colors = _get_server_colors("plex")
+
+        return InvitationResult(
+            status=ProcessingStatus.OAUTH_PENDING,
+            message="Plex OAuth authentication required",
+            successful_servers=[],
+            failed_servers=[],
+            template_data={
+                "template_name": "user-plex-login.html",
+                "code": invitation.code,
+                "oauth_url": f"/oauth/plex?code={invitation.code}",
+                "server_name": server_name,
+                "gradient_start": colors["gradient_start"],
+                "gradient_end": colors["gradient_end"],
+                "shadow_color": colors["shadow_color"],
+            },
+            session_data={"invitation_in_progress": True},
+        )
 
     def process_submission(
         self,
         invitation: Invitation,
         servers: list[MediaServer],
-        form_data: dict[str, Any],
+        form_data: dict[str, Any],  # noqa: ARG002
     ) -> InvitationResult:
-        """Process mixed submission."""
-        plex_servers = [s for s in servers if s.server_type == "plex"]
-        other_servers = [s for s in servers if s.server_type != "plex"]
+        """Make no account here: the Plex sign-in and the password step do."""
+        return self.show_initial_form(invitation, servers)
 
-        # Check authentication state
+    def _create_local_form_error_result(
+        self,
+        invitation: Invitation,
+        local_servers: list[MediaServer],
+        error_message: str,
+        form: Any,
+    ) -> InvitationResult:
+        """Create result for local account form validation errors."""
         plex_token = session.get("plex_oauth_token")
+        local_server_type = local_servers[0].server_type if local_servers else None
+        colors = _get_server_colors(local_server_type)
 
-        if not plex_token:
-            # Need Plex OAuth first
-            return self.show_initial_form(invitation, servers)
-
-        if other_servers and not form_data.get("password"):
-            # Need password for local servers
-            return self.show_initial_form(invitation, servers)
-
-        # Process all servers
-        all_successful = []
-        all_failed = []
-
-        # Process Plex servers with OAuth token
-        if plex_servers:
-            plex_data = dict(form_data)
-            plex_data["oauth_token"] = plex_token
-
-            plex_successful, plex_failed = self._process_servers(
-                plex_servers, plex_data, invitation.code
-            )
-            all_successful.extend(plex_successful)
-            all_failed.extend(plex_failed)
-
-        # Process other servers with form data
-        if other_servers:
-            other_successful, other_failed = self._process_servers(
-                other_servers, form_data, invitation.code
-            )
-            all_successful.extend(other_successful)
-            all_failed.extend(other_failed)
-
-        if all_successful:
-            return self._create_success_result(invitation, all_successful, all_failed)
-        return self._create_mixed_error_result(
-            invitation, "Failed to create accounts on any server"
+        return InvitationResult(
+            status=ProcessingStatus.FAILURE,
+            message=error_message,
+            successful_servers=[],
+            failed_servers=[],
+            template_data={
+                "template_name": "hybrid-password-form.html",
+                "form": form,
+                "code": invitation.code,
+                "plex_authenticated": True,
+                "plex_token": plex_token,
+                "local_servers": local_servers,
+                "emby_connect_onboarding": _uses_emby_connect_onboarding(
+                    local_servers
+                ),
+                "gradient_start": colors["gradient_start"],
+                "gradient_end": colors["gradient_end"],
+                "shadow_color": colors["shadow_color"],
+                "error": error_message,
+            },
+            session_data={"invitation_in_progress": True},
         )
 
     def _create_mixed_error_result(

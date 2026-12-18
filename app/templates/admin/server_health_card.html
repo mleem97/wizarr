@@ -34,7 +34,7 @@
                     <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ server.name }}</h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400">
                       {{ server.type|title }}
-                      {% if server.version and server.version != 'Unknown' %}· v{{ server.version }}{% endif %}
+                      {% if server.version and server.version != "Unknown" %}· v{{ server.version }}{% endif %}
                     </p>
                   </div>
                 </div>
@@ -51,7 +51,7 @@
               </div>
               {% if server.online %}
                 {# --- Server Statistics --- #}
-                {%- set show_active = server.type in ['plex', 'emby', 'jellyfin', 'audiobookshelf'] -%}
+                {%- set show_active = server.type in ['plex', 'emby', 'jellyfin', 'audiobookshelf', 'romm'] -%}
                 {%- set show_transcoding = server.type in ['plex', 'emby', 'jellyfin'] -%}
                 <div class="flex justify-center gap-6 text-center">
                   {% if show_active %}

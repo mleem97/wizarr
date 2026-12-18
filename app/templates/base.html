@@ -2,14 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    {# request-guard.js sends this token with each htmx and fetch() POST. #}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="{{ url_for('static', filename='js/request-guard.js', v=app_version) }}"></script>
+    {# url_for('static') adds a content hash as "v" (app/static_assets.py). #}
     <link rel="stylesheet"
-          href="{{ url_for('static',filename='css/main.css') }}" />
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/tiny-mde.min.css') }}" />
-    <link rel="stylesheet"
-          href="{{ url_for ('static', filename='node_modules/animate.css/animate.min.css') }}">
-    <script src="{{ url_for('static', filename='node_modules/htmx.org/dist/htmx.min.js') }}"></script>
-    <script src="{{ url_for('static', filename='node_modules/htmx-ext-preload/dist/preload.min.js') }}"></script>
+          href="{{ url_for('static', filename='css/main.css', v=app_version) }}" />
+    {# defer: no inline script calls htmx while the page parses. #}
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/htmx.min.js', v=app_version) }}"></script>
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/htmx-preload.min.js', v=app_version) }}"></script>
     <link rel="icon"
           type="image/x-icon"
           href="{{ url_for('static', filename='favicon.ico') }}">
@@ -124,20 +127,25 @@
   <body class="bg-gray-50 dark:bg-gray-900">
     {% block main %}
     {% endblock main %}
-    <link rel="stylesheet"
-          href="{{ url_for('static',filename='css/main.css') }}" />
-    <script src="{{url_for('static', filename='node_modules/alpinejs/dist/cdn.min.js')}}"></script>
-    <script src="{{ url_for('static', filename='node_modules/flowbite/dist/flowbite.min.js') }}"></script>
-    <script src="{{url_for('static', filename='node_modules/@alpinejs/collapse/dist/cdn.min.js')}}"></script>
-    <script src="{{url_for('static', filename='js/dark-mode-switch.js')}}"></script>
-    <script src="{{ url_for('static', filename='js/tiny-mde.min.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/init-tinymde.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/sortable.min.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/wizard-steps.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/pwa-registration.js') }}"></script>
-    <!-- In-app browser escape -->
-    <script src="{{ url_for('static', filename='node_modules/bowser/bundled.js') }}"></script>
-    <script src="{{ url_for('static', filename='node_modules/inapp-spy/dist/index.global.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/in-app-escape.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/vendor/alpine-collapse.min.js', v=app_version) }}"></script>
+    <script src="{{ url_for('static', filename='js/vendor/alpine.min.js', v=app_version) }}"></script>
+    <script src="{{ url_for('static', filename='js/vendor/flowbite.min.js', v=app_version) }}"></script>
+    <script src="{{ url_for('static', filename='js/dark-mode-switch.js', v=app_version) }}"></script>
+    {# The public wizard also uses wizard-steps.js (interaction gating). #}
+    <script src="{{ url_for('static', filename='js/wizard-steps.js', v=app_version) }}"></script>
+    <script src="{{ url_for('static', filename='js/pwa-registration.js', v=app_version) }}"></script>
+    {# The "show password" buttons on the public password forms. #}
+    <script src="{{ url_for('static', filename='js/password-toggle.js', v=app_version) }}"></script>
+    {% block layout_scripts %}
+      {# The settings page can also load as a full page without admin.html. #}
+      {% if request.blueprint == "settings" and not request.headers.get("HX-Request") %}
+        {% include "partials/editor_assets.html" %}
+      {% endif %}
+      {# In-app browser escape: public pages only, on a full page load. #}
+      {% if not request.headers.get("HX-Request") %}
+        <script src="{{ url_for('static', filename='js/vendor/inapp-spy.min.js', v=app_version) }}"></script>
+        <script src="{{ url_for('static', filename='js/in-app-escape.js', v=app_version) }}"></script>
+      {% endif %}
+    {% endblock layout_scripts %}
   </body>
 </html>

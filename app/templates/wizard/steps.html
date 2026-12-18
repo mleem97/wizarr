@@ -11,6 +11,13 @@
      data-phase="{{ phase|default('') }}"
      data-step-phase="{{ (step_phase or '') }}"
      {% if is_bundle_preview %}data-bundle-id="{{ bundle_id }}"{% endif %}
+     data-post-wizard-url="{{ url_for('wizard.post_wizard', idx=0) }}"
+     data-pre-wizard-url="{{ url_for('wizard.pre_wizard', idx=0) }}"
+     data-combo-url-pre="{{ url_for('wizard.combo', category='pre_invite', idx=0) }}"
+     data-combo-url-post="{{ url_for('wizard.combo', category='post_invite', idx=0) }}"
+     data-bundle-url="{{ url_for('wizard.bundle_view', idx=0) }}"
+     data-bundle-preview-url="{{ url_for('wizard.bundle_preview', bundle_id=0, idx=0) }}"
+     data-generic-step-url="{{ url_for('wizard.step', server='SERVER', idx=0) }}"
      data-completion-url="{{ completion_url or '' }}"
      data-completion-label="{{ completion_label or '' }}"
      data-next-label="{{ _('Next') }}"
@@ -27,7 +34,7 @@
   <div id="wizard-progress-mobile" class="wizard-progress-mobile md:hidden">
     <div class="wizard-glass-container">
       <!-- Phase Indicator (only shown in preview mode) -->
-      {% if phase == 'preview' %}
+      {% if phase == "preview" %}
         <div id="wizard-phase-container-mobile"
              class="flex justify-center mb-2"
              {% if not current_step_phase %}style="display:none"{% endif %}>
@@ -39,9 +46,9 @@
                          bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200
                        {% endif %}"
                 data-phase-label="mobile">
-            {% if current_step_phase == 'pre' %}
+            {% if current_step_phase == "pre" %}
               {{ _("Before Invitation") }}
-            {% elif current_step_phase == 'post' %}
+            {% elif current_step_phase == "post" %}
               {{ _("After Invitation") }}
             {% endif %}
           </span>
@@ -67,7 +74,7 @@
   <div id="wizard-progress-desktop"
        class="hidden md:block w-full max-w-md mb-6">
     <!-- Phase Indicator (only shown in preview mode) -->
-    {% if phase == 'preview' %}
+    {% if phase == "preview" %}
       <div id="wizard-phase-container-desktop"
            class="flex justify-center mb-3"
            {% if not current_step_phase %}style="display:none"{% endif %}>
@@ -79,9 +86,9 @@
                        bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200
                      {% endif %}"
               data-phase-label="desktop">
-          {% if current_step_phase == 'pre' %}
+          {% if current_step_phase == "pre" %}
             {{ _("Before Invitation") }}
-          {% elif current_step_phase == 'post' %}
+          {% elif current_step_phase == "post" %}
             {{ _("After Invitation") }}
           {% endif %}
         </span>
@@ -178,7 +185,7 @@
        {% if not is_pre_final and idx == max_idx %}style="display:none"{% endif %}
        data-default-aria-label="{{ default_next_label }}"
        aria-label="{{ completion_label_text if is_pre_final else default_next_label }}"
-       {% if require_interaction %}
+       {% if require_interaction or gate_locked %}
          aria-disabled="true" data-disabled="1" title="{{ _('Click the link in this step to be able to continue') }}"
        {% endif %}>
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -244,7 +251,7 @@
        data-final-html="{{ completion_label_text }}"
        data-default-aria-label="{{ default_next_label }}"
        aria-label="{{ completion_label_text if is_pre_final else default_next_label }}"
-       {% if require_interaction %}
+       {% if require_interaction or gate_locked %}
          aria-disabled="true" data-disabled="1" title="{{ _('Click the link in this step to be able to continue') }}"
        {% endif %}>
       {% if is_pre_final %}
@@ -372,6 +379,7 @@
 
             const newIdx = parseInt(xhr.getResponseHeader('X-Wizard-Idx'));
             const requireInteraction = xhr.getResponseHeader('X-Require-Interaction') === 'true';
+            const gateLocked = xhr.getResponseHeader('X-Wizard-Gate-Locked') === 'true';
             const maxIdx = this.getMaxIdx();
             const serverType = this.getServerType();
             const newStepPhase = xhr.getResponseHeader('X-Wizard-Step-Phase');
@@ -413,7 +421,7 @@
             this.updateProgress(newIdx, maxIdx);
 
             // Update navigation buttons
-            this.updateButtons(newIdx, maxIdx, serverType, requireInteraction);
+            this.updateButtons(newIdx, maxIdx, serverType, requireInteraction || gateLocked);
         },
 
         updatePhaseBadges(phase) {
@@ -528,24 +536,36 @@
                 const targetIdx = isPrev ? idx - 1 : idx + 1;
 
                 // Generate URL based on phase and server type
+                // Uses data-attributes with url_for paths to support APPLICATION_ROOT subpaths
                 let newUrl;
                 const bundleId = this.wrapper.dataset.bundleId;
+                const getBase = (url) => url ? url.replace(/\/[^\/]+$/, '') : '';
                 if (serverType === 'combo') {
                     // Combo wizard uses path-based category routing
                     const category = phase === 'pre' ? 'pre_invite' : 'post_invite';
-                    newUrl = `/wizard/combo/${category}/${targetIdx}`;
+                    const comboUrl = phase === 'pre' ? this.wrapper.dataset.comboUrlPre : this.wrapper.dataset.comboUrlPost;
+                    newUrl = `${getBase(comboUrl)}/${targetIdx}`;
                 } else if (serverType === 'bundle' && bundleId) {
                     // Bundle preview mode (admin)
-                    newUrl = `/wizard/bundle-preview/${bundleId}/${targetIdx}`;
+                    const url = this.wrapper.dataset.bundlePreviewUrl;
+                    if (url) {
+                        const parts = url.split('/');
+                        parts[parts.length - 2] = bundleId;
+                        parts[parts.length - 1] = targetIdx;
+                        newUrl = parts.join('/');
+                    } else {
+                        newUrl = `${getBase('')}/bundle-preview/${bundleId}/${targetIdx}`;
+                    }
                 } else if (serverType === 'bundle') {
                     // Runtime bundle mode (user flow)
-                    newUrl = `/wizard/bundle/${targetIdx}`;
+                    newUrl = `${getBase(this.wrapper.dataset.bundleUrl)}/${targetIdx}`;
                 } else if (phase === 'pre') {
-                    newUrl = `/wizard/pre-wizard/${targetIdx}`;
+                    newUrl = `${getBase(this.wrapper.dataset.preWizardUrl)}/${targetIdx}`;
                 } else if (phase === 'post') {
-                    newUrl = `/wizard/post-wizard/${targetIdx}`;
+                    newUrl = `${getBase(this.wrapper.dataset.postWizardUrl)}/${targetIdx}`;
                 } else {
-                    newUrl = `/wizard/${serverType}/${targetIdx}`;
+                    const url = this.wrapper.dataset.genericStepUrl;
+                    newUrl = `${getBase(url ? url.replace('SERVER', serverType) : '')}/${targetIdx}`;
                 }
 
                 // Update visibility and state
@@ -604,6 +624,12 @@
 
             // Reinitialize interaction gating for the new step
             if (typeof attachInteractionGating === 'function') {
+                // The latch is per-button and never self-clears, so a second
+                // gated step would otherwise render disabled but stay clickable.
+                ['wizard-next-btn', 'wizard-next-btn-desktop'].forEach(id => {
+                    const btn = document.getElementById(id);
+                    if (btn) delete btn.dataset.interactionGatingAttached;
+                });
                 attachInteractionGating(this.wrapper);
             }
         }

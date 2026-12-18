@@ -2,6 +2,7 @@
 
 import datetime
 import logging
+from collections.abc import Collection
 
 from app.models import Library
 from app.services.media.user_details import MediaUserDetails, UserLibraryAccess
@@ -57,9 +58,16 @@ class StandardizedPermissions:
 
     @classmethod
     def for_navidrome(cls, raw_user: dict) -> "StandardizedPermissions":
-        """Extract standardized permissions from Navidrome user."""
+        """Map native Navidrome permissions into Wizarr's common permission model.
+
+        Accepts the native API shape (``isAdmin``) and falls back to the
+        legacy Subsonic shape (``adminRole``). Navidrome has no per-user
+        download role: downloads follow the server-wide EnableDownloads
+        setting, so ``allow_downloads`` reflects the Subsonic value when
+        present and otherwise defaults to True.
+        """
         perms = cls("navidrome")
-        perms.is_admin = raw_user.get("adminRole", False)
+        perms.is_admin = raw_user.get("isAdmin", raw_user.get("adminRole", False))
         perms.allow_downloads = raw_user.get("downloadRole", True)
         perms.allow_live_tv = False  # Not supported
         perms.allow_camera_upload = False  # Not supported
@@ -83,11 +91,34 @@ class LibraryAccessHelper:
 
     @staticmethod
     def create_restricted_access(
-        enabled_libraries: list[str], server_id: int
+        enabled_libraries: list[str],
+        server_id: int,
+        *,
+        library_names_by_id: dict[str, str] | None = None,
     ) -> list[UserLibraryAccess]:
-        """Create library access list for restricted users."""
+        """Create library access list for restricted users.
+
+        Give ``library_names_by_id`` ({external_id: name} for the server) when
+        you build access for many users. Then this method does no query.
+        """
         if not enabled_libraries:
             return []
+
+        if library_names_by_id is not None:
+            wanted = {str(lib_id) for lib_id in enabled_libraries}
+            matches = sorted(
+                (
+                    (name, external_id)
+                    for external_id, name in library_names_by_id.items()
+                    if str(external_id) in wanted
+                ),
+            )
+            return [
+                UserLibraryAccess(
+                    library_id=external_id, library_name=name, has_access=True
+                )
+                for name, external_id in matches
+            ]
 
         libs_q = (
             Library.query.filter(
@@ -212,3 +243,50 @@ def create_standardized_user_details(
         allow_camera_upload=permissions.allow_camera_upload,
         library_access=library_access,
     )
+
+
+def library_name_selected(name: object, library_names: Collection[str] | None) -> bool:
+    """Return True if *name* is one of *library_names*. Case does not matter.
+
+    ``None`` selects all libraries.
+    """
+    if library_names is None:
+        return True
+    return str(name).casefold() in {wanted.casefold() for wanted in library_names}
+
+
+def enabled_library_names(server_id: int) -> set[str] | None:
+    """Return the names of the libraries that are enabled in Wizarr for a server.
+
+    ``None`` means that Wizarr has no library list for the server (it has
+    never been scanned), so every library may be used. Libraries are matched
+    by name because ``external_id`` holds Plex's global section id, not the
+    key that ``library.sections()`` returns.
+    """
+    try:
+        libraries = Library.query.filter_by(server_id=server_id).all()
+    except Exception as exc:
+        logging.debug(f"Cannot read the enabled libraries of server {server_id}: {exc}")
+        return None
+    if not libraries:
+        return None
+    return {library.name for library in libraries if library.enabled and library.name}
+
+
+def newest_first(items: list[dict], limit: int) -> list[dict]:
+    """Sort recent items by ``added_at``, newest first, and keep *limit* items."""
+    return sorted(items, key=_added_at_sort_key, reverse=True)[:limit]
+
+
+def _added_at_sort_key(item: dict) -> datetime.datetime:
+    """Return the ``added_at`` ISO date of *item* as an aware datetime.
+
+    An item without a valid date goes to the end of the list.
+    """
+    try:
+        added_at = datetime.datetime.fromisoformat(str(item.get("added_at")))
+    except ValueError:
+        return datetime.datetime.min.replace(tzinfo=datetime.UTC)
+    if added_at.tzinfo is None:
+        added_at = added_at.replace(tzinfo=datetime.UTC)
+    return added_at

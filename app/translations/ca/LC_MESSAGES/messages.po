@@ -7,3340 +7,3440 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-04-01 05:31+0000\n"
-"PO-Revision-Date: 2025-10-31 14:52+0000\n"
-"Last-Translator: DoeJoohn <oorca@tuta.io>\n"
+"POT-Creation-Date: 2026-12-17 09:51+0000\n"
+"PO-Revision-Date: 2026-12-02 13:54+0000\n"
+"Last-Translator: Kisnov <kisnov@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Catalan <https://hosted.weblate.org/projects/wizarr/wizarr-"
+"universal/ca/>\n"
 "Language: ca\n"
-"Language-Team: Catalan <https://hosted.weblate.org/projects/wizarr"
-"/wizarr-universal/ca/>\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
+"Generated-By: Babel 2.17.0\n"
 
-#: app/activity/api/blueprint.py:118 app/activity/api/helpers.py:89
-#, fuzzy
 msgid "Failed to load settings"
-msgstr "Busca biblioteques"
+msgstr "Error en carregar la configuració"
 
-#: app/activity/api/blueprint.py:256
-#, fuzzy
 msgid "Failed to load dashboard data"
-msgstr "Busca biblioteques"
+msgstr "Error en carregar les dades del panell"
 
-#: app/activity/api/blueprint.py:279
-#, fuzzy
 msgid "Failed to load history data"
-msgstr "Busca biblioteques"
+msgstr "Error en carregar les dades de l'historial"
 
-#: app/activity/api/blueprint.py:390
-#, fuzzy
 msgid "Failed to load activity data"
-msgstr "Busca biblioteques"
+msgstr "Error en carregar les dades d'activitat"
 
-#: app/activity/api/blueprint.py:445
-#, fuzzy
 msgid "Failed to load activity summary"
-msgstr "Busca biblioteques"
+msgstr "Error en carregar el resum d'activitat"
 
-#: app/activity/api/blueprint.py:466
 msgid "Failed to get activity statistics"
-msgstr ""
+msgstr "Error en obtenir les estadístiques d'activitat"
 
-#: app/activity/api/blueprint.py:475
 msgid "Database not available"
-msgstr ""
+msgstr "La base de dades no està disponible"
 
-#: app/activity/api/blueprint.py:489
 msgid "Failed to get session details"
-msgstr ""
+msgstr "Error en obtenir els detalls de la sessió"
 
-#: app/activity/api/blueprint.py:571
 msgid "Failed to export activity data"
-msgstr ""
+msgstr "Error en l'exportació de les dades d'activitat"
 
-#: app/activity/api/blueprint.py:590
-#, fuzzy
+msgid "enabled"
+msgstr "activat"
+
+msgid "disabled"
+msgstr "desactivat"
+
+#, python-brace-format
+msgid "Activity tracking is {state}. The change can take up to 15 seconds."
+msgstr ""
+"El seguiment d'activitat està {state}. El canvi pot trigar fins a 15 segons."
+
 msgid "Monitoring restarted"
-msgstr "Creat"
+msgstr "S'ha reiniciat el monitoreig"
 
-#: app/activity/api/blueprint.py:593
 msgid "Monitor not available"
-msgstr ""
+msgstr "Monitor no disponible"
 
-#: app/activity/api/blueprint.py:603
 #, python-brace-format
 msgid "Cleaned up {} old activity records"
-msgstr ""
+msgstr "S'han netejat {} registres d'activitat antiga"
 
-#: app/activity/api/blueprint.py:616
 #, python-brace-format
 msgid "Ended {} stale sessions"
-msgstr ""
+msgstr "Finalitzades {} sessions obsoletes"
 
-#: app/activity/api/blueprint.py:620
 msgid "Unknown action"
-msgstr ""
+msgstr "Acció desconeguda"
 
-#: app/activity/api/blueprint.py:626
-#, fuzzy
 msgid "Failed to update settings"
-msgstr "Convida cadena de codi"
+msgstr "Error en actualitzar paràmetres"
 
-#: app/activity/api/blueprint.py:641
 #, python-brace-format
 msgid "Activity data has been successfully deleted ({} records)."
-msgstr ""
+msgstr "Les dades de l'activitat s'han eliminat correctament ({} registres)."
 
-#: app/activity/api/blueprint.py:646
 #, python-brace-format
 msgid "Failed to delete activity data: {}"
-msgstr ""
+msgstr "Error en esborrar les dades d'activitat: {}"
 
-#: app/activity/api/blueprint.py:666 app/activity/api/blueprint.py:725
 msgid "Please select a media server."
-msgstr ""
+msgstr "Si us plau, selecciona un servidor multimèdia."
 
-#: app/activity/api/blueprint.py:677
-#, fuzzy
 msgid "Media server not found."
-msgstr "Mai"
+msgstr "Servidor de multimedia no trobat."
 
-#: app/activity/api/blueprint.py:688
 msgid ""
-"Historical data import is currently only supported for Plex, Jellyfin, "
-"Emby, and AudiobookShelf servers."
+"Historical data import is currently only supported for Plex, Jellyfin, Emby, "
+"and AudiobookShelf servers."
 msgstr ""
+"La importació de dades històriques només és compatible amb els servidors "
+"Plex, Jellyfin, Emby i AudiobookShelf."
 
-#: app/activity/api/blueprint.py:699
 #, python-brace-format
-msgid "Historical import job #{job_id} started for {server} (last {days} days)."
+msgid ""
+"Historical import job #{job_id} started for {server} (last {days} days)."
 msgstr ""
+"La tasca d'importació històrica #{job_id} va començar per {server} (últims "
+"{days} dies)."
 
-#: app/activity/api/blueprint.py:709
 #, python-brace-format
 msgid "Failed to import historical data: {}"
-msgstr ""
+msgstr "Error en importar dades històriques: {}"
 
-#: app/activity/api/blueprint.py:732
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Successfully cleared {} historical entries."
-msgstr "S'ha generat una invitació correctament!"
+msgstr "S'han esborrat {} entrades històriques."
 
-#: app/activity/api/blueprint.py:739 app/activity/api/blueprint.py:748
 #, python-brace-format
 msgid "Failed to clear historical data: {}"
-msgstr ""
+msgstr "No s'han pogut esborrar les dades històriques: {}"
 
-#: app/activity/api/blueprint.py:740
 msgid "Unknown error"
-msgstr ""
+msgstr "Error desconegut"
 
-#: app/activity/api/blueprint.py:778
 msgid "Cannot remove a job that is still queued or running."
-msgstr ""
+msgstr "No es pot eliminar una tasca que encara esta en cua o executant-se."
 
-#: app/activity/api/blueprint.py:806
 msgid "An internal error has occurred."
-msgstr ""
+msgstr "S'ha produït un error intern."
 
-#: app/blueprints/admin/routes.py:333
-#: app/templates/admin/user_details_modal.html:56
 msgid "Unknown"
-msgstr ""
+msgstr "Desconegut"
 
-#: app/blueprints/admin/routes.py:336
-#: app/templates/admin/user_details_modal.html:70
-#: app/templates/modals/invite.html:69
-#: app/templates/tables/invite_card.html:115
-#: app/templates/tables/user_card.html:104
-#: app/templates/tables/user_card.html:123
 msgid "Never"
 msgstr "Mai"
 
-#: app/blueprints/admin/routes.py:409 app/templates/tables/invite_card.html:5
 msgid "Expired"
 msgstr "Caducat"
 
-#: app/blueprints/admin/routes.py:417
 #, python-format
 msgid "in %(n)d d"
-msgstr ""
+msgstr "en %(n)d d"
 
-#: app/blueprints/admin/routes.py:419
 msgid "in 1 d"
-msgstr ""
+msgstr "en 1 d"
 
-#: app/blueprints/admin/routes.py:421
 #, python-format
 msgid "in %(n)d h"
-msgstr ""
+msgstr "en %(n)d h"
 
-#: app/blueprints/admin/routes.py:423
 #, python-format
 msgid "in %(n)d m"
-msgstr ""
+msgstr "en %(n)d m"
 
-#: app/blueprints/admin/routes.py:424
 msgid "soon"
-msgstr ""
+msgstr "aviat"
 
-#: app/blueprints/admin_accounts/routes.py:41
-#, fuzzy
+msgid "Enter a valid email address, or leave the field empty."
+msgstr "Introdueix una adreça electrònica vàlida o deixa el camp buit."
+
 msgid "Admin created"
-msgstr "Creat"
+msgstr "Admin creat"
 
-#: app/blueprints/admin_accounts/routes.py:68
 msgid "Admin updated"
-msgstr ""
+msgstr "Admin actualitzat"
 
-#: app/blueprints/admin_accounts/routes.py:168
+msgid "You cannot delete the last admin account."
+msgstr "No pots eliminar l'últim compte d'administrador."
+
+msgid ""
+"Other data, such as API keys, still belongs to this admin account. Remove it "
+"first, then delete the account."
+msgstr ""
+"Altres dades, com ara les claus API, encara pertanyen a aquest compte "
+"d'administrador. Suprimeix-les primer i després elimina el compte."
+
 #, python-brace-format
 msgid "All passkeys for {} have been reset"
-msgstr ""
+msgstr "Totes les contrassenyes per {} han estat reiniciades"
 
-#: app/blueprints/admin_accounts/routes.py:172
 #, python-brace-format
 msgid "Failed to reset passkeys for {}"
-msgstr ""
+msgstr "Error en restablir contrassenyes per a {}"
 
-#: app/blueprints/api_keys/routes.py:55
 msgid ""
-"No admin account found. Please set up a proper admin account before "
-"creating API keys."
+"No admin account found. Please set up a proper admin account before creating "
+"API keys."
 msgstr ""
+"No s'ha trobat cap compte administratiu. Si us plau, configureu un compte "
+"d'admin abans de crear claus API."
 
-#: app/blueprints/api_keys/routes.py:86
 msgid "Failed to create API key due to a database error."
 msgstr ""
+"No s'ha pogut crear la clau d'API a causa d'un error de la base de dades."
 
-#: app/blueprints/api_keys/routes.py:96
 msgid ""
-"API key created successfully. Please copy it now as it won't be shown "
-"again."
+"API key created successfully. Please copy it now as it won't be shown again."
 msgstr ""
+"Clau d'API creada correctament. Copia-la ara, ja que no es tornarà a mostrar."
 
-#: app/blueprints/api_keys/routes.py:138
 msgid "API key deleted successfully"
-msgstr ""
+msgstr "Clau d'API eliminada correctament"
 
-#: app/blueprints/auth/ldap_auth.py:15
-#, fuzzy
 msgid "LDAP authentication is not enabled"
-msgstr "Agents de notificació"
+msgstr "Autenticació LDAP no habilitada"
 
-#: app/blueprints/auth/ldap_auth.py:18
-#, fuzzy
 msgid "LDAP admin authentication is not allowed"
-msgstr "Agents de notificació"
+msgstr "L'autenticació d'admin LDAP no esta permesa"
 
-#: app/blueprints/auth/ldap_auth.py:30
+msgid ""
+"LDAP admin sign-in needs an admin group. Set the Admin Group DN in the LDAP "
+"settings."
+msgstr ""
+"L'inici de sessió d'administrador per LDAP necessita un grup "
+"d'administradors. Defineix el «DN del grup d'administradors» a la "
+"configuració d'LDAP."
+
 msgid "Invalid LDAP credentials"
-msgstr ""
+msgstr "Credencials LDAP invàlids"
 
-#: app/blueprints/auth/ldap_auth.py:36
 msgid "User DN not found in LDAP response"
-msgstr ""
+msgstr "DN d'usuari no trobat en la resposta de LDAP"
 
-#: app/blueprints/auth/ldap_auth.py:52
 msgid "User is not authorized as an administrator"
-msgstr ""
+msgstr "Usuario no està autoritzat com a administrador"
 
-#: app/blueprints/auth/ldap_auth.py:98
+msgid "Passkey required"
+msgstr "Cal una clau d'accés"
+
 msgid "Login successful"
-msgstr ""
+msgstr "Inici de sessió satisfactori"
 
-#: app/blueprints/auth/ldap_auth.py:104
-#, fuzzy
 msgid "LDAP authentication failed"
-msgstr "Agents de notificació"
+msgstr "Error en l'autenticació LDAP"
 
-#: app/blueprints/auth/routes.py:112
-#, fuzzy
+msgid "Sign in through Cloudflare Access to reach the admin pages."
+msgstr ""
+"Inicia la sessió a través de Cloudflare Access per accedir a les pàgines "
+"d'administració."
+
 msgid "Invalid username or password"
-msgstr "Nom d'usuari o contrassenya incorrecte"
+msgstr "Nom d'usuari o contrasenya incorrectes"
 
-#: app/blueprints/auth/routes.py:136
-msgid "No pending 2FA authentication"
-msgstr ""
-
-#: app/blueprints/auth/routes.py:150 app/templates/login.html:203
-#: app/templates/login.html:268 app/templates/login.html:272
-#, fuzzy
 msgid "Authentication failed"
-msgstr "Agents de notificació"
+msgstr "Error en l'autenticació"
 
-#: app/blueprints/connections/routes.py:52
-#: app/blueprints/connections/routes.py:188
 msgid "Connection type is required"
-msgstr ""
+msgstr "Es requereix un tipus de connexió"
 
-#: app/blueprints/connections/routes.py:65
 #, python-format
 msgid "Connection test failed: %(message)s"
-msgstr ""
+msgstr "La prova de connexió ha fallat: %(message)s"
 
-#: app/blueprints/connections/routes.py:75
 msgid "Connection test successful!"
-msgstr ""
+msgstr "La prova de connexió ha estat correcta!"
 
-#: app/blueprints/connections/routes.py:78
-#: app/blueprints/connections/routes.py:204
 msgid "Unknown connection type"
-msgstr ""
+msgstr "Tipus de connexió desconegut"
 
-#: app/blueprints/connections/routes.py:95
 msgid "Connection created successfully!"
-msgstr ""
+msgstr "Connexió creada amb èxit!"
 
-#: app/blueprints/connections/routes.py:124
 msgid "Connection updated successfully!"
-msgstr ""
+msgstr "Connexió actualitzada amb èxit!"
 
-#: app/blueprints/connections/routes.py:146
 msgid "Connection deleted successfully!"
-msgstr ""
+msgstr "Connexió esborrada correctament!"
 
-#: app/blueprints/connections/routes.py:165
 msgid "Please refresh the page and try again (CSRF token expired)"
 msgstr ""
+"Si us plau, actualitzeu la pàgina i torneu a provar (token CSRF expirat)"
 
-#: app/blueprints/connections/routes.py:170
 #, python-format
 msgid "Invalid form data: %(errors)s"
-msgstr ""
+msgstr "Dades del formulari invàlids: %(errors)s"
 
-#: app/blueprints/public/routes.py:141 app/blueprints/public/routes.py:158
 msgid ""
-"There was an issue setting up your access. Please contact your server "
-"admin."
+"There was an issue setting up your access. Please contact your server admin."
 msgstr ""
+"Hi ha hagut un problema per configurar el teu accés. Contacta "
+"l'administrador del servidor."
 
-#: app/blueprints/settings/routes.py:166 app/blueprints/settings/routes.py:269
+msgid "This invitation has already been used."
+msgstr "Aquesta invitació ja s'ha utilitzat."
+
+msgid "This invitation is being used right now. Try again later."
+msgstr ""
+"Aquesta invitació s'està utilitzant ara mateix. Torna-ho a provar més tard."
+
+msgid ""
+"Your Plex username is already used by another account on this server. Ask "
+"the server admin for help."
+msgstr ""
+"El teu nom d'usuari de Plex ja l'utilitza un altre compte d'aquest servidor. "
+"Demana ajuda a l'administrador del servidor."
+
+msgid "Your account could not be created. Contact the server administrator."
+msgstr ""
+"No s'ha pogut crear el teu compte. Contacta amb l'administrador del servidor."
+
+#, python-format
+msgid "Wizarr could not create your account on %(servers)s. Try again."
+msgstr ""
+"Wizarr no ha pogut crear el teu compte a %(servers)s. Torna-ho a provar."
+
 msgid "Settings saved successfully!"
-msgstr ""
+msgstr "Configuració guardada amb èxit!"
 
-#: app/blueprints/settings/routes.py:217 app/forms/settings.py:24
-#, fuzzy
 msgid "Server URL"
-msgstr "Mai"
+msgstr "URL del servidor"
 
-#: app/blueprints/settings/routes.py:220 app/forms/settings.py:25
 msgid "API Key"
-msgstr ""
+msgstr "Clau API"
 
-#: app/blueprints/settings/routes.py:220
-#, fuzzy
 msgid "Username/Password"
-msgstr "Nom d'usuari o contrassenya incorrecte"
+msgstr "Nom d'usuari / contrasenya"
 
-#: app/blueprints/settings/routes.py:223
 #, python-brace-format
 msgid "Missing required fields: {fields}"
-msgstr ""
+msgstr "Falten camps requerits: {fields}"
 
-#: app/blueprints/settings/routes.py:226 app/blueprints/settings/routes.py:236
-#: app/templates/components/passkey_error.html:12
 msgid "Error"
-msgstr ""
+msgstr "Error"
 
-#: app/blueprints/settings/routes.py:235
 msgid "Library scan failed"
 msgstr "Error en l'escaneig de la biblioteca"
 
-#: app/blueprints/settings/routes.py:293
 #, python-brace-format
 msgid "Successfully cleaned {count} expired user(s)."
-msgstr ""
+msgstr "S'han netejat {count} usuari(s) caducats."
 
-#: app/blueprints/settings/routes.py:298
 msgid "No expired users found to clean."
-msgstr ""
+msgstr "No s'han trobat usuaris caducats."
 
-#: app/blueprints/settings/routes.py:321 app/blueprints/settings/routes.py:350
-#: app/templates/settings/general.html:178
 msgid ""
 "Are you sure you want to clean all expired users? This action cannot be "
 "undone."
 msgstr ""
+"Estàs segur que vols netejar tots els usuaris caducats? Aquesta acció no es "
+"pot desfer."
 
-#: app/blueprints/settings/routes.py:323 app/blueprints/settings/routes.py:352
-#: app/templates/settings/general.html:167
-#: app/templates/settings/general.html:195
-#, fuzzy
 msgid "Clean Expired Users"
-msgstr "Expira"
+msgstr "Netejar usuaris caducats"
 
-#: app/blueprints/settings/routes.py:328
 #, python-brace-format
 msgid "Failed to clean expired users: {error}"
-msgstr ""
+msgstr "Error en netejar usuaris caducats: {error}"
 
-#: app/blueprints/settings/routes.py:407
 msgid "LDAP configuration saved successfully"
-msgstr ""
+msgstr "Configuració LDAP guardada amb èxit"
 
-#: app/blueprints/settings/routes.py:481
 msgid "LDAP not configured or disabled"
-msgstr ""
+msgstr "LDAP no configurat o desactivat"
 
-#: app/blueprints/settings/routes.py:491
 msgid "No groups found in LDAP"
-msgstr ""
+msgstr "No hi ha grups trobats a LDAP"
 
-#: app/blueprints/settings/routes.py:547
 msgid "LDAP is not configured"
-msgstr ""
+msgstr "LDAP no està configurat"
 
-#: app/blueprints/settings/routes.py:556
 #, python-format
 msgid "Failed to list LDAP users: %(error)s"
-msgstr ""
+msgstr "Error per llistar usuaris LDAP: %(error)s"
 
-#: app/blueprints/setup/routes.py:74
+msgid ""
+"This Wizarr instance has no admin account. On the server, run the recovery "
+"tool and choose option 4 to create one."
+msgstr ""
+"Aquesta instància de Wizarr no té cap compte d'administrador. Al servidor, "
+"executa l'eina de recuperació i tria l'opció 4 per crear-ne un."
+
 msgid "Admin account created – welcome!"
-msgstr ""
+msgstr "Compte d'aministrador creat- benvingut!"
 
-#: app/blueprints/wizard/routes.py:66
 msgid ""
 "Your invitation has expired or is no longer valid. Please request a new "
 "invitation."
 msgstr ""
+"La teva invitació ha caducat o ja no és vàlida. Sol·licita una nova "
+"invitació."
 
-#: app/blueprints/wizard/routes.py:331 app/blueprints/wizard/routes.py:1241
-#: app/blueprints/wizard/routes.py:1404
 msgid "Error Loading Step"
-msgstr ""
+msgstr "Error en carregar l'etapa"
 
-#: app/blueprints/wizard/routes.py:334 app/blueprints/wizard/routes.py:1244
-#: app/blueprints/wizard/routes.py:1407
 msgid ""
-"This step could not be loaded. Please contact the administrator or skip "
-"to the next step."
+"This step could not be loaded. Please contact the administrator or skip to "
+"the next step."
 msgstr ""
+"Aquesta etapa no s'ha pogut carregar. Contacta amb l'administrador o salta a "
+"la següent etapa."
 
-#: app/blueprints/wizard/routes.py:549 app/blueprints/wizard/routes.py:556
-#: app/blueprints/wizard/routes.py:660 app/blueprints/wizard/routes.py:1142
-#: app/blueprints/wizard/routes.py:1150
-#, fuzzy
 msgid "Invalid or expired invitation"
-msgstr "Invitació no vàlida"
+msgstr "Invitació invàlida o caducada"
 
-#: app/blueprints/wizard/routes.py:609 app/blueprints/wizard/routes.py:775
 msgid ""
-"No media servers are configured. Please contact the administrator to set "
-"up a media server."
+"No media servers are configured. Please contact the administrator to set up "
+"a media server."
 msgstr ""
+"No s'han configurat els servidors multimèdia. Si us plau, poseu-vos en "
+"contacte amb l'administrador per configurar un servidor de mitjans."
 
-#: app/blueprints/wizard/routes.py:626
 msgid "Unable to load wizard steps. Proceeding to invitation acceptance."
 msgstr ""
+"No s'han pogut carregar els passos de l'assistent. Anar a acceptació "
+"d'invitació."
 
-#: app/blueprints/wizard/routes.py:650 app/blueprints/wizard/routes.py:987
-#: app/blueprints/wizard/routes.py:1263 app/templates/wizard/steps.html:21
-#, fuzzy
 msgid "Continue to Invite"
-msgstr "Invitació ràpida"
+msgstr "Continua per convidar"
 
-#: app/blueprints/wizard/routes.py:703
-msgid "Please log in to continue"
+msgid ""
+"Unable to load wizard steps. Setup complete! Welcome to your media server."
 msgstr ""
+"No s'han pogut carregar els passos de l'assistent. Configuració completa! "
+"Benvingut al teu servidor de media."
 
-#: app/blueprints/wizard/routes.py:815
-msgid "Unable to load wizard steps. Setup complete! Welcome to your media server."
-msgstr ""
-
-#: app/blueprints/wizard/routes.py:863
 msgid "Setup complete! Welcome to your media server."
-msgstr ""
+msgstr "Configuració completa! Benvingut al teu servidor de media."
 
-#: app/blueprints/wizard/routes.py:972
 msgid "Unable to load wizard configuration. Please try again."
 msgstr ""
+"No s'ha pogut carregar la configuració de l'assistent. Si us plau, intenti-"
+"ho novament."
 
-#: app/blueprints/wizard/routes.py:1120
 msgid "Unable to load wizard bundle. Please try again."
 msgstr ""
+"No es pot carregar el paquet de l'assistent. Si us plau, intenti-ho novament."
 
-#: app/blueprints/wizard/routes.py:1171
 msgid "Unable to load wizard steps. Please try again."
 msgstr ""
+"No s'han pogut carregar els passos de l'assistent. Si us plau, intenti-ho "
+"novament."
 
-#: app/blueprints/wizard/routes.py:1364
 msgid "This bundle has no steps to preview."
-msgstr ""
+msgstr "Aquest paquet no té etapes per a la previsualització."
 
-#: app/blueprints/wizard_admin/routes.py:126
+msgid ""
+"Cannot save the change because it conflicts with other wizard data. Refresh "
+"the page and try again."
+msgstr ""
+"No es pot guardar el canvi perquè entra en conflicte amb altres dades de "
+"l'auxiliar. Actualitza la pàgina i torna-ho a provar."
+
 #, python-brace-format
 msgid "Cleaned up {} orphaned step(s)"
-msgstr ""
+msgstr "S'han netejat {} etapes òrfenes"
 
-#: app/blueprints/wizard_admin/routes.py:199
-#, fuzzy
 msgid "Step created"
-msgstr "Creat"
+msgstr "Etapa creada"
 
-#: app/blueprints/wizard_admin/routes.py:276
 msgid "Preset step created successfully"
-msgstr ""
+msgstr "Etapa preestablerta creada amb èxit"
 
-#: app/blueprints/wizard_admin/routes.py:284
 #, python-brace-format
 msgid "Error creating preset: {}"
-msgstr ""
+msgstr "Error de creació d'etapa preestablerta: {}"
 
-#: app/blueprints/wizard_admin/routes.py:320
 msgid "Step updated"
-msgstr ""
+msgstr "Etapa actualitzada"
 
-#: app/blueprints/wizard_admin/routes.py:358
-#, fuzzy
 msgid "Step deleted"
-msgstr "Predeterminat"
+msgstr "Etapa eliminada"
 
-#: app/blueprints/wizard_admin/routes.py:478
-#, fuzzy
 msgid "Bundle created"
-msgstr "Creat"
+msgstr "Paquet creat"
 
-#: app/blueprints/wizard_admin/routes.py:508
 msgid "Bundle updated"
-msgstr ""
+msgstr "Paquet actualitzat"
 
-#: app/blueprints/wizard_admin/routes.py:532
-#, fuzzy
 msgid "Bundle deleted"
-msgstr "Predeterminat"
+msgstr "Paquet eliminat"
 
-#: app/blueprints/wizard_admin/routes.py:684
 msgid "Steps added"
-msgstr ""
+msgstr "Etapes afegides"
 
-#: app/blueprints/wizard_admin/routes.py:696
 msgid "Orphaned step removed"
-msgstr ""
+msgstr "Etapa òrfena eliminada"
 
-#: app/blueprints/wizard_admin/routes.py:714
 #, python-brace-format
 msgid "No steps found for server type: {}"
-msgstr ""
+msgstr "No s'ha trobat cap etapa per al tipus de servidor següent: {}"
 
-#: app/blueprints/wizard_admin/routes.py:739
-#: app/blueprints/wizard_admin/routes.py:777
-#: app/blueprints/wizard_admin/routes.py:782
 #, python-brace-format
 msgid "Export failed: {}"
-msgstr ""
+msgstr "Exportació fallida: {}"
 
-#: app/blueprints/wizard_admin/routes.py:827
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Successfully imported {} items"
-msgstr "S'ha generat una invitació correctament!"
+msgstr "Importació amb èxit de {} articles"
 
-#: app/blueprints/wizard_admin/routes.py:831
 #, python-brace-format
 msgid " and updated {} existing items"
-msgstr ""
+msgstr " i s'han actualitzat {} elements existents"
 
-#: app/blueprints/wizard_admin/routes.py:836
-#: app/blueprints/wizard_admin/routes.py:843
 #, python-brace-format
 msgid "Import failed: {}"
-msgstr ""
+msgstr "Ha fallat la importació: {}"
 
-#: app/blueprints/wizard_admin/routes.py:841
 msgid "Invalid JSON file"
-msgstr ""
+msgstr "Fitxer JSON no vàlid"
 
-#: app/blueprints/wizard_admin/routes.py:906 app/services/wizard_reset.py:119
 #, python-brace-format
 msgid "Reset {} steps for {} (deleted {}, imported {})"
-msgstr ""
+msgstr "S'han restablert {} etapes de {} ({} suprimides, {} importades)"
 
-#: app/blueprints/wizard_admin/routes.py:916 app/services/wizard_reset.py:134
 #, python-brace-format
 msgid "Failed to reset steps: {}"
-msgstr ""
+msgstr "No s'han pogut restablir les etapes: {}"
 
-#: app/forms/admin.py:29
 msgid "Password must be at least 8 characters."
-msgstr ""
+msgstr "La contrasenya ha de tenir com a mínim 8 caràcters."
 
-#: app/forms/admin.py:34
 msgid ""
-"Password must contain at least one uppercase letter, one lowercase "
-"letter, and one number."
+"Password must contain at least one uppercase letter, one lowercase letter, "
+"and one number."
 msgstr ""
+"La contrasenya ha de contenir com a mínim una lletra majúscula, una "
+"minúscula i un número."
 
-#: app/forms/admin.py:43 app/forms/admin.py:57
-#: app/templates/admin/user_details_modal.html:66
-#: app/templates/hybrid-password-form.html:102 app/templates/login.html:75
-#: app/templates/modals/create-admin.html:22
-#: app/templates/modals/edit-admin.html:22
-#: app/templates/welcome-jellyfin.html:117
 msgid "Username"
 msgstr "Nom d'usuari"
 
-#: app/forms/admin.py:45 app/templates/choose-password.html:22
-#: app/templates/hybrid-password-form.html:134 app/templates/login.html:85
-#: app/templates/modals/create-admin.html:28 app/templates/profile.html:32
-#: app/templates/welcome-jellyfin.html:155
 msgid "Password"
-msgstr "Contrassenya"
+msgstr "Contrasenya"
 
-#: app/forms/admin.py:47 app/forms/admin.py:65
-#: app/templates/modals/create-admin.html:35
-#: app/templates/modals/edit-admin.html:37
-#, fuzzy
 msgid "Confirm password"
-msgstr "Contrassenya"
+msgstr "Confirma la contrasenya"
 
-#: app/forms/admin.py:50 app/forms/admin.py:68
-#, fuzzy
 msgid "Passwords must match."
-msgstr "Contrassenya"
+msgstr "Les contrasenyes han de coincidir."
 
-#: app/forms/admin.py:62 app/templates/password-reset-form.html:36
-#: app/templates/profile.html:53
-#, fuzzy
 msgid "New Password"
-msgstr "Contrassenya"
+msgstr "Contrasenya nova"
 
-#: app/forms/admin.py:79
-#, fuzzy
 msgid "Please confirm the new password."
-msgstr "Contrassenya"
+msgstr "Confirma la contrasenya nova."
 
-#: app/forms/settings.py:10
-#, fuzzy
+#, python-format
+msgid ""
+"This LDAP filter is not valid. Enter one complete filter in parentheses, for "
+"example %(example)s."
+msgstr ""
+"Aquest filtre LDAP no és vàlid. Introdueix un sol filtre complet entre "
+"parèntesis, per exemple %(example)s."
+
+msgid "User Sync Filter"
+msgstr "Filtre de sincronització d'usuaris"
+
+msgid "Choose an admin group to allow admin login via LDAP."
+msgstr ""
+"Tria un grup d'administradors per permetre l'inici de sessió d'administrador "
+"per LDAP."
+
 msgid "Server Type"
-msgstr "Mai"
+msgstr "Tipus de servidor"
 
-#: app/forms/settings.py:23
-#, fuzzy
 msgid "Server Name"
-msgstr "Nom d'usuari"
+msgstr "Nom del servidor"
 
-#: app/forms/settings.py:26
-#, fuzzy
 msgid "RomM Username"
-msgstr "Nom d'usuari"
+msgstr "Nom d'usuari de RomM"
 
-#: app/forms/settings.py:27
-#, fuzzy
 msgid "RomM Password"
-msgstr "Contrassenya"
+msgstr "Contrasenya de RomM"
 
-#: app/forms/settings.py:28 app/templates/admin/user_details_modal.html:74
-#: app/templates/tables/invite_card.html:143
 msgid "Libraries"
 msgstr "Biblioteques"
 
-#: app/forms/settings.py:30 app/forms/settings.py:46
-#: app/templates/admin/user_modal.html:87 app/templates/modals/invite.html:220
-#: app/templates/modals/invite.html:254 app/templates/modals/invite.html:297
-#: app/templates/modals/invite.html:331 app/templates/modals/invite.html:343
 msgid "Allow Downloads"
 msgstr "Permet les baixades"
 
-#: app/forms/settings.py:33 app/templates/admin/user_modal.html:112
 msgid "Allow Live TV"
-msgstr ""
+msgstr "Permet la TV en directe"
 
-#: app/forms/settings.py:36
-msgid "Overseerr/Ombi URL"
-msgstr ""
+msgid "Seerr/Ombi URL"
+msgstr "URL de Seerr/Ombi"
 
-#: app/forms/settings.py:38
-#, fuzzy
 msgid "Ombi API Key"
-msgstr "Predeterminat"
+msgstr "Clau API d'Ombi"
 
-#: app/forms/settings.py:39
 msgid "Discord ID"
-msgstr ""
+msgstr "ID de Discord"
 
-#: app/forms/settings.py:40
 msgid "External URL"
-msgstr ""
+msgstr "URL extern"
 
-#: app/services/servers.py:16
+msgid ""
+"This page is out of date or your session expired. Reload the page and try "
+"again."
+msgstr ""
+"Aquesta pàgina no està actualitzada o la teva sessió ha caducat. Torna a "
+"carregar la pàgina i torna-ho a provar."
+
+#, python-format
+msgid "Too many attempts. Wait %(seconds)s seconds and try again."
+msgstr "Massa intents. Espera %(seconds)s segons i torna-ho a provar."
+
+msgid ""
+"Wizarr does not connect to link-local or cloud metadata addresses "
+"(169.254.x.x, fe80::/10, fd00:ec2::254, 100.100.100.200). Use the LAN "
+"address or the host name of the server."
+msgstr ""
+"Wizarr no es connecta a adreces d'enllaç local ni de metadades del núvol "
+"(169.254.x.x, fe80::/10, fd00:ec2::254, 100.100.100.200). Fes servir "
+"l'adreça LAN o el nom d'amfitrió del servidor."
+
+msgid "The URL is not valid."
+msgstr "L'URL no és vàlid."
+
+msgid "The URL must start with http:// or https://."
+msgstr "L'URL ha de començar per http:// o https://."
+
+msgid "The URL must include a host name or an IP address."
+msgstr "L'URL ha d'incloure un nom d'amfitrió o una adreça IP."
+
+msgid ""
+"The server redirected to a different host or port. Wizarr does not follow "
+"it. Enter the address that the server redirects to."
+msgstr ""
+"El servidor ha redirigit a un amfitrió o port diferent. Wizarr no segueix la "
+"redirecció. Introdueix l'adreça a la qual redirigeix el servidor."
+
 #, python-format
 msgid "Server returned status code %(status_code)s"
-msgstr ""
+msgstr "El servidor ha retornat el codi d'estat %(status_code)s"
 
-#: app/services/servers.py:27
 #, python-format
 msgid "%(server_type)s server returned an error: %(error)s"
-msgstr ""
+msgstr "El servidor %(server_type)s ha retornat un error: %(error)s"
 
-#: app/services/servers.py:34
 #, python-format
 msgid ""
-"Could not connect to the %(server_type)s server. Please check if the "
-"server is running and the URL is correct."
+"Could not connect to the %(server_type)s server. Please check if the server "
+"is running and the URL is correct."
 msgstr ""
+"No s'ha pogut connectar al servidor %(server_type)s. Comprova que el "
+"servidor s'estigui executant i que l'URL sigui correcte."
 
-#: app/services/servers.py:40
 #, python-format
 msgid ""
-"Connection to %(server_type)s server timed out. Please check if the "
-"server is running and accessible."
+"Connection to %(server_type)s server timed out. Please check if the server "
+"is running and accessible."
 msgstr ""
+"S'ha esgotat el temps de connexió al servidor %(server_type)s. Comprova que "
+"el servidor s'estigui executant i que hi puguis accedir."
 
-#: app/services/servers.py:46
 #, python-format
 msgid ""
-"An error occurred while connecting to the %(server_type)s server: "
+"An error occurred while connecting to the %(server_type)s server: %(error)s"
+msgstr ""
+"S'ha produït un error en connectar al servidor %(server_type)s: %(error)s"
+
+#, python-format
+msgid ""
+"An unexpected error occurred while connecting to the %(server_type)s server: "
 "%(error)s"
 msgstr ""
+"S'ha produït un error inesperat en connectar al servidor %(server_type)s: "
+"%(error)s"
 
-#: app/services/servers.py:53
-#, python-format
-msgid ""
-"An unexpected error occurred while connecting to the %(server_type)s "
-"server: %(error)s"
-msgstr ""
-
-#: app/services/servers.py:66
 msgid "Plex"
-msgstr ""
+msgstr "Plex"
 
-#: app/services/servers.py:80
 msgid "Jellyfin"
-msgstr ""
+msgstr "Jellyfin"
 
-#: app/services/servers.py:87
 msgid "Emby"
-msgstr ""
+msgstr "Emby"
 
-#: app/services/servers.py:113
 msgid "Audiobookshelf"
-msgstr ""
+msgstr "Audiobookshelf"
 
-#: app/services/servers.py:143
 msgid "RomM"
-msgstr ""
+msgstr "RomM"
 
-#: app/services/servers.py:168
 msgid "Komga"
-msgstr ""
+msgstr "Komga"
 
-#: app/services/servers.py:220
 msgid "Kavita"
-msgstr ""
+msgstr "Kavita"
 
-#: app/services/servers.py:275
 msgid "Navidrome"
-msgstr ""
+msgstr "Navidrome"
 
-#: app/services/servers.py:297
-msgid "Invalid API token or insufficient permissions."
-msgstr ""
+msgid "Invalid API token, or the token does not have the 'user:read' ACL."
+msgstr "El testimoni de l'API no és vàlid o no té l'ACL 'user:read'."
 
-#: app/services/servers.py:299
-msgid "API token lacks required permissions."
-msgstr ""
-
-#: app/services/servers.py:304
 msgid "Could not connect to Drop server."
-msgstr ""
+msgstr "No s'ha pogut connectar al servidor Drop."
 
-#: app/services/servers.py:306
 msgid "Connection to Drop server timed out."
-msgstr ""
+msgstr "S'ha esgotat el temps de connexió al servidor Drop."
 
-#: app/services/servers.py:309
 msgid "Drop API not found. Check the server URL."
-msgstr ""
+msgstr "API de Drop no trobada. Comproveu l'URL del servidor."
 
-#: app/services/servers.py:312
 msgid "Drop"
-msgstr ""
+msgstr "Drop"
 
-#: app/services/wizard_reset.py:99
 #, python-brace-format
 msgid "No default steps found for server type: {}"
 msgstr ""
+"No s'ha trobat cap etapa predeterminada per al tipus de servidor següent: {}"
 
-#: app/templates/admin.html:3 app/templates/admin/user_details_modal.html:104
+msgid "This username is already taken. Choose another username."
+msgstr "Aquest nom d'usuari ja està en ús. Tria un altre nom d'usuari."
+
+msgid "Please correct the highlighted fields."
+msgstr "Si us plau, corregeix els camps ressaltats."
+
 msgid "Admin"
 msgstr "Administrador"
 
-#: app/templates/admin.html:133
-msgid "Profile"
-msgstr ""
-
-#: app/templates/admin.html:144
-msgid "Logout"
-msgstr ""
-
-#: app/templates/choose-password.html:10
-msgid "Complete your access"
-msgstr ""
-
-#: app/templates/choose-password.html:15
-msgid "Choose a password for the remaining servers"
-msgstr ""
-
-#: app/templates/choose-password.html:33
-#: app/templates/hybrid-password-form.html:150
-#: app/templates/password-reset-form.html:50
-#: app/templates/welcome-jellyfin.html:174
 #, fuzzy
+msgid ""
+"Wizarr receives requests through a reverse proxy, but TRUST_PROXY_HEADERS is "
+"off. The rate limits then count all visitors together. Set "
+"TRUST_PROXY_HEADERS=true when only the proxy can reach Wizarr."
+msgstr ""
+"Wizarr rep les peticions a través d'un proxy invers, però "
+"TRUST_PROXY_HEADERS està desactivat. Per això, els límits de freqüència "
+"compten tots els visitants junts. Estableix TRUST_PROXY_HEADERS=true quan "
+"només el proxy pugui accedir a Wizarr."
+
+msgid "Read more"
+msgstr "Llegeix més"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "Logout"
+msgstr "Sortir"
+
+msgid "Complete your access"
+msgstr "Completa el teu accés"
+
+msgid "Choose a password for the remaining servers"
+msgstr "Tria una contrasenya pels servidors restants"
+
 msgid "Confirm Password"
-msgstr "Contrassenya"
+msgstr "Confirma la contrasenya"
 
-#: app/templates/choose-password.html:50
 msgid "Generate a strong random password instead"
-msgstr ""
+msgstr "Generar una contrasenya aleatòria segura"
 
-#: app/templates/choose-password.html:55
 msgid "Continue"
-msgstr ""
+msgstr "Continuar"
 
-#: app/templates/hybrid-password-form.html:9
+msgid "Invitation Code"
+msgstr "Codi d'invitació"
+
+msgid "Wizarr"
+msgstr "Wizarr"
+
+msgid "Enter Code to Continue"
+msgstr "Introdueix el codi per continuar"
+
+msgid "Enter your code"
+msgstr "Introdueix el teu codi"
+
 msgid "Complete your account setup for local servers"
-msgstr ""
+msgstr "Completa la configuració del teu compte pels servidors locals"
 
-#: app/templates/hybrid-password-form.html:15
 msgid "Complete Your Account Setup"
-msgstr ""
+msgstr "Completa la configuració del compte"
 
-#: app/templates/hybrid-password-form.html:30
 msgid "Plex Authentication Complete!"
-msgstr ""
+msgstr "Autenticació de Plex Completa!"
 
-#: app/templates/hybrid-password-form.html:31
 msgid "Now please set a password for your local server accounts."
 msgstr ""
+"Ara, si us plau, estableix una contrasenya per als teus comptes del servidor "
+"local."
 
-#: app/templates/hybrid-password-form.html:38
-#, fuzzy
 msgid "Local Servers"
-msgstr "Mai"
+msgstr "Servidors locals"
 
-#: app/templates/hybrid-password-form.html:72
 msgid "Set Password for Local Servers"
-msgstr ""
+msgstr "Estableix una contrasenya pels servidors locals"
 
-#: app/templates/hybrid-password-form.html:86
 msgid "Error!"
-msgstr ""
+msgstr "Error!"
 
-#: app/templates/hybrid-password-form.html:107
-#, fuzzy
 msgid "Your username"
-msgstr "Nom d'usuari"
+msgstr "El teu nom d'usuari"
 
-#: app/templates/hybrid-password-form.html:119
 msgid "Email Address"
-msgstr ""
+msgstr "Adreça de Correu electrònic"
 
-#: app/templates/hybrid-password-form.html:125
 msgid "your.email@example.com"
-msgstr ""
+msgstr "el teu.correu@exemple.com"
 
-#: app/templates/hybrid-password-form.html:139
-#, fuzzy
 msgid "Your password"
-msgstr "Contrassenya"
+msgstr "La teva contrasenya"
 
-#: app/templates/hybrid-password-form.html:156
-#: app/templates/welcome-jellyfin.html:177
 msgid "Confirm your password"
-msgstr ""
+msgstr "Confirmar la contrasenya"
 
-#: app/templates/hybrid-password-form.html:174
 msgid "I agree to the"
-msgstr ""
+msgstr "Accepto els"
 
-#: app/templates/hybrid-password-form.html:177
 msgid "Terms and Conditions"
-msgstr ""
+msgstr "Termes i condicions"
 
-#: app/templates/hybrid-password-form.html:185
 msgid "Complete Setup"
-msgstr ""
+msgstr "Completa la configuració"
 
-#: app/templates/hybrid-password-form.html:195
-#, fuzzy
 msgid "Setting up..."
-msgstr "Configuració"
+msgstr "S'està configurant..."
 
-#: app/templates/hybrid-password-form.html:201
 msgid "What happens next?"
-msgstr ""
+msgstr "Què passarà ara?"
 
-#: app/templates/hybrid-password-form.html:203
 msgid "Your Plex account is already set up and ready to use"
-msgstr ""
+msgstr "El teu compte de Plex ja està configurat i a punt"
 
-#: app/templates/hybrid-password-form.html:204
 msgid "This password will be used to create accounts on your local servers"
 msgstr ""
+"Aquesta contrasenya s'utilitzarà per crear comptes als teus servidors locals"
 
-#: app/templates/hybrid-password-form.html:205
 msgid "You'll be redirected to the setup wizard to complete configuration"
-msgstr ""
+msgstr "Se't redirigirà a l'auxiliar de configuració per acabar-la"
 
-#: app/templates/hybrid-password-form.html:211
 msgid "Only want to use Plex?"
-msgstr ""
+msgstr "Només vols fer servir Plex?"
 
-#: app/templates/hybrid-password-form.html:214
 msgid "Skip local servers"
-msgstr ""
+msgstr "Omet els servidors locals"
 
-#: app/templates/hybrid-password-form.html:229
-#, fuzzy
 msgid "Password too short"
-msgstr "Contrassenya"
+msgstr "La contrasenya és massa curta"
 
-#: app/templates/hybrid-password-form.html:232
 msgid "Password strength: Medium"
-msgstr ""
+msgstr "Seguretat de la contrasenya: mitjana"
 
-#: app/templates/hybrid-password-form.html:235
 msgid "Password strength: Strong"
-msgstr ""
+msgstr "Seguretat de la contrasenya: alta"
 
-#: app/templates/hybrid-password-form.html:247
 msgid "Passwords do not match"
-msgstr ""
+msgstr "Les contrasenyes no coincideixen"
 
-#: app/templates/invalid-invite.html:10
-#: app/templates/password-reset-error.html:9
-#: app/templates/password-reset-success.html:9
-#, fuzzy
-msgid "Wizarr"
-msgstr "Configurar Wizarr"
-
-#: app/templates/invalid-invite.html:15
 msgid "Invalid Invitation"
 msgstr "Invitació no vàlida"
 
-#: app/templates/invalid-invite.html:19
-msgid "This invitation link is no longer valid. Please request a new invitation."
+msgid ""
+"This invitation link is no longer valid. Please request a new invitation."
 msgstr ""
+"Aquest enllaç d'invitació ja no és vàlid. Sol·licita una invitació nova."
 
-#: app/templates/login.html:14
 msgid "Two-Factor Authentication"
-msgstr ""
+msgstr "Autenticació de dos factors"
 
-#: app/templates/login.html:16
 msgid "Login"
 msgstr "Iniciar sessió"
 
-#: app/templates/login.html:21
 msgid "This is the administrator login page."
-msgstr ""
+msgstr "Aquesta és la pàgina d'inici de sessió de l'administrador."
 
-#: app/templates/login.html:23
 msgid "Go to your media server instead"
-msgstr ""
+msgstr "Ves al teu servidor multimèdia"
 
-#: app/templates/login.html:43
 #, python-brace-format
 msgid "Welcome back, {}!"
-msgstr ""
+msgstr "Ben tornat, {}!"
 
-#: app/templates/login.html:45
 msgid "Please authenticate with your passkey to complete login."
-msgstr ""
+msgstr "Autentica't amb la teva clau d'accés per completar l'inici de sessió."
 
-#: app/templates/login.html:60
-#, fuzzy
 msgid "Authentication Method"
-msgstr "Agents de notificació"
+msgstr "Mètode d'autenticació"
 
-#: app/templates/login.html:66
-#, fuzzy
 msgid "Local Account"
-msgstr "Crea un compte"
+msgstr "Compte local"
 
-#: app/templates/login.html:67 app/templates/settings/index.html:125
 msgid "LDAP"
-msgstr ""
+msgstr "LDAP"
 
-#: app/templates/login.html:103
 msgid "Remember me"
 msgstr "Recorda'm"
 
-#: app/templates/login.html:110
 msgid "Sign in"
 msgstr "Registrar-se"
 
-#: app/templates/login.html:128
 msgid "Authenticate with Passkey"
-msgstr ""
+msgstr "Autentica't amb la clau d'accés"
 
-#: app/templates/login.html:140
 msgid "Back to Login"
-msgstr ""
+msgstr "Torna a l'inici de sessió"
 
-#: app/templates/login.html:149
 msgid "Or"
-msgstr ""
+msgstr "O"
 
-#: app/templates/login.html:162 app/templates/login.html:284
 msgid "Sign in with Passkey"
-msgstr ""
+msgstr "Inicia la sessió amb una clau d'accés"
 
-#: app/templates/login.html:189
 msgid "Authenticating..."
-msgstr ""
+msgstr "S'està autenticant..."
 
-#: app/templates/login.html:262
 msgid "Failed to complete 2FA login"
-msgstr ""
+msgstr "No s'ha pogut completar l'inici de sessió amb 2FA"
 
-#: app/templates/login.html:277
 msgid "Passkey authentication failed. Please try again or use your password."
 msgstr ""
+"Ha fallat l'autenticació amb clau d'accés. Torna-ho a provar o fes servir la "
+"contrasenya."
 
-#: app/templates/password-reset-error.html:25
-#, fuzzy
 msgid "Password Reset Error"
-msgstr "Contrassenya"
+msgstr "Error en restablir la contrasenya"
 
-#: app/templates/password-reset-error.html:29
-#: app/templates/password-reset-form.html:29
 msgid "Error:"
-msgstr ""
+msgstr "Error:"
 
-#: app/templates/password-reset-error.html:32
 msgid "This password reset link is invalid."
-msgstr ""
+msgstr "Aquest enllaç de restabliment de contrasenya no és vàlid."
 
-#: app/templates/password-reset-error.html:34
 msgid "This password reset link has already been used."
-msgstr ""
+msgstr "Aquest enllaç de restabliment de contrasenya ja s'ha utilitzat."
 
-#: app/templates/password-reset-error.html:36
 msgid "This password reset link has expired."
-msgstr ""
+msgstr "Aquest enllaç de restabliment de contrasenya ha caducat."
 
-#: app/templates/password-reset-error.html:38
 msgid "This password reset link is malformed."
-msgstr ""
+msgstr "Aquest enllaç de restabliment de contrasenya està mal format."
 
-#: app/templates/password-reset-error.html:40
 msgid "This password reset link is no longer valid."
-msgstr ""
+msgstr "Aquest enllaç de restabliment de contrasenya ja no és vàlid."
 
-#: app/templates/password-reset-error.html:45
 msgid ""
 "Please contact your server administrator to request a new password reset "
 "link."
 msgstr ""
+"Contacta amb l'administrador del servidor per demanar un enllaç nou de "
+"restabliment de contrasenya."
 
-#: app/templates/password-reset-error.html:47
 msgid "Code:"
-msgstr ""
+msgstr "Codi:"
 
-#: app/templates/password-reset-error.html:51
 msgid "Common reasons for this error:"
-msgstr ""
+msgstr "Motius habituals d'aquest error:"
 
-#: app/templates/password-reset-error.html:53
 msgid "The link has already been used"
-msgstr ""
+msgstr "L'enllaç ja s'ha utilitzat"
 
-#: app/templates/password-reset-error.html:54
 msgid "The link has expired (24 hour limit)"
-msgstr ""
+msgstr "L'enllaç ha caducat (límit de 24 hores)"
 
-#: app/templates/password-reset-error.html:55
 msgid "The link was not copied correctly"
-msgstr ""
+msgstr "L'enllaç no s'ha copiat correctament"
 
-#: app/templates/password-reset-form.html:9
-#, fuzzy
 msgid "Reset Your Password"
-msgstr "Contrassenya"
+msgstr "Restableix la teva contrasenya"
 
-#: app/templates/password-reset-form.html:15
-#, fuzzy
 msgid "Choose a new password"
-msgstr "Contrassenya"
+msgstr "Tria una contrasenya nova"
 
-#: app/templates/password-reset-form.html:18
-#, fuzzy
 msgid "For user:"
-msgstr "Inici"
+msgstr "Per a l'usuari:"
 
-#: app/templates/password-reset-form.html:22
 msgid "This link expires on"
-msgstr ""
+msgstr "Aquest enllaç caduca el"
 
-#: app/templates/password-reset-form.html:43
 msgid "Enter new password (8-128 characters)"
-msgstr ""
+msgstr "Introdueix la contrasenya nova (8-128 caràcters)"
 
-#: app/templates/password-reset-form.html:57
-#, fuzzy
 msgid "Confirm new password"
-msgstr "Contrassenya"
+msgstr "Confirma la contrasenya nova"
 
-#: app/templates/password-reset-form.html:62
-#, fuzzy
 msgid "Password must be:"
-msgstr "Contrassenya"
+msgstr "La contrasenya ha de ser:"
 
-#: app/templates/password-reset-form.html:64
 msgid "Between 8 and 128 characters"
-msgstr ""
+msgstr "Entre 8 i 128 caràcters"
 
-#: app/templates/password-reset-form.html:65
 msgid "Match the confirmation"
-msgstr ""
+msgstr "Ha de coincidir amb la confirmació"
 
-#: app/templates/password-reset-form.html:70
-#, fuzzy
 msgid "Reset Password"
-msgstr "Contrassenya"
+msgstr "Restableix la contrasenya"
 
-#: app/templates/password-reset-success.html:24
 msgid "Password Reset Successful!"
-msgstr ""
+msgstr "S'ha restablert la contrasenya!"
 
-#: app/templates/password-reset-success.html:28
-#, fuzzy
 msgid "The password for"
-msgstr "Contrassenya"
+msgstr "La contrasenya de"
 
-#: app/templates/password-reset-success.html:28
 msgid "has been successfully reset."
-msgstr ""
+msgstr "s'ha restablert correctament."
 
-#: app/templates/password-reset-success.html:31
 msgid "You can now use your new password to log in to your media server."
 msgstr ""
+"Ja pots fer servir la contrasenya nova per iniciar la sessió al teu servidor "
+"multimèdia."
 
-#: app/templates/password-reset-success.html:36
 msgid "What's next?"
-msgstr ""
+msgstr "I ara què?"
 
-#: app/templates/password-reset-success.html:37
 msgid "Log in to your media server with your username and new password."
 msgstr ""
+"Inicia la sessió al teu servidor multimèdia amb el teu nom d'usuari i la "
+"contrasenya nova."
 
-#: app/templates/profile.html:17
+msgid "Signing you in"
+msgstr "S'està iniciant la sessió"
+
+msgid "Finishing up with Plex. This only takes a moment."
+msgstr "S'està completant l'inici de sessió amb Plex. Només serà un moment."
+
+msgid "Back to your invitation"
+msgstr "Torna a la teva invitació"
+
+msgid "Nothing to finish"
+msgstr "No hi ha res per completar"
+
+msgid "Open your invitation link again to sign in with Plex."
+msgstr "Torna a obrir l'enllaç d'invitació per iniciar la sessió amb Plex."
+
+msgid "All set"
+msgstr "Tot a punt"
+
+msgid "Taking you to the next step..."
+msgstr "T'estem portant a l'etapa següent..."
+
+msgid "Sign-in failed"
+msgstr "No s'ha pogut iniciar la sessió"
+
+msgid "That took too long"
+msgstr "Ha trigat massa"
+
+msgid "We did not hear back from Plex. Please try signing in again."
+msgstr "No hem rebut resposta de Plex. Torna a provar d'iniciar la sessió."
+
 msgid "Administrator"
-msgstr ""
+msgstr "Administrador"
 
-#: app/templates/profile.html:34
 msgid "Change your account password for security."
-msgstr ""
+msgstr "Canvia la contrasenya del teu compte per seguretat."
 
-#: app/templates/profile.html:42
-#, fuzzy
 msgid "Current Password"
-msgstr "Contrassenya"
+msgstr "Contrasenya actual"
 
-#: app/templates/profile.html:64
 msgid "Confirm New Password"
-msgstr ""
+msgstr "Confirma la contrasenya nova"
 
-#: app/templates/profile.html:74
-#, fuzzy
 msgid "Change Password"
-msgstr "Contrassenya"
+msgstr "Canvia la contrasenya"
 
-#: app/templates/user-plex-login.html:9 app/templates/welcome-jellyfin.html:9
 #, python-format
 msgid "You've been invited to join the %(name)s server!"
 msgstr "T'han convidat a unir-te al servidor %(name)s!"
 
-#: app/templates/user-plex-login.html:50 app/templates/welcome-jellyfin.html:40
 msgid "You've been invited!"
-msgstr ""
+msgstr "T'han convidat!"
 
-#: app/templates/user-plex-login.html:54 app/templates/welcome-jellyfin.html:45
-#, fuzzy
 msgid "To join"
-msgstr "Uneix-te"
+msgstr "Per unir-te"
 
-#: app/templates/user-plex-login.html:59 app/templates/welcome-jellyfin.html:51
 msgid "Join the ultimate media server experience."
-msgstr ""
+msgstr "Uneix-te a la millor experiència de servidor multimèdia."
 
-#: app/templates/user-plex-login.html:67
-#, fuzzy
-msgid "Enter Code to Continue"
-msgstr "Convida cadena de codi"
-
-#: app/templates/user-plex-login.html:68
-#, fuzzy
-msgid "Invitation Code"
-msgstr "Codi d'invitació"
-
-#: app/templates/user-plex-login.html:79 app/templates/user-plex-login.html:94
-#, fuzzy
-msgid "Enter your code"
-msgstr "Codi d'invitació"
-
-#: app/templates/user-plex-login.html:108
-#, fuzzy
 msgid "Join Server"
-msgstr "Uneix-te al servidor de Plex"
+msgstr "Uneix-te al servidor"
 
-#: app/templates/user-plex-login.html:115
-#: app/templates/welcome-jellyfin.html:226
 msgid "Secure invitation system powered by Wizarr"
-msgstr ""
+msgstr "Sistema d'invitacions segur amb la tecnologia de Wizarr"
 
-#: app/templates/users.html:3
+msgid "Pop-up blocked. Allow pop-ups for this site and try again."
+msgstr ""
+"S'ha bloquejat la finestra emergent. Permet les finestres emergents en "
+"aquest lloc i torna-ho a provar."
+
+msgid "Sign-in cancelled. Hit Join Server to try again."
+msgstr ""
+"S'ha cancel·lat l'inici de sessió. Prem «Uneix-te al servidor» per tornar-ho "
+"a provar."
+
+msgid "Plex sign-in failed. Try again, or contact your server admin."
+msgstr ""
+"Ha fallat l'inici de sessió amb Plex. Torna-ho a provar o contacta amb "
+"l'administrador del servidor."
+
 msgid "Invite User"
 msgstr "Convidar l'usuari"
 
-#: app/templates/welcome-jellyfin.html:73
-#: app/templates/welcome-jellyfin.html:78
-#, fuzzy
 msgid "Accept Invitation"
-msgstr "Crear Invitació"
+msgstr "Accepta la invitació"
 
-#: app/templates/welcome-jellyfin.html:74
 msgid "Get ready to join the magic"
-msgstr ""
+msgstr "Prepara't per unir-te a la màgia"
 
-#: app/templates/welcome-jellyfin.html:91
-#: app/templates/welcome-jellyfin.html:206
-#, fuzzy
 msgid "Create Account"
 msgstr "Crea un compte"
 
-#: app/templates/welcome-jellyfin.html:92
-#, fuzzy
 msgid "Set up your magical account"
-msgstr "Crea un Compte"
+msgstr "Configura el teu compte màgic"
 
-#: app/templates/welcome-jellyfin.html:120
 msgid "Enter your username"
-msgstr ""
+msgstr "Introdueix el teu nom d'usuari"
 
-#: app/templates/welcome-jellyfin.html:136
 msgid "Email"
 msgstr "Correu electrònic"
 
-#: app/templates/welcome-jellyfin.html:139
 msgid "Enter your email"
-msgstr ""
+msgstr "Introdueix el teu correu electrònic"
 
-#: app/templates/welcome-jellyfin.html:158
-#, fuzzy
 msgid "Create a password"
-msgstr "Crea un compte"
+msgstr "Crea una contrasenya"
 
-#: app/templates/tables/user_card.html:150
-#: app/templates/welcome-jellyfin.html:193
 msgid "Invite Code"
 msgstr "Codi d'invitació"
 
-#: app/templates/welcome-jellyfin.html:196
-#, fuzzy
 msgid "Enter invite code"
-msgstr "Codi d'invitació"
+msgstr "Introdueix el codi d'invitació"
 
-#: app/templates/welcome-jellyfin.html:216
-#, fuzzy
 msgid "Creating account..."
-msgstr "Crea un compte"
+msgstr "S'està creant el compte..."
 
-#: app/templates/admin/accepted_invites_card.html:12
 msgid "Latest Accepted Invites"
-msgstr ""
+msgstr "Últimes invitacions acceptades"
 
-#: app/templates/admin/accepted_invites_card.html:34
 msgid "Recently joined"
-msgstr ""
+msgstr "S'hi han unit recentment"
 
-#: app/templates/admin/accepted_invites_card.html:51
 msgid "Showing"
-msgstr ""
+msgstr "Es mostren"
 
-#: app/templates/admin/accepted_invites_card.html:51
-#: app/templates/admin/server_health_card.html:118
-#: app/templates/wizard/steps.html:53 app/templates/wizard/steps.html:93
 msgid "of"
-msgstr ""
+msgstr "de"
 
-#: app/templates/admin/accepted_invites_card.html:59
-#, fuzzy
 msgid "Prev"
 msgstr "Anterior"
 
-#: app/templates/admin/accepted_invites_card.html:60
 msgid "Page"
-msgstr ""
+msgstr "Pàgina"
 
-#: app/templates/admin/accepted_invites_card.html:65
-#: app/templates/wizard/steps.html:16 app/templates/wizard/steps.html:22
-#: app/templates/wizard/steps.html:243 app/templates/wizard/steps.html:253
 msgid "Next"
 msgstr "Següent"
 
-#: app/templates/admin/accepted_invites_card.html:137
 msgid "No recent invitations accepted"
-msgstr ""
+msgstr "No s'ha acceptat cap invitació recentment"
 
-#: app/templates/admin/accepted_invites_card.html:138
 msgid "Accepted invitations will appear here"
-msgstr ""
+msgstr "Les invitacions acceptades apareixeran aquí"
 
-#: app/templates/admin/home.html:6
 msgid "Dashboard"
-msgstr ""
+msgstr "Tauler"
 
-#: app/templates/admin/home.html:14 app/templates/admin/invites.html:12
-#, fuzzy
 msgid "New Invite"
-msgstr "Invitació ràpida"
+msgstr "Invitació nova"
 
-#: app/templates/admin/home.html:33
 msgid "Now Playing"
-msgstr ""
+msgstr "S'està reproduint"
 
-#: app/templates/admin/invites.html:5
 msgid "Invitations"
 msgstr "Invitacions"
 
-#: app/templates/admin/library_breakdown_card.html:11
 msgid "Library Breakdown"
-msgstr ""
+msgstr "Desglossament de la biblioteca"
 
-#: app/templates/admin/library_breakdown_card.html:80
-#, fuzzy
 msgid "Per Server"
-msgstr "Mai"
+msgstr "Per servidor"
 
-#: app/templates/admin/library_breakdown_card.html:100
-#: app/templates/admin/library_breakdown_card.html:117
-#, fuzzy
 msgid "No libraries found"
-msgstr "Busca biblioteques"
+msgstr "No s'ha trobat cap biblioteca"
 
-#: app/templates/admin/library_breakdown_card.html:118
 msgid "Configure your media servers to see library statistics"
 msgstr ""
+"Configura els teus servidors multimèdia per veure les estadístiques de la "
+"biblioteca"
 
-#: app/templates/admin/library_breakdown_card.html:132
-#, fuzzy
 msgid "Failed to load libraries"
-msgstr "Busca biblioteques"
+msgstr "No s'han pogut carregar les biblioteques"
 
-#: app/templates/admin/library_breakdown_card.html:133
-#: app/templates/admin/recent_content_card.html:130
-#: app/templates/admin/server_health_card.html:155
-#: app/templates/admin/server_stats_card.html:76
 msgid "Unknown error occurred"
-msgstr ""
+msgstr "S'ha produït un error desconegut"
 
-#: app/templates/admin/now_playing_cards.html:11
 msgid "Unable to load now playing"
-msgstr ""
+msgstr "No s'ha pogut carregar el que s'està reproduint"
 
-#: app/templates/admin/now_playing_cards.html:12
 msgid "There was an error connecting to your media servers"
-msgstr ""
+msgstr "S'ha produït un error en connectar amb els teus servidors multimèdia"
 
-#: app/templates/admin/now_playing_cards.html:25
 msgid "No one is streaming"
-msgstr ""
+msgstr "No hi ha ningú reproduint res"
 
-#: app/templates/admin/now_playing_cards.html:26
 msgid "No active media sessions found across your servers"
-msgstr ""
+msgstr "No s'ha trobat cap sessió multimèdia activa als teus servidors"
 
-#: app/templates/admin/recent_content_card.html:11
 msgid "Recently Added"
-msgstr ""
+msgstr "Afegit recentment"
 
-#: app/templates/admin/recent_content_card.html:101
 msgid "Showing latest 10 items"
-msgstr ""
+msgstr "Es mostren els 10 elements més recents"
 
-#: app/templates/admin/recent_content_card.html:114
 msgid "No recent content found"
-msgstr ""
+msgstr "No s'ha trobat contingut recent"
 
-#: app/templates/admin/recent_content_card.html:115
 msgid "Add some content to your media servers to see it here"
-msgstr ""
+msgstr "Afegeix contingut als teus servidors multimèdia per veure'l aquí"
 
-#: app/templates/admin/recent_content_card.html:129
 msgid "Failed to load recent content"
-msgstr ""
+msgstr "No s'ha pogut carregar el contingut recent"
 
-#: app/templates/admin/server_health_card.html:11
-#, fuzzy
 msgid "Server Health"
-msgstr "Configuració del servidor"
+msgstr "Estat del servidor"
 
-#: app/templates/admin/server_health_card.html:44
-#: app/templates/admin/server_stats_card.html:36
-#, fuzzy
 msgid "Online"
-msgstr "Uneix-te"
+msgstr "En línia"
 
-#: app/templates/admin/server_health_card.html:48
 msgid "Offline"
-msgstr ""
+msgstr "Fora de línia"
 
-#: app/templates/admin/server_health_card.html:60
-#: app/templates/admin/server_stats_card.html:29
-#: app/templates/settings/notifications.html:75
-#: app/templates/tables/invite_card.html:13
-#, fuzzy
 msgid "Active"
-msgstr "Guardar"
+msgstr "Actiu"
 
-#: app/templates/admin/server_health_card.html:66
-#: app/templates/admin/server_health_card.html:87
 msgid "Transcoding"
-msgstr ""
+msgstr "Transcodificació"
 
-#: app/templates/admin/server_health_card.html:71
-#: app/templates/admin/server_stats_card.html:24
-#: app/templates/settings/ldap.html:197
 msgid "Users"
 msgstr "Usuaris"
 
-#: app/templates/admin/server_health_card.html:81
 msgid "Active Sessions"
-msgstr ""
+msgstr "Sessions actives"
 
-#: app/templates/admin/server_health_card.html:104
 msgid "Server is currently unreachable"
-msgstr ""
+msgstr "Ara mateix no es pot accedir al servidor"
 
-#: app/templates/admin/server_health_card.html:120
-#, fuzzy
 msgid "servers online"
-msgstr "Configuració del servidor"
+msgstr "servidors en línia"
 
-#: app/templates/admin/server_health_card.html:124
-#, fuzzy
 msgid "server(s) need attention"
-msgstr "Configuració del servidor"
+msgstr "servidor(s) requereixen atenció"
 
-#: app/templates/admin/server_health_card.html:139
 msgid "No servers configured"
-msgstr ""
+msgstr "No hi ha cap servidor configurat"
 
-#: app/templates/admin/server_health_card.html:140
 msgid "Add media servers to monitor their health"
-msgstr ""
+msgstr "Afegeix servidors multimèdia per supervisar-ne l'estat"
 
-#: app/templates/admin/server_health_card.html:154
 msgid "Failed to load server health"
-msgstr ""
+msgstr "No s'ha pogut carregar l'estat del servidor"
 
-#: app/templates/admin/server_stats_card.html:11
-#, fuzzy
 msgid "Server Overview"
-msgstr "Configuració del servidor"
+msgstr "Resum del servidor"
 
-#: app/templates/admin/server_stats_card.html:19
 msgid "Items"
-msgstr ""
+msgstr "Elements"
 
-#: app/templates/admin/server_stats_card.html:41
 msgid "Server Breakdown"
-msgstr ""
+msgstr "Desglossament per servidor"
 
-#: app/templates/admin/server_stats_card.html:62
 msgid "No active servers found"
-msgstr ""
+msgstr "No s'ha trobat cap servidor actiu"
 
-#: app/templates/admin/server_stats_card.html:75
 msgid "Failed to load statistics"
-msgstr ""
+msgstr "No s'han pogut carregar les estadístiques"
 
-#: app/templates/admin/user_details_modal.html:8
 msgid "User Details"
-msgstr ""
+msgstr "Detalls de l'usuari"
 
-#: app/templates/admin/user_details_modal.html:55
-#, fuzzy
 msgid "Joined"
-msgstr "Uneix-te"
+msgstr "S'hi va unir"
 
-#: app/templates/admin/user_details_modal.html:62
 msgid "Account Details"
-msgstr ""
+msgstr "Detalls del compte"
 
-#: app/templates/admin/user_details_modal.html:69
-#: app/templates/tables/invite_card.html:113
-#: app/templates/tables/invite_card.html:115
-#: app/templates/tables/user_card.html:99
-#: app/templates/tables/user_card.html:121
-#: app/templates/tables/user_card.html:123
 msgid "Expires"
 msgstr "Expira"
 
-#: app/templates/admin/user_details_modal.html:91
-#, fuzzy
 msgid "All libraries"
-msgstr "Biblioteques"
+msgstr "Totes les biblioteques"
 
-#: app/templates/admin/user_details_modal.html:97
-#, fuzzy
 msgid "Permissions"
-msgstr "Permís denegat."
+msgstr "Permisos"
 
-#: app/templates/admin/user_details_modal.html:112
-#, fuzzy
 msgid "Downloads"
-msgstr "Permet les baixades"
+msgstr "Baixades"
 
-#: app/templates/admin/user_details_modal.html:120
 msgid "Live TV"
-msgstr ""
+msgstr "TV en directe"
 
-#: app/templates/admin/user_details_modal.html:128
 msgid "Camera Upload"
-msgstr ""
+msgstr "Pujada des de la càmera"
 
-#: app/templates/admin/user_details_modal.html:136
 msgid "Basic Access"
-msgstr ""
+msgstr "Accés bàsic"
 
-#: app/templates/admin/user_details_modal.html:148
-#: app/templates/components/admin_passkeys.html:61
-#: app/templates/components/admin_passkeys.html:77
-#: app/templates/components/passkey_error.html:19
-#: app/templates/modals/invite.html:437
-#: app/templates/modals/password-reset-link.html:143
-msgid "Close"
-msgstr ""
-
-#: app/templates/admin/user_modal.html:11
-#, fuzzy
 msgid "Edit User"
-msgstr "Mai"
+msgstr "Edita l'usuari"
 
-#: app/templates/admin/user_modal.html:16
-#: app/templates/admin/user_modal.html:24
-#: app/templates/modals/connection-form.html:20
-#: app/templates/modals/password-reset-link.html:29
 msgid "Close modal"
-msgstr ""
+msgstr "Tanca la finestra"
 
-#: app/templates/admin/user_modal.html:30
+msgid "Update"
+msgstr "Actualitza"
+
+msgid ""
+"Wizarr keeps this address for the Jellyfin, Emby and local accounts of this "
+"user. Wizarr does not send it to the media server."
+msgstr ""
+"Wizarr conserva aquesta adreça per als comptes de Jellyfin, Emby i locals "
+"d'aquest usuari. Wizarr no l'envia al servidor multimèdia."
+
 msgid "Tabs"
-msgstr ""
+msgstr "Pestanyes"
 
-#: app/templates/admin/user_modal.html:42
-#: app/templates/tables/user_card.html:103
 msgid "Local"
-msgstr ""
+msgstr "Local"
 
-#: app/templates/admin/user_modal.html:52
-#: app/templates/admin/user_modal.html:249
-#: app/templates/tables/user_card.html:164
 msgid "Notes"
-msgstr ""
+msgstr "Notes"
 
-#: app/templates/admin/user_modal.html:81
-#, fuzzy
 msgid "Permission Management"
-msgstr "Nom d'usuari"
+msgstr "Gestió de permisos"
 
-#: app/templates/admin/user_modal.html:93
 msgid "Toggle downloads permission"
-msgstr ""
+msgstr "Activa o desactiva el permís de baixades"
 
-#: app/templates/admin/user_modal.html:118
 msgid "Toggle live TV permission"
-msgstr ""
+msgstr "Activa o desactiva el permís de TV en directe"
 
-#: app/templates/admin/user_modal.html:138
-#, fuzzy
 msgid "Allow Camera Upload"
-msgstr "Permet les baixades"
+msgstr "Permet la pujada des de la càmera"
 
-#: app/templates/admin/user_modal.html:144
 msgid "Toggle camera upload permission"
-msgstr ""
+msgstr "Activa o desactiva el permís de pujada des de la càmera"
 
-#: app/templates/admin/user_modal.html:169
-#, fuzzy
 msgid "Library Access"
-msgstr "Biblioteques"
+msgstr "Accés a la biblioteca"
 
-#: app/templates/admin/user_modal.html:172
-#, fuzzy
 msgid "No libraries available"
-msgstr "Busca biblioteques"
+msgstr "No hi ha cap biblioteca disponible"
 
-#: app/templates/admin/user_modal.html:173
 msgid "Scan libraries from the invitation page to enable library restrictions"
 msgstr ""
+"Escaneja les biblioteques des de la pàgina d'invitació per activar les "
+"restriccions de biblioteca"
 
-#: app/templates/admin/user_modal.html:205
 msgid "Click to toggle library access. Updates save automatically."
 msgstr ""
+"Fes clic per activar o desactivar l'accés a la biblioteca. Els canvis es "
+"desen automàticament."
 
-#: app/templates/admin/user_modal.html:211
-#, fuzzy
 msgid "Expiry Management"
-msgstr "Nom d'usuari"
+msgstr "Gestió de la caducitat"
 
-#: app/templates/admin/user_modal.html:218
-#, fuzzy
 msgid "Expiry date"
-msgstr "Expira"
+msgstr "Data de caducitat"
 
-#: app/templates/admin/user_modal.html:228
-msgid "Update"
-msgstr ""
-
-#: app/templates/admin/user_modal.html:233
-#, fuzzy
 msgid "Current expiry"
-msgstr "Edita la caducitat"
+msgstr "Caducitat actual"
 
-#: app/templates/admin/user_modal.html:235
-#, fuzzy
 msgid "No expiry set"
-msgstr "Expira"
+msgstr "Sense caducitat"
 
-#: app/templates/admin/user_modal.html:253
-#, fuzzy
 msgid "User notes"
-msgstr "Usuaris"
+msgstr "Notes de l'usuari"
 
-#: app/templates/admin/user_modal.html:257
 msgid "Add notes about this user..."
-msgstr ""
+msgstr "Afegeix notes sobre aquest usuari..."
 
-#: app/templates/admin/user_modal.html:263
 msgid "Update Notes"
-msgstr ""
+msgstr "Actualitza les notes"
 
-#: app/templates/admin/users.html:192
-#, fuzzy
+msgid "Sync users from media servers"
+msgstr "Sincronitza els usuaris dels servidors multimèdia"
+
+msgid "Sync"
+msgstr "Sincronitza"
+
 msgid "Link"
-msgstr "Iniciar sessió"
+msgstr "Enllaç"
 
-#: app/templates/admin/users.html:198
 msgid "Unlink"
-msgstr ""
+msgstr "Desenllaça"
 
-#: app/templates/admin/users.html:204 app/templates/servers/index.html:31
-#: app/templates/settings/connections.html:137
-#, fuzzy
 msgid "Delete"
-msgstr "Predeterminat"
+msgstr "Suprimeix"
 
-#: app/templates/components/admin_passkeys.html:4
 #, python-brace-format
 msgid "Passkeys for {}"
-msgstr ""
+msgstr "Claus d'accés de {}"
 
-#: app/templates/components/admin_passkeys.html:30
-#: app/templates/tables/invite_card.html:100
 msgid "Created"
 msgstr "Creat"
 
-#: app/templates/components/admin_passkeys.html:34
-#: app/templates/components/passkey_list.html:22
-#, fuzzy
 msgid "Last used"
-msgstr "Utilitzat"
+msgstr "Últim ús"
 
-#: app/templates/components/admin_passkeys.html:56
 msgid "Reset All Passkeys"
-msgstr ""
+msgstr "Restableix totes les claus d'accés"
 
-#: app/templates/components/admin_passkeys.html:73
 msgid "No passkeys registered for this user."
-msgstr ""
+msgstr "Aquest usuari no té cap clau d'accés registrada."
 
-#: app/templates/components/admin_passkeys.html:84
 msgid "Are you sure you want to delete this passkey?"
-msgstr ""
+msgstr "Segur que vols suprimir aquesta clau d'accés?"
 
-#: app/templates/components/admin_passkeys.html:96
 msgid "Failed to delete passkey"
-msgstr ""
+msgstr "No s'ha pogut suprimir la clau d'accés"
 
-#: app/templates/components/admin_passkeys.html:101
 msgid "An error occurred while deleting the passkey"
-msgstr ""
+msgstr "S'ha produït un error en suprimir la clau d'accés"
 
-#: app/templates/components/admin_passkeys.html:107
 #, python-brace-format
 msgid "Are you sure you want to reset ALL passkeys for {}?"
-msgstr ""
+msgstr "Segur que vols restablir TOTES les claus d'accés de {}?"
 
-#: app/templates/components/admin_passkeys.html:107
 msgid "This action cannot be undone."
-msgstr ""
+msgstr "Aquesta acció no es pot desfer."
 
-#: app/templates/components/admin_passkeys.html:116
 msgid "All passkeys have been reset"
-msgstr ""
+msgstr "S'han restablert totes les claus d'accés"
 
-#: app/templates/components/admin_passkeys.html:119
 msgid "Failed to reset passkeys"
-msgstr ""
+msgstr "No s'han pogut restablir les claus d'accés"
 
-#: app/templates/components/admin_passkeys.html:124
 msgid "An error occurred while resetting passkeys"
-msgstr ""
+msgstr "S'ha produït un error en restablir les claus d'accés"
 
-#: app/templates/components/passkey_add_form.html:4
 msgid "Add New Passkey"
-msgstr ""
+msgstr "Afegeix una clau d'accés"
 
-#: app/templates/components/passkey_add_form.html:10
-#, fuzzy
 msgid "Passkey Name"
-msgstr "Nom d'usuari"
+msgstr "Nom de la clau d'accés"
 
-#: app/templates/components/passkey_add_form.html:16
 msgid "e.g., My iPhone, Work Laptop"
-msgstr ""
+msgstr "p. ex., el meu iPhone, portàtil de la feina"
 
-#: app/templates/components/passkey_add_form.html:24
-#: app/templates/components/passkey_register.html:19
-#: app/templates/modals/bundle-add-steps.html:35
-#: app/templates/modals/connection-form.html:162
-#: app/templates/modals/create-admin.html:48
-#: app/templates/modals/create-api-key.html:82
-#: app/templates/modals/create-notification-agent.html:163
-#: app/templates/modals/create-server.html:168
-#: app/templates/modals/edit-admin.html:50
-#: app/templates/modals/edit-identity.html:49
-#: app/templates/modals/edit-notification-agent.html:168
-#: app/templates/modals/edit-server.html:178
-#: app/templates/modals/invite.html:388
-#: app/templates/modals/wizard-bundle-form.html:34
-#: app/templates/modals/wizard-import-form.html:102
-#: app/templates/modals/wizard-preset-form.html:59
-#: app/templates/modals/wizard-simple-step-form.html:48
-#: app/templates/modals/wizard-step-form.html:139
-#: app/templates/settings/connections/form.html:183
-#: app/templates/settings/wizard/bundle_form.html:18
-#: app/templates/settings/wizard/form.html:38
-#: app/templates/settings/wizard/preset_form.html:38
-#: app/templates/settings/wizard/simple_form.html:28
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: app/templates/components/passkey_add_form.html:28
-#: app/templates/components/passkey_register.html:4
-#, fuzzy
 msgid "Create Passkey"
-msgstr "Crea un compte"
+msgstr "Crea una clau d'accés"
 
-#: app/templates/components/passkey_list.html:20
 msgid "Added"
-msgstr ""
+msgstr "Afegida"
 
-#: app/templates/components/passkey_list.html:51
 msgid "No passkeys registered"
-msgstr ""
+msgstr "No hi ha cap clau d'accés registrada"
 
-#: app/templates/components/passkey_list.html:52
 msgid "Add your first passkey for enhanced security"
-msgstr ""
+msgstr "Afegeix la teva primera clau d'accés per millorar la seguretat"
 
-#: app/templates/components/passkey_management.html:17
 msgid "Passkeys"
-msgstr ""
+msgstr "Claus d'accés"
 
-#: app/templates/components/passkey_management.html:25
-#: app/templates/components/passkey_management.html:37
 msgid "Passkeys require HTTPS connection"
-msgstr ""
+msgstr "Les claus d'accés requereixen una connexió HTTPS"
 
-#: app/templates/components/passkey_management.html:25
 msgid "Add Passkey"
-msgstr ""
+msgstr "Afegeix una clau d'accés"
 
-#: app/templates/components/passkey_management.html:40
 msgid "To use passkeys, please access this page over HTTPS."
 msgstr ""
+"Per utilitzar les claus d'accés, accedeix a aquesta pàgina mitjançant HTTPS."
 
-#: app/templates/components/passkey_management.html:44
 msgid "Manage your passkeys for passwordless authentication."
 msgstr ""
+"Gestiona les teves claus d'accés per a l'autenticació sense contrasenya."
 
-#: app/templates/components/passkey_management.html:53
 msgid "Loading passkeys..."
-msgstr ""
+msgstr "S'estan carregant les claus d'accés..."
 
-#: app/templates/components/passkey_register.html:8
 msgid "Creating passkey for"
-msgstr ""
+msgstr "S'està creant la clau d'accés per a"
 
-#: app/templates/components/passkey_register.html:11
 msgid "Please follow your device's prompts to complete setup"
 msgstr ""
+"Segueix les indicacions del teu dispositiu per completar la configuració"
 
-#: app/templates/components/passkey_register.html:107
 msgid "Failed to register passkey"
-msgstr ""
+msgstr "No s'ha pogut registrar la clau d'accés"
 
-#: app/templates/components/passkey_register.html:112
 msgid "Failed to complete passkey registration"
-msgstr ""
+msgstr "No s'ha pogut completar el registre de la clau d'accés"
 
-#: app/templates/error/401.html:15
+msgid "Request refused."
+msgstr "Petició rebutjada."
+
+msgid "Go back"
+msgstr "Torna enrere"
+
 msgid "Permission denied."
 msgstr "Permís denegat."
 
-#: app/templates/error/401.html:18
 msgid "You are attempting to do something you shouldn't be doing..."
 msgstr "Estàs intentant fer alguna cosa que no hauries de fer..."
 
-#: app/templates/error/404.html:15
 msgid "Something's missing."
 msgstr "Falta alguna cosa."
 
-#: app/templates/error/404.html:18
 msgid "Sorry, we can't find that page. It doesn't seem to exist!"
 msgstr "Ho sentim, no podem trobar aquesta pàgina. Sembla que no existeix!"
 
-#: app/templates/error/500.html:15
+msgid "Slow down."
+msgstr "Afluixa."
+
 msgid "Internal Server Error."
 msgstr "Error del servidor intern."
 
-#: app/templates/error/500.html:18
 msgid " Something has gone wrong. Please try again later."
 msgstr " Alguna cosa ha anat malament. Si us plau, intenta-ho més tard."
 
-#: app/templates/modals/bundle-add-steps.html:13
 msgid "Add steps to bundle"
-msgstr ""
+msgstr "Afegeix etapes al paquet"
 
-#: app/templates/modals/bundle-add-steps.html:26
-#: app/templates/settings/wizard/bundles.html:106
-#: app/templates/settings/wizard/bundles.html:188
-#: app/templates/settings/wizard/bundles.html:269
-#: app/templates/settings/wizard/steps.html:86
-#: app/templates/settings/wizard/steps.html:166
-#, fuzzy
 msgid "Untitled"
-msgstr "Il·limitat"
+msgstr "Sense títol"
 
-#: app/templates/modals/bundle-add-steps.html:29
 msgid "All steps are already included."
-msgstr ""
+msgstr "Ja hi són totes les etapes."
 
-#: app/templates/modals/bundle-add-steps.html:39
-#: app/templates/modals/create-admin.html:43
 msgid "Add"
-msgstr ""
+msgstr "Afegeix"
 
-#: app/templates/modals/connection-form.html:9
-#: app/templates/settings/connections/form.html:4
-#: app/templates/settings/connections/form.html:61
 msgid "Add New Connection"
-msgstr ""
+msgstr "Afegeix una connexió"
 
-#: app/templates/modals/connection-form.html:11
-#: app/templates/settings/connections/form.html:6
-#: app/templates/settings/connections/form.html:51
-#: app/templates/settings/connections/form.html:63
 msgid "Edit Connection"
-msgstr ""
+msgstr "Edita la connexió"
 
-#: app/templates/modals/connection-form.html:76
-#: app/templates/settings/connections/form.html:125
-msgid "Overseerr/Jellyseerr Information"
-msgstr ""
+msgid "Seerr Information"
+msgstr "Informació de Seerr"
 
-#: app/templates/modals/connection-form.html:78
-#: app/templates/settings/connections/form.html:127
 msgid ""
-"Overseerr and Jellyseerr automatically import new users by default. No "
-"API connection is required for Wizarr integration."
+"Seerr creates an account the first time someone signs in, so by default an "
+"invited user has no account there until they visit and log in themselves. "
+"Overseerr and Jellyseerr, which merged into Seerr, work the same way."
 msgstr ""
+"Seerr crea un compte la primera vegada que algú inicia la sessió, de manera "
+"que, per defecte, un usuari convidat no hi té cap compte fins que hi entra i "
+"inicia la sessió per si mateix. Overseerr i Jellyseerr, que es van fusionar "
+"a Seerr, funcionen de la mateixa manera."
 
-#: app/templates/modals/connection-form.html:82
-#: app/templates/settings/connections/form.html:130
-msgid "To enable auto-import:"
-msgstr ""
-
-#: app/templates/modals/connection-form.html:84
 msgid ""
-"Go to your Overseerr/Jellyseerr Settings → Users → Enable 'Auto-approve "
-"new users' and 'Import Jellyfin/Plex users'"
+"Set the Service URL and turn on account creation below, and Wizarr signs "
+"them in during the invite so their account exists before they arrive. This "
+"uses the service's own sign-in route rather than an API key, so it needs "
+"'Enable New Plex Sign-In' under its Settings → Users."
 msgstr ""
+"Defineix l'URL del servei i activa la creació de comptes a continuació, i "
+"Wizarr iniciarà la sessió dels usuaris durant la invitació perquè el compte "
+"ja existeixi abans que hi arribin. Fa servir la ruta d'inici de sessió "
+"pròpia del servei en lloc d'una clau API, de manera que cal activar «Enable "
+"New Plex Sign-In» a Settings → Users del servei."
 
-#: app/templates/modals/connection-form.html:139
+msgid ""
+"Must be https if the service has CSRF protection enabled, which sets its "
+"cookies Secure."
+msgstr ""
+"Ha de ser https si el servei té activada la protecció CSRF, que marca les "
+"seves galetes com a Secure."
+
 msgid "Testing connection..."
-msgstr ""
+msgstr "S'està provant la connexió..."
 
-#: app/templates/modals/connection-form.html:147
-#: app/templates/settings/connections/form.html:188
-#, fuzzy
 msgid "Create Connection"
-msgstr "Crear Invitació"
+msgstr "Crea una connexió"
 
-#: app/templates/modals/connection-form.html:149
-#: app/templates/settings/connections/form.html:190
 msgid "Update Connection"
-msgstr ""
+msgstr "Actualitza la connexió"
 
-#: app/templates/modals/connection-form.html:158
-#: app/templates/settings/ldap.html:99
 msgid "Test Connection"
-msgstr ""
+msgstr "Prova la connexió"
 
-#: app/templates/modals/create-admin.html:12
 msgid "Add Administrator"
-msgstr ""
+msgstr "Afegeix un administrador"
 
-#: app/templates/modals/create-api-key.html:13
-#, fuzzy
 msgid "API Key Created"
-msgstr "Creat"
+msgstr "Clau API creada"
 
-#: app/templates/modals/create-api-key.html:15
-#: app/templates/settings/api_keys.html:17
-#: app/templates/settings/general.html:244
-#, fuzzy
 msgid "Create API Key"
-msgstr "Crea un compte"
+msgstr "Crea una clau API"
 
-#: app/templates/modals/create-api-key.html:30
 msgid "API Key Created Successfully"
-msgstr ""
+msgstr "Clau API creada correctament"
 
-#: app/templates/modals/create-api-key.html:33
 msgid ""
-"Your API key has been created. Please copy it now as it will not be shown"
-" again."
+"Your API key has been created. Please copy it now as it will not be shown "
+"again."
 msgstr ""
+"S'ha creat la teva clau API. Copia-la ara, perquè no es tornarà a mostrar."
 
-#: app/templates/modals/create-api-key.html:40
-#, fuzzy
 msgid "Copy to clipboard"
-msgstr "L'enllaç s'ha copiat al porta-retalls!"
+msgstr "Copia al porta-retalls"
 
-#: app/templates/modals/create-api-key.html:48
-#, fuzzy
 msgid "Name:"
-msgstr "Nom d'usuari"
+msgstr "Nom:"
 
-#: app/templates/modals/create-api-key.html:55
 msgid "Done"
-msgstr ""
+msgstr "Fet"
 
-#: app/templates/modals/create-api-key.html:69
 msgid "API Key Name"
-msgstr ""
+msgstr "Nom de la clau API"
 
-#: app/templates/modals/create-api-key.html:74
 msgid "Enter a descriptive name to help you identify this API key later."
 msgstr ""
+"Introdueix un nom descriptiu que t'ajudi a identificar aquesta clau API més "
+"endavant."
 
-#: app/templates/modals/create-notification-agent.html:32
 msgid "New Agent"
 msgstr "Nou agent"
 
-#: app/templates/modals/create-notification-agent.html:74
-#: app/templates/modals/edit-notification-agent.html:59
-#, fuzzy
+msgid "User Key"
+msgstr "Clau d'usuari"
+
+msgid "API Token"
+msgstr "Testimoni de l'API"
+
 msgid "Channel ID"
-msgstr "Cancel·la"
+msgstr "ID del canal"
 
-#: app/templates/modals/create-notification-agent.html:84
-#: app/templates/modals/edit-notification-agent.html:76
 msgid "Bot Token"
-msgstr ""
+msgstr "Testimoni del bot"
 
-#: app/templates/modals/create-notification-agent.html:90
-#: app/templates/modals/edit-notification-agent.html:84
-#, fuzzy
 msgid "Chat ID"
-msgstr "Cancel·la"
+msgstr "ID del xat"
 
-#: app/templates/modals/create-notification-agent.html:101
-#: app/templates/modals/edit-notification-agent.html:102
-#, fuzzy
 msgid "Username (optional)"
-msgstr "(opcional)"
+msgstr "Nom d'usuari (opcional)"
 
-#: app/templates/modals/create-notification-agent.html:109
-#: app/templates/modals/edit-notification-agent.html:111
 msgid "Password (optional)"
-msgstr "Contrassenya (opcional)"
+msgstr "Contrasenya (opcional)"
 
-#: app/templates/modals/create-notification-agent.html:118
-#: app/templates/modals/edit-notification-agent.html:121
 msgid "Agent URL"
-msgstr ""
+msgstr "URL de l'agent"
 
-#: app/templates/modals/create-notification-agent.html:127
-#: app/templates/modals/edit-notification-agent.html:131
-#, fuzzy
 msgid "Notification Events"
-msgstr "Agents de notificació"
+msgstr "Esdeveniments de notificació"
 
-#: app/templates/modals/create-notification-agent.html:138
-#: app/templates/modals/edit-notification-agent.html:143
-#: app/templates/settings/notifications.html:84
-#, fuzzy
 msgid "User Joined"
-msgstr "Uneix-te"
+msgstr "S'hi ha unit un usuari"
 
-#: app/templates/modals/create-notification-agent.html:150
-#: app/templates/modals/edit-notification-agent.html:155
-#: app/templates/settings/notifications.html:89
 msgid "Update Available"
-msgstr ""
+msgstr "Actualització disponible"
 
-#: app/templates/modals/create-notification-agent.html:158
 msgid "Test & Create Agent"
 msgstr "Prova i crea agent"
 
-#: app/templates/modals/create-server.html:12
-#: app/templates/servers/index.html:6 app/templates/settings/servers.html:107
-#, fuzzy
 msgid "Add Server"
-msgstr "Mai"
+msgstr "Afegeix un servidor"
 
-#: app/templates/modals/create-server.html:163
+msgid "Hide new users from login screens"
+msgstr "Amaga els usuaris nous de les pantalles d'inici de sessió"
+
 msgid "Test & Add"
-msgstr ""
+msgstr "Prova i afegeix"
 
-#: app/templates/modals/edit-admin.html:12
 msgid "Edit Administrator"
-msgstr ""
+msgstr "Edita l'administrador"
 
-#: app/templates/modals/edit-admin.html:29
-#, fuzzy
 msgid "New Password (optional)"
-msgstr "Contrassenya (opcional)"
+msgstr "Contrasenya nova (opcional)"
 
-#: app/templates/modals/edit-admin.html:45
-#: app/templates/modals/edit-identity.html:44
-#: app/templates/modals/edit-server.html:173
-#: app/templates/modals/wizard-bundle-form.html:36
-#: app/templates/modals/wizard-simple-step-form.html:50
-#: app/templates/modals/wizard-step-form.html:141
-#: app/templates/settings/wizard/bundle_form.html:16
-#: app/templates/settings/wizard/form.html:30
-#: app/templates/settings/wizard/simple_form.html:26
 msgid "Save"
 msgstr "Guardar"
 
-#: app/templates/modals/edit-identity.html:12
-#, fuzzy
 msgid "Edit Identity"
-msgstr "Edita la caducitat"
+msgstr "Edita la identitat"
 
-#: app/templates/modals/edit-identity.html:33
 msgid "Nickname"
-msgstr ""
+msgstr "Àlies"
 
-#: app/templates/modals/edit-notification-agent.html:12
-#, fuzzy
 msgid "Edit Agent"
-msgstr "Nou agent"
+msgstr "Edita l'agent"
 
-#: app/templates/modals/edit-notification-agent.html:24
-#: app/templates/servers/index.html:10
-#, fuzzy
 msgid "Name"
-msgstr "Nom d'usuari"
+msgstr "Nom"
 
-#: app/templates/modals/edit-notification-agent.html:36
-#, fuzzy
 msgid "Notification Service"
-msgstr "Agents de notificació"
+msgstr "Servei de notificacions"
 
-#: app/templates/modals/edit-notification-agent.html:163
-#, fuzzy
 msgid "Test & Save Changes"
-msgstr "Prova i crea agent"
+msgstr "Prova i guarda els canvis"
 
-#: app/templates/modals/edit-server.html:12
-#, fuzzy
 msgid "Edit Server"
-msgstr "Mai"
+msgstr "Edita el servidor"
 
-#: app/templates/modals/invite.html:14 app/templates/modals/invite.html:383
+msgid "Loading…"
+msgstr "S'està carregant…"
+
+msgid "Please select at least one server for the invitation."
+msgstr "Selecciona com a mínim un servidor per a la invitació."
+
 msgid "Create Invitation"
 msgstr "Crear Invitació"
 
-#: app/templates/modals/invite.html:16
-#, fuzzy
 msgid "Invitation Created"
-msgstr "Invitacions"
+msgstr "Invitació creada"
 
-#: app/templates/modals/invite.html:46
 msgid "Invite Code String"
 msgstr "Convida cadena de codi"
 
-#: app/templates/modals/invite.html:47
-#, fuzzy
 msgid "optional"
-msgstr "(opcional)"
+msgstr "opcional"
 
-#: app/templates/modals/invite.html:55
 msgid "E.g. XMFGEJIKNQ"
-msgstr ""
+msgstr "P. ex. XMFGEJIKNQ"
 
-#: app/templates/modals/invite.html:61
 msgid "Expiration"
 msgstr "Expiració"
 
-#: app/templates/modals/invite.html:66
 msgid "1 day"
 msgstr "1 dia"
 
-#: app/templates/modals/invite.html:67
 msgid "1 week"
 msgstr "1 setmana"
 
-#: app/templates/modals/invite.html:68
 msgid "1 month"
 msgstr "1 mes"
 
-#: app/templates/modals/invite.html:77
 msgid "Wizard bundle"
-msgstr ""
+msgstr "Paquet de l'auxiliar"
 
-#: app/templates/modals/invite.html:82
 msgid "Automatic"
-msgstr ""
+msgstr "Automàtic"
 
-#: app/templates/modals/invite.html:91
+msgid "Target servers"
+msgstr "Servidors de destinació"
+
+msgid "Invite to Plex Home"
+msgstr "Convida a Plex Home"
+
+msgid "Allow Live TV Access"
+msgstr "Permet l'accés a la TV en directe"
+
+msgid "Allow Mobile Uploads"
+msgstr "Permet les pujades des del mòbil"
+
+msgid "Max Active Sessions"
+msgstr "Sessions actives màximes"
+
+msgid "simultaneous devices"
+msgstr "dispositius simultanis"
+
+msgid ""
+"Number of devices that can stream simultaneously. Set to 0 for unlimited."
+msgstr ""
+"Nombre de dispositius que poden reproduir alhora. Posa 0 per il·limitat."
+
+msgid "Select Libraries"
+msgstr "Selecciona les biblioteques"
+
 msgid "Advanced Options"
 msgstr "Opcions avançades"
 
-#: app/templates/modals/invite.html:98
-#, fuzzy
 msgid "Invite Settings"
-msgstr "Convida cadena de codi"
+msgstr "Configuració de la invitació"
 
-#: app/templates/modals/invite.html:108
 msgid "Unlimited Usages"
 msgstr "Usos il·limitats"
 
-#: app/templates/modals/invite.html:114 app/templates/modals/invite.html:136
-#: app/templates/tables/invite_card.html:129
 msgid "Duration"
 msgstr "Duració"
 
-#: app/templates/modals/invite.html:115
-#, fuzzy
 msgid "in days"
-msgstr "(en dies)"
+msgstr "en dies"
 
-#: app/templates/modals/invite.html:128
-msgid "Show Information"
-msgstr "Mostra informació"
-
-#: app/templates/modals/invite.html:137
-#, fuzzy
 msgid ""
 "When set, invited user(s) will be removed from the Plex server after a "
 "number of days. (1-999)"
 msgstr ""
-"Quan configurat, els usuaris convidats seran eliminats del servidor de "
-"Plex després d'un\n"
-"nombre de\n"
-"dies. (1-999)"
+"Si s'estableix, els usuaris convidats s'eliminaran del servidor de Plex al "
+"cap d'uns quants dies. (1-999)"
 
-#: app/templates/modals/invite.html:153
-#, fuzzy
 msgid "LDAP Integration"
-msgstr "Crear Invitació"
+msgstr "Integració amb LDAP"
 
-#: app/templates/modals/invite.html:165
-#, fuzzy
 msgid "Create LDAP User"
-msgstr "Crea un compte"
+msgstr "Crea un usuari LDAP"
 
-#: app/templates/modals/invite.html:168
 msgid "Automatically create an LDAP user when this invitation is accepted"
-msgstr ""
+msgstr "Crea automàticament un usuari LDAP quan s'accepti aquesta invitació"
 
-#: app/templates/modals/invite.html:175
-#, fuzzy
-msgid "Target servers"
-msgstr "Mai"
-
-#: app/templates/modals/invite.html:209
-msgid "Invite to Plex Home"
-msgstr "Convida a Plex Home"
-
-#: app/templates/modals/invite.html:231 app/templates/modals/invite.html:265
-#: app/templates/modals/invite.html:308
-msgid "Allow Live TV Access"
-msgstr ""
-
-#: app/templates/modals/invite.html:242 app/templates/modals/invite.html:319
-#, fuzzy
-msgid "Allow Mobile Uploads"
-msgstr "Permet les baixades"
-
-#: app/templates/modals/invite.html:273
-msgid "Max Active Sessions"
-msgstr ""
-
-#: app/templates/modals/invite.html:274
-msgid "simultaneous devices"
-msgstr ""
-
-#: app/templates/modals/invite.html:284
-msgid "Number of devices that can stream simultaneously. Set to 0 for unlimited."
-msgstr ""
-
-#: app/templates/modals/invite.html:359
-#, fuzzy
-msgid "Select Libraries"
-msgstr "Biblioteques"
-
-#: app/templates/modals/invite.html:372 app/templates/modals/invite.html:476
-#, fuzzy
-msgid "Loading…"
-msgstr "Iniciar sessió"
-
-#: app/templates/modals/invite.html:403
 msgid "Successfully generated an Invitation!"
 msgstr "S'ha generat una invitació correctament!"
 
-#: app/templates/modals/invite.html:409
-#, fuzzy
 msgid "Invitation Link"
-msgstr "Invitacions"
+msgstr "Enllaç de la invitació"
 
-#: app/templates/modals/invite.html:421
-#: app/templates/modals/password-reset-link.html:81
 msgid "Copy"
-msgstr ""
+msgstr "Copia"
 
-#: app/templates/modals/invite.html:426
 msgid "Link has been copied to clipboard!"
 msgstr "L'enllaç s'ha copiat al porta-retalls!"
 
-#: app/templates/modals/invite.html:432
-#, fuzzy
 msgid "Create Another"
-msgstr "Crea un compte"
+msgstr "Crea'n una altra"
 
-#: app/templates/modals/invite.html:486
-msgid "Please select at least one server for the invitation."
-msgstr ""
-
-#: app/templates/modals/password-reset-link.html:14
-#, fuzzy
 msgid "Password Reset Link"
-msgstr "Contrassenya (opcional)"
+msgstr "Enllaç de restabliment de contrasenya"
 
-#: app/templates/modals/password-reset-link.html:16
 msgid "Generate Password Reset Link"
-msgstr ""
+msgstr "Genera un enllaç de restabliment de contrasenya"
 
-#: app/templates/modals/password-reset-link.html:59
-#, fuzzy
 msgid "Password reset link for"
-msgstr "Contrassenya"
+msgstr "Enllaç de restabliment de contrasenya per a"
 
-#: app/templates/modals/password-reset-link.html:62
-#, fuzzy
 msgid "Link expires:"
-msgstr "Expira"
+msgstr "L'enllaç caduca:"
 
-#: app/templates/modals/password-reset-link.html:68
 msgid "Reset Link (Click to copy)"
-msgstr ""
+msgstr "Enllaç de restabliment (fes clic per copiar)"
 
-#: app/templates/modals/password-reset-link.html:85
-msgid "Send this link to the user. They can use it once to reset their password."
+msgid ""
+"Send this link to the user. They can use it once to reset their password."
 msgstr ""
+"Envia aquest enllaç a l'usuari. El pot fer servir un sol cop per restablir "
+"la contrasenya."
 
-#: app/templates/modals/password-reset-link.html:90
 msgid "Reset Code"
-msgstr ""
+msgstr "Codi de restabliment"
 
-#: app/templates/modals/password-reset-link.html:97
-#, fuzzy
 msgid "Security Notes:"
-msgstr "Usuaris"
+msgstr "Notes de seguretat:"
 
-#: app/templates/modals/password-reset-link.html:99
 msgid "This link can only be used once"
-msgstr ""
+msgstr "Aquest enllaç només es pot fer servir un cop"
 
-#: app/templates/modals/password-reset-link.html:100
 msgid "It expires in 24 hours"
-msgstr ""
+msgstr "Caduca al cap de 24 hores"
 
-#: app/templates/modals/password-reset-link.html:101
 msgid "Send it securely (email, message, etc.)"
-msgstr ""
+msgstr "Envia'l de manera segura (correu, missatge, etc.)"
 
-#: app/templates/modals/password-reset-link.html:108
 msgid "Generate a secure password reset link for"
-msgstr ""
+msgstr "Genera un enllaç segur de restabliment de contrasenya per a"
 
-#: app/templates/modals/password-reset-link.html:122
-#, fuzzy
 msgid "Generate Reset Link"
-msgstr "Configuració del servidor"
+msgstr "Genera l'enllaç de restabliment"
 
-#: app/templates/modals/password-reset-link.html:125
 msgid "The link will be valid for 24 hours and can only be used once."
-msgstr ""
+msgstr "L'enllaç serà vàlid durant 24 hores i només es pot fer servir un cop."
 
-#: app/templates/modals/password-reset-link.html:137
-#, fuzzy
 msgid "Copy Link"
-msgstr "Iniciar sessió"
+msgstr "Copia l'enllaç"
 
-#: app/templates/modals/password-reset-link.html:165
-#, fuzzy
 msgid "Copied!"
-msgstr "Uneix-te"
+msgstr "Copiat!"
 
-#: app/templates/modals/password-reset-link.html:185
-#, fuzzy
 msgid "Reset link copied to clipboard!"
-msgstr "L'enllaç s'ha copiat al porta-retalls!"
+msgstr "L'enllaç de restabliment s'ha copiat al porta-retalls!"
 
-#: app/templates/modals/password-reset-link.html:187
 msgid "Please manually copy the link"
-msgstr ""
+msgstr "Copia l'enllaç manualment"
 
-#: app/templates/modals/wizard-import-form.html:13
 msgid "Import Wizard Steps"
-msgstr ""
+msgstr "Importa les etapes de l'auxiliar"
 
-#: app/templates/modals/wizard-import-form.html:47
-#: app/templates/settings/wizard/import_form.html:28
 msgid "Click to upload"
-msgstr ""
+msgstr "Fes clic per pujar"
 
-#: app/templates/modals/wizard-import-form.html:47
-#: app/templates/settings/wizard/import_form.html:28
 msgid "or drag and drop"
-msgstr ""
+msgstr "o arrossega-hi el fitxer"
 
-#: app/templates/modals/wizard-import-form.html:49
 msgid "JSON files only"
-msgstr ""
+msgstr "Només fitxers JSON"
 
-#: app/templates/modals/wizard-import-form.html:62
-#: app/templates/settings/wizard/import_form.html:52
-#, fuzzy
 msgid "Import Options"
-msgstr "Contrassenya (opcional)"
+msgstr "Opcions d'importació"
 
-#: app/templates/modals/wizard-import-form.html:70
 msgid ""
 "When checked, existing steps will be replaced. When unchecked, imported "
 "steps will be merged with existing ones."
 msgstr ""
+"Si està marcat, les etapes existents se substituiran. Si no, les etapes "
+"importades es combinaran amb les existents."
 
-#: app/templates/modals/wizard-import-form.html:90
 msgid "Important Notice"
-msgstr ""
+msgstr "Avís important"
 
-#: app/templates/modals/wizard-import-form.html:92
 msgid ""
-"This action will modify your wizard steps configuration. Make sure to "
-"backup your current steps before importing if you want to preserve them."
+"This action will modify your wizard steps configuration. Make sure to backup "
+"your current steps before importing if you want to preserve them."
 msgstr ""
+"Aquesta acció modificarà la configuració de les etapes de l'auxiliar. Fes "
+"una còpia de seguretat de les etapes actuals abans d'importar si les vols "
+"conservar."
 
-#: app/templates/modals/wizard-import-form.html:111
 msgid "Import Steps"
-msgstr ""
+msgstr "Importa les etapes"
 
-#: app/templates/modals/wizard-preset-form.html:13
-#: app/templates/settings/wizard/preset_form.html:3
 msgid "Add Preset Wizard Step"
-msgstr ""
+msgstr "Afegeix una etapa predefinida de l'auxiliar"
 
-#: app/templates/modals/wizard-preset-form.html:29
-#: app/templates/modals/wizard-simple-step-form.html:24
-#: app/templates/modals/wizard-step-form.html:29
 msgid "Choose when this step should be shown to users"
-msgstr ""
+msgstr "Tria quan s'ha de mostrar aquesta etapa als usuaris"
 
-#: app/templates/modals/wizard-preset-form.html:39
-#: app/templates/settings/wizard/preset_form.html:17
 msgid "Your Discord server ID"
-msgstr ""
+msgstr "L'ID del teu servidor de Discord"
 
-#: app/templates/modals/wizard-preset-form.html:44
-#: app/templates/settings/wizard/preset_form.html:22
-msgid "URL to your Overseerr/Ombi instance"
-msgstr ""
+msgid "URL to your Seerr/Ombi instance"
+msgstr "URL de la teva instància de Seerr/Ombi"
 
-#: app/templates/modals/wizard-preset-form.html:61
-#: app/templates/settings/wizard/_sub_nav.html:125
-#: app/templates/settings/wizard/preset_form.html:36
-#, fuzzy
 msgid "Create Step"
-msgstr "Crea un compte"
+msgstr "Crea una etapa"
 
-#: app/templates/modals/wizard-step-form.html:46
 msgid "Add..."
-msgstr ""
+msgstr "Afegeix..."
 
-#: app/templates/modals/wizard-step-form.html:66
 msgid "Widgets"
-msgstr ""
+msgstr "Widgets"
 
-#: app/templates/modals/wizard-step-form.html:78
 msgid "Recently Added Media"
-msgstr ""
+msgstr "Contingut afegit recentment"
 
-#: app/templates/modals/wizard-step-form.html:79
 msgid "Show recent content"
-msgstr ""
+msgstr "Mostra el contingut recent"
 
-#: app/templates/modals/wizard-step-form.html:95
+msgid "Collection Media"
+msgstr "Contingut d'una col·lecció"
+
+msgid "Show media from a Plex collection"
+msgstr "Mostra contingut d'una col·lecció de Plex"
+
 msgid "Button"
-msgstr ""
+msgstr "Botó"
 
-#: app/templates/modals/wizard-step-form.html:96
 msgid "Add a clickable link button"
-msgstr ""
+msgstr "Afegeix un botó d'enllaç clicable"
 
-#: app/templates/modals/wizard-step-form.html:101
-#, fuzzy
 msgid "Elements"
-msgstr "Crea un compte"
+msgstr "Elements"
 
-#: app/templates/modals/wizard-step-form.html:115
 msgid "Card"
-msgstr ""
+msgstr "Targeta"
 
-#: app/templates/modals/wizard-step-form.html:116
 msgid "Add a styled content card"
-msgstr ""
+msgstr "Afegeix una targeta de contingut amb estil"
 
-#: app/templates/partials/api_keys_grid.html:36
-#, fuzzy
 msgid "Delete API Key"
-msgstr "Predeterminat"
+msgstr "Suprimeix la clau API"
 
-#: app/templates/partials/api_keys_grid.html:58
 msgid "No API keys"
-msgstr ""
+msgstr "Cap clau API"
 
-#: app/templates/partials/api_keys_grid.html:59
 msgid "Get started by creating a new API key."
-msgstr ""
+msgstr "Comença creant una clau API nova."
 
-#: app/templates/servers/index.html:4 app/templates/settings/servers.html:4
-#, fuzzy
+msgid "Content Restrictions"
+msgstr "Restriccions de contingut"
+
+msgid ""
+"Plex hides content from the invited user with these filters. Separate values "
+"with commas. Leave a field empty for no filter. Requires Plex Pass."
+msgstr ""
+"Plex amaga el contingut a l'usuari convidat amb aquests filtres. Separa els "
+"valors amb comes. Deixa un camp buit per no aplicar-hi cap filtre. Cal Plex "
+"Pass."
+
+msgid "Movies"
+msgstr "Pel·lícules"
+
+msgid "E.g. G, PG, PG-13"
+msgstr "P. ex. G, PG, PG-13"
+
+msgid "E.g. R, NC-17"
+msgstr "P. ex. R, NC-17"
+
+msgid "TV Shows"
+msgstr "Sèries"
+
+msgid "E.g. TV-Y, TV-G"
+msgstr "P. ex. TV-Y, TV-G"
+
+msgid "E.g. TV-MA"
+msgstr "P. ex. TV-MA"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Exclude labels"
+msgstr "Exclou etiquetes"
+
+msgid "E.g. private"
+msgstr "P. ex. privat"
+
+msgid "Allow only labels"
+msgstr "Permet només etiquetes"
+
+msgid "E.g. kids"
+msgstr "P. ex. nens"
+
+msgid "Allow only ratings"
+msgstr "Permet només classificacions"
+
+msgid "Exclude ratings"
+msgstr "Exclou classificacions"
+
 msgid "Media Servers"
-msgstr "Mai"
+msgstr "Servidors multimèdia"
 
-#: app/templates/servers/index.html:11
-#: app/templates/settings/connections.html:36
 msgid "Type"
-msgstr ""
+msgstr "Tipus"
 
-#: app/templates/servers/index.html:12
-#: app/templates/settings/connections.html:38
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
-#: app/templates/servers/index.html:13 app/templates/settings/servers.html:56
 msgid "Verified"
-msgstr ""
+msgstr "Verificat"
 
-#: app/templates/servers/index.html:14
-#: app/templates/settings/connections.html:39
-#, fuzzy
 msgid "Actions"
-msgstr "Invitacions"
+msgstr "Accions"
 
-#: app/templates/servers/index.html:26
-#: app/templates/settings/connections.html:122
 msgid "Edit"
-msgstr ""
+msgstr "Edita"
 
-#: app/templates/servers/index.html:30
 msgid "Delete this server?"
-msgstr ""
+msgstr "Vols suprimir aquest servidor?"
 
-#: app/templates/servers/index.html:37
 msgid "No servers configured yet."
-msgstr ""
+msgstr "Encara no hi ha cap servidor configurat."
 
-#: app/templates/settings/admins.html:4
-#, fuzzy
 msgid "Administrators"
-msgstr "Invitacions"
+msgstr "Administradors"
 
-#: app/templates/settings/admins.html:24
 msgid "Manage Passkeys"
-msgstr ""
+msgstr "Gestiona les claus d'accés"
 
-#: app/templates/settings/admins.html:59
 msgid "No administrators yet."
-msgstr ""
+msgstr "Encara no hi ha cap administrador."
 
-#: app/templates/settings/admins.html:68
-#, fuzzy
 msgid "Add Admin"
-msgstr "Administrador"
+msgstr "Afegeix un administrador"
 
-#: app/templates/settings/api_keys.html:5
 msgid "API Keys"
-msgstr ""
+msgstr "Claus API"
 
-#: app/templates/settings/connections.html:7
-#: app/templates/settings/connections/form.html:37
-#: app/templates/settings/index.html:93
 msgid "Connections"
-msgstr ""
+msgstr "Connexions"
 
-#: app/templates/settings/connections.html:9
 msgid "Manage external service connections for automated user invitations"
 msgstr ""
+"Gestiona les connexions amb serveis externs per a invitacions d'usuari "
+"automatitzades"
 
-#: app/templates/settings/connections.html:23
-#: app/templates/settings/connections/form.html:49
-#, fuzzy
 msgid "Add Connection"
-msgstr "Opcions avançades"
+msgstr "Afegeix una connexió"
 
-#: app/templates/settings/connections.html:35
 msgid "Connection Name"
-msgstr ""
+msgstr "Nom de la connexió"
 
-#: app/templates/settings/connections.html:37
-#, fuzzy
 msgid "Media Server"
-msgstr "Mai"
+msgstr "Servidor multimèdia"
 
-#: app/templates/settings/connections.html:53
-msgid "Overseerr (Info)"
-msgstr ""
+msgid "Seerr"
+msgstr "Seerr"
 
-#: app/templates/settings/connections.html:65
+msgid "Seerr (Info)"
+msgstr "Seerr (informació)"
+
 msgid "Ombi"
-msgstr ""
+msgstr "Ombi"
 
-#: app/templates/settings/connections.html:77
 msgid "Audiobookrequest"
-msgstr ""
+msgstr "Audiobookrequest"
 
-#: app/templates/settings/connections.html:107
 msgid "Auto-import enabled"
-msgstr ""
+msgstr "Importació automàtica activada"
 
-#: app/templates/settings/connections.html:127
 msgid "Are you sure you want to delete this connection?"
-msgstr ""
+msgstr "Segur que vols suprimir aquesta connexió?"
 
-#: app/templates/settings/connections.html:157
 msgid "No connections configured"
-msgstr ""
+msgstr "No hi ha cap connexió configurada"
 
-#: app/templates/settings/connections.html:159
 msgid ""
-"Connect your external services to automate user invitations when invites "
-"are created for specific media servers."
+"Connect your external services to automate user invitations when invites are "
+"created for specific media servers."
 msgstr ""
+"Connecta els teus serveis externs per automatitzar les invitacions d'usuari "
+"quan es creïn invitacions per a servidors multimèdia concrets."
 
-#: app/templates/settings/connections.html:171
 msgid "Add Your First Connection"
-msgstr ""
+msgstr "Afegeix la teva primera connexió"
 
-#: app/templates/settings/general.html:8
-#, fuzzy
 msgid "General Settings"
-msgstr "Configuració del servidor"
+msgstr "Configuració general"
 
-#: app/templates/settings/general.html:10
 msgid "Configure your application's basic settings and preferences"
-msgstr ""
+msgstr "Configura els paràmetres bàsics i les preferències de l'aplicació"
 
-#: app/templates/settings/general.html:14
-#, fuzzy
 msgid "Version"
-msgstr "Permís denegat."
+msgstr "Versió"
 
-#: app/templates/settings/general.html:42
 msgid "Display"
-msgstr ""
+msgstr "Visualització"
 
-#: app/templates/settings/general.html:43
 msgid "Configure how your application appears to users"
-msgstr ""
+msgstr "Configura com veuen l'aplicació els usuaris"
 
-#: app/templates/settings/general.html:66
-msgid "Access Control"
-msgstr ""
-
-#: app/templates/settings/general.html:67
-msgid "Manage user access and permissions"
-msgstr ""
-
-#: app/templates/settings/general.html:75
-msgid "Control access to the wizard setup process"
-msgstr ""
-
-#: app/templates/settings/general.html:96
-#, fuzzy
-msgid "User Management"
-msgstr "Nom d'usuari"
-
-#: app/templates/settings/general.html:98
-msgid "Configure how users are managed when invitations expire"
-msgstr ""
-
-#: app/templates/settings/general.html:125
-#, fuzzy
-msgid "Server Capabilities"
-msgstr "Configuració del servidor"
-
-#: app/templates/settings/general.html:129
-msgid "Supports Disable:"
-msgstr ""
-
-#: app/templates/settings/general.html:140
-#, fuzzy
-msgid "Delete Only:"
-msgstr "Crea un compte"
-
-#: app/templates/settings/general.html:150
 msgid ""
-"If 'Disable User' is selected but the server does not support it, the "
-"user will be deleted instead."
+"Which server's posters fill the background of the public join page. 'The "
+"server the invite is for' shows nothing without a valid invite."
 msgstr ""
+"Tria de quin servidor són els pòsters que omplen el fons de la pàgina "
+"pública per unir-se. «El servidor de la invitació» no mostra res sense una "
+"invitació vàlida."
 
-#: app/templates/settings/general.html:159
+msgid "Access Control"
+msgstr "Control d'accés"
+
+msgid "Manage user access and permissions"
+msgstr "Gestiona l'accés i els permisos dels usuaris"
+
+msgid "Control access to the wizard setup process"
+msgstr "Controla l'accés al procés de configuració de l'auxiliar"
+
+msgid "User Management"
+msgstr "Gestió d'usuaris"
+
+msgid "Configure how users are managed when invitations expire"
+msgstr "Configura com es gestionen els usuaris quan caduquen les invitacions"
+
+msgid "Server Capabilities"
+msgstr "Capacitats del servidor"
+
+msgid "Supports Disable:"
+msgstr "Admet la desactivació:"
+
+msgid "Delete Only:"
+msgstr "Només supressió:"
+
+msgid ""
+"If 'Disable User' is selected but the server does not support it, the user "
+"will be deleted instead."
+msgstr ""
+"Si se selecciona «Desactiva l'usuari» però el servidor no ho admet, l'usuari "
+"se suprimirà."
+
 msgid "Choose what happens to users when their invitation expires"
-msgstr ""
+msgstr "Tria què passa amb els usuaris quan caduca la seva invitació"
 
-#: app/templates/settings/general.html:169
 msgid "Immediately process all expired users based on the expiry action above"
 msgstr ""
+"Processa immediatament tots els usuaris caducats segons l'acció de caducitat "
+"de dalt"
 
-#: app/templates/settings/general.html:220
 msgid "API Key Management"
-msgstr ""
+msgstr "Gestió de claus API"
 
-#: app/templates/settings/general.html:222
 msgid "Manage API keys for accessing Wizarr programmatically"
-msgstr ""
+msgstr "Gestiona les claus API per accedir a Wizarr de manera programàtica"
 
-#: app/templates/settings/general.html:230
 msgid "Your API Keys"
-msgstr ""
+msgstr "Les teves claus API"
 
-#: app/templates/settings/general.html:231
 msgid "Create and manage API keys for external applications"
-msgstr ""
+msgstr "Crea i gestiona claus API per a aplicacions externes"
 
-#: app/templates/settings/general.html:255
 msgid "Loading API keys..."
-msgstr ""
+msgstr "S'estan carregant les claus API..."
 
-#: app/templates/settings/general.html:271 app/templates/settings/ldap.html:260
-#, fuzzy
 msgid "Save Settings"
-msgstr "Configuració del servidor"
+msgstr "Guarda la configuració"
 
-#: app/templates/settings/connections/form.html:26
-#: app/templates/settings/index.html:3 app/templates/settings/index.html:10
 msgid "Settings"
 msgstr "Configuració"
 
-#: app/templates/settings/index.html:11
 msgid "Manage your application settings and preferences"
-msgstr ""
+msgstr "Gestiona la configuració i les preferències de l'aplicació"
 
-#: app/templates/settings/index.html:29
 msgid "General"
-msgstr ""
+msgstr "General"
 
-#: app/templates/settings/index.html:44
 msgid "Alerts"
-msgstr ""
+msgstr "Alertes"
 
-#: app/templates/settings/index.html:59
-#, fuzzy
 msgid "Servers"
-msgstr "Mai"
+msgstr "Servidors"
 
-#: app/templates/settings/index.html:75
-#, fuzzy
 msgid "Activity"
-msgstr "Guardar"
+msgstr "Activitat"
 
-#: app/templates/settings/index.html:108
-#, fuzzy
 msgid "Admins"
-msgstr "Administrador"
+msgstr "Administradors"
 
-#: app/templates/settings/index.html:141
 msgid "Wizard"
-msgstr ""
+msgstr "Auxiliar"
 
-#: app/templates/settings/index.html:159
-#, fuzzy
 msgid "Audit"
-msgstr "Administrador"
+msgstr "Auditoria"
 
-#: app/templates/settings/ldap.html:8
-#, fuzzy
 msgid "LDAP Settings"
-msgstr "Configuració del servidor"
+msgstr "Configuració d'LDAP"
 
-#: app/templates/settings/ldap.html:9
-#, fuzzy
 msgid "Experimental"
-msgstr "Crea un compte"
+msgstr "Experimental"
 
-#: app/templates/settings/ldap.html:12
 msgid "Configure LDAP for user authentication and management"
-msgstr ""
+msgstr "Configura LDAP per a l'autenticació i la gestió d'usuaris"
 
-#: app/templates/settings/ldap.html:31
 msgid "Enable LDAP"
-msgstr ""
+msgstr "Activa LDAP"
 
-#: app/templates/settings/ldap.html:32
 msgid "Turn on LDAP integration"
-msgstr ""
+msgstr "Activa la integració amb LDAP"
 
-#: app/templates/settings/ldap.html:44
-#, fuzzy
 msgid "Connection"
-msgstr "Opcions avançades"
+msgstr "Connexió"
 
-#: app/templates/settings/ldap.html:45
-#, fuzzy
 msgid "LDAP server connection"
-msgstr "Crear Invitació"
+msgstr "Connexió amb el servidor LDAP"
 
-#: app/templates/settings/ldap.html:50
 msgid "e.g., ldap://server:3890 or ldaps://server:6360"
-msgstr ""
+msgstr "p. ex., ldap://servidor:3890 o ldaps://servidor:6360"
 
-#: app/templates/settings/ldap.html:56
-#, fuzzy
 msgid "Use TLS"
-msgstr "Usuaris"
+msgstr "Utilitza TLS"
 
-#: app/templates/settings/ldap.html:66
 msgid "Verify Cert"
-msgstr ""
+msgstr "Verifica el certificat"
 
-#: app/templates/settings/ldap.html:83
 msgid "Encrypted before storage"
-msgstr ""
+msgstr "S'encripta abans de desar-se"
 
-#: app/templates/settings/ldap.html:107
-#, fuzzy
 msgid "User & Group Settings"
-msgstr "Configuració del servidor"
+msgstr "Configuració d'usuaris i grups"
 
-#: app/templates/settings/ldap.html:108
 msgid "Where to find users and groups"
-msgstr ""
+msgstr "On trobar els usuaris i els grups"
 
-#: app/templates/settings/ldap.html:119
+msgid ""
+"Optional. User sync imports only the users that match this filter and the "
+"user object class. Login does not use this filter."
+msgstr ""
+"Opcional. La sincronització d'usuaris només importa els usuaris que "
+"coincideixen amb aquest filtre i amb la classe d'objecte d'usuari. L'inici "
+"de sessió no fa servir aquest filtre."
+
 msgid "Optional - only needed for admin group restriction"
-msgstr ""
+msgstr "Opcional: només cal per restringir el grup d'administradors"
 
-#: app/templates/settings/ldap.html:137
 msgid "Sync Groups"
-msgstr ""
+msgstr "Sincronitza els grups"
 
-#: app/templates/settings/ldap.html:140
 msgid "Sync LDAP groups to populate admin group selection"
 msgstr ""
+"Sincronitza els grups LDAP per omplir la selecció del grup d'administradors"
 
-#: app/templates/settings/ldap.html:157
-#, fuzzy
 msgid "Advanced Settings"
-msgstr "Configuració del servidor"
+msgstr "Configuració avançada"
 
-#: app/templates/settings/ldap.html:162
 msgid ""
 "Defaults are optimized for LLDAP. Only change if using a different LDAP "
 "server."
 msgstr ""
+"Els valors predeterminats estan optimitzats per a LLDAP. Canvia'ls només si "
+"fas servir un altre servidor LDAP."
 
-#: app/templates/settings/ldap.html:199
 msgid "Manage all users - both LDAP and local authentication"
 msgstr ""
+"Gestiona tots els usuaris, tant els d'LDAP com els d'autenticació local"
 
-#: app/templates/settings/ldap.html:215
 msgid "Sync from LDAP"
-msgstr ""
+msgstr "Sincronitza des d'LDAP"
 
-#: app/templates/settings/ldap.html:219
 msgid ""
-"Users can authenticate via LDAP or locally. Sync automatically imports "
-"new users from LDAP."
+"Users can authenticate via LDAP or locally. Sync automatically imports new "
+"users from LDAP."
 msgstr ""
+"Els usuaris es poden autenticar per LDAP o localment. La sincronització "
+"importa automàticament els usuaris nous d'LDAP."
 
-#: app/templates/settings/ldap.html:226
-#, fuzzy
 msgid "Admin Authentication"
-msgstr "Agents de notificació"
+msgstr "Autenticació d'administrador"
 
-#: app/templates/settings/ldap.html:227
 msgid "Allow administrators to log in using LDAP"
-msgstr ""
+msgstr "Permet que els administradors iniciïn la sessió amb LDAP"
 
-#: app/templates/settings/ldap.html:232
 msgid "Allow Admin Login via LDAP"
-msgstr ""
+msgstr "Permet l'inici de sessió d'administrador per LDAP"
 
-#: app/templates/settings/ldap.html:233
 msgid "Enable admin login using LDAP credentials"
-msgstr ""
+msgstr "Activa l'inici de sessió d'administrador amb credencials LDAP"
 
-#: app/templates/settings/ldap.html:246
-msgid "Optional: Restrict admin access to members of this LDAP group"
+msgid ""
+"Required for admin login via LDAP: only members of this LDAP group can sign "
+"in as admins"
 msgstr ""
+"Necessari per iniciar sessió com a administrador via LDAP: només els membres "
+"d'aquest grup LDAP poden iniciar sessió com a administradors"
 
-#: app/templates/settings/notifications.html:8
 msgid "Notification Agents"
 msgstr "Agents de notificació"
 
-#: app/templates/settings/notifications.html:10
 msgid "Configure notification services to alert you about important events"
 msgstr ""
+"Configura els serveis de notificació per rebre avisos d'esdeveniments "
+"importants"
 
-#: app/templates/settings/notifications.html:21
-#: app/templates/settings/notifications.html:125
-#, fuzzy
 msgid "Add Agent"
-msgstr "Nou agent"
+msgstr "Afegeix un agent"
 
-#: app/templates/settings/notifications.html:51
-#, fuzzy
 msgid "Edit agent"
-msgstr "Nou agent"
+msgstr "Edita l'agent"
 
-#: app/templates/settings/notifications.html:60
 msgid "Are you sure you want to delete"
-msgstr ""
+msgstr "Segur que vols suprimir"
 
-#: app/templates/settings/notifications.html:62
-#, fuzzy
 msgid "Delete agent"
-msgstr "Crea un compte"
+msgstr "Suprimeix l'agent"
 
-#: app/templates/settings/notifications.html:72
 msgid "Status"
-msgstr ""
+msgstr "Estat"
 
-#: app/templates/settings/notifications.html:79
-#, fuzzy
 msgid "Events"
-msgstr "Mai"
+msgstr "Esdeveniments"
 
-#: app/templates/settings/notifications.html:112
-#, fuzzy
 msgid "No notification agents"
-msgstr "Agents de notificació"
+msgstr "Cap agent de notificacions"
 
-#: app/templates/settings/notifications.html:114
 msgid "Get started by creating your first notification agent"
-msgstr ""
+msgstr "Comença creant el teu primer agent de notificacions"
 
-#: app/templates/settings/servers.html:56
-#, fuzzy
 msgid "Unverified"
-msgstr "Il·limitat"
+msgstr "Sense verificar"
 
-#: app/templates/settings/servers.html:62
 msgid "Checking..."
-msgstr ""
+msgstr "S'està comprovant..."
 
-#: app/templates/settings/connections/form.html:68
 msgid "Create a new external service connection for automated user invitations"
 msgstr ""
+"Crea una connexió nova amb un servei extern per a invitacions d'usuari "
+"automatitzades"
 
-#: app/templates/settings/connections/form.html:70
 msgid "Update the connection settings"
-msgstr ""
+msgstr "Actualitza la configuració de la connexió"
 
-#: app/templates/settings/connections/form.html:88
 msgid "Select the type of connection to configure"
-msgstr ""
+msgstr "Selecciona el tipus de connexió que vols configurar"
 
-#: app/templates/settings/connections/form.html:99
 msgid "A friendly name to identify this connection"
-msgstr ""
+msgstr "Un nom fàcil de recordar per identificar aquesta connexió"
 
-#: app/templates/settings/connections/form.html:111
 msgid "Which media server should trigger invitations to this external service"
 msgstr ""
+"Quin servidor multimèdia ha d'activar les invitacions a aquest servei extern"
 
-#: app/templates/settings/connections/form.html:132
-msgid "Open your Overseerr/Jellyseerr admin panel"
+msgid "To have Wizarr create the account instead:"
+msgstr "Perquè sigui Wizarr qui creï el compte:"
+
+msgid "Set the Service URL below"
+msgstr "Defineix l'URL del servei a continuació"
+
+msgid "Turn on account creation below"
+msgstr "Activa la creació de comptes a continuació"
+
+msgid "In the service, enable Settings → Users → 'Enable New Plex Sign-In'"
+msgstr "Al servei, activa Settings → Users → «Enable New Plex Sign-In»"
+
+msgid ""
+"This uses the service's own sign-in route, so there is no API key to "
+"configure."
 msgstr ""
+"Fa servir la ruta d'inici de sessió pròpia del servei, així que no cal "
+"configurar cap clau API."
 
-#: app/templates/settings/connections/form.html:133
-msgid "Navigate to Settings → Users"
-msgstr ""
-
-#: app/templates/settings/connections/form.html:134
-msgid "Enable 'Auto-approve new users'"
-msgstr ""
-
-#: app/templates/settings/connections/form.html:135
-msgid "Enable 'Import Jellyfin/Plex users'"
-msgstr ""
-
-#: app/templates/settings/connections/form.html:151
 msgid "The full URL to your external service instance"
-msgstr ""
+msgstr "L'URL complet de la teva instància del servei extern"
 
-#: app/templates/settings/connections/form.html:176
 msgid "API key from your external service settings"
-msgstr ""
+msgstr "Clau API de la configuració del teu servei extern"
 
-#: app/templates/settings/wizard/_sub_nav.html:14
-#, fuzzy
 msgid "Default Steps"
-msgstr "Predeterminat"
+msgstr "Etapes predeterminades"
 
-#: app/templates/settings/wizard/_sub_nav.html:26
 msgid "Custom Bundles"
-msgstr ""
+msgstr "Paquets personalitzats"
 
-#: app/templates/settings/wizard/_sub_nav.html:42
-#: app/templates/settings/wizard/_sub_nav.html:62
 msgid "Import"
-msgstr ""
+msgstr "Importa"
 
-#: app/templates/settings/wizard/_sub_nav.html:79
-#: app/templates/settings/wizard/import_form.html:163
 msgid "Import Configuration"
-msgstr ""
+msgstr "Importa la configuració"
 
-#: app/templates/settings/wizard/_sub_nav.html:80
 msgid "Import steps or bundles from JSON file"
-msgstr ""
+msgstr "Importa etapes o paquets des d'un fitxer JSON"
 
-#: app/templates/settings/wizard/_sub_nav.html:95
-#, fuzzy
 msgid "Create"
-msgstr "Creat"
+msgstr "Crea"
 
-#: app/templates/settings/wizard/_sub_nav.html:126
 msgid "Add a new wizard step"
-msgstr ""
+msgstr "Afegeix una etapa nova a l'auxiliar"
 
-#: app/templates/settings/wizard/_sub_nav.html:130
-#, fuzzy
 msgid "Add Step to Bundle"
-msgstr "Creat"
+msgstr "Afegeix una etapa al paquet"
 
-#: app/templates/settings/wizard/_sub_nav.html:152
 msgid "No bundles available yet"
-msgstr ""
+msgstr "Encara no hi ha cap paquet disponible"
 
-#: app/templates/settings/wizard/_sub_nav.html:169
 msgid "Add Preset"
-msgstr ""
+msgstr "Afegeix una plantilla"
 
-#: app/templates/settings/wizard/_sub_nav.html:170
 msgid "Create step from template"
-msgstr ""
+msgstr "Crea una etapa a partir d'una plantilla"
 
-#: app/templates/settings/wizard/_sub_nav.html:186
-#, fuzzy
 msgid "Create Bundle"
-msgstr "Creat"
+msgstr "Crea un paquet"
 
-#: app/templates/settings/wizard/_sub_nav.html:187
 msgid "Create a collection of steps"
-msgstr ""
+msgstr "Crea un conjunt d'etapes"
 
-#: app/templates/settings/wizard/bundles.html:10
 msgid "No bundles found."
-msgstr ""
+msgstr "No s'ha trobat cap paquet."
 
-#: app/templates/settings/wizard/bundles.html:27
-#: app/templates/settings/wizard/index.html:60
-#: app/templates/settings/wizard/steps.html:50
 msgid "Preview Wizard"
-msgstr ""
+msgstr "Previsualitza l'auxiliar"
 
-#: app/templates/settings/wizard/bundles.html:38
 #, python-format
 msgid "Export %(bundle_name)s Bundle"
-msgstr ""
+msgstr "Exporta el paquet %(bundle_name)s"
 
-#: app/templates/settings/wizard/bundles.html:65
 msgid "Are you sure you want to delete this bundle?"
-msgstr ""
+msgstr "Segur que vols suprimir aquest paquet?"
 
-#: app/templates/settings/wizard/bundles.html:82
-#: app/templates/settings/wizard/steps.html:65
 msgid "Before Invite Acceptance"
-msgstr ""
+msgstr "Abans d'acceptar la invitació"
 
-#: app/templates/settings/wizard/bundles.html:84
-#: app/templates/settings/wizard/steps.html:67
 msgid "Steps shown to users before they accept the invitation"
-msgstr ""
+msgstr "Etapes que es mostren als usuaris abans que acceptin la invitació"
 
-#: app/templates/settings/wizard/bundles.html:127
-#: app/templates/settings/wizard/bundles.html:209
-#: app/templates/settings/wizard/bundles.html:290
-#: app/templates/settings/wizard/index.html:104
-#: app/templates/settings/wizard/steps.html:106
-#: app/templates/settings/wizard/steps.html:186
 msgid "Are you sure you want to delete this step?"
-msgstr ""
+msgstr "Segur que vols suprimir aquesta etapa?"
 
-#: app/templates/settings/wizard/bundles.html:158
-#: app/templates/settings/wizard/steps.html:138
 msgid "No pre-invite steps configured"
-msgstr ""
+msgstr "No hi ha cap etapa prèvia a la invitació configurada"
 
-#: app/templates/settings/wizard/bundles.html:164
-#: app/templates/settings/wizard/steps.html:145
-#, fuzzy
 msgid "After Invite Acceptance"
-msgstr "Codi d'invitació"
+msgstr "Després d'acceptar la invitació"
 
-#: app/templates/settings/wizard/bundles.html:166
-#: app/templates/settings/wizard/steps.html:147
 msgid "Steps shown to users after they accept the invitation"
-msgstr ""
+msgstr "Etapes que es mostren als usuaris després que acceptin la invitació"
 
-#: app/templates/settings/wizard/bundles.html:240
-#: app/templates/settings/wizard/steps.html:218
 msgid "No post-invite steps configured"
-msgstr ""
+msgstr "No hi ha cap etapa posterior a la invitació configurada"
 
-#: app/templates/settings/wizard/bundles.html:247
 msgid "Additional Categories"
-msgstr ""
+msgstr "Categories addicionals"
 
-#: app/templates/settings/wizard/bundles.html:249
 msgid "Steps that use custom categories keep their order here."
 msgstr ""
+"Les etapes que utilitzen categories personalitzades conserven aquí el seu "
+"ordre."
 
-#: app/templates/settings/wizard/bundles.html:317
-#, fuzzy
 msgid "Orphaned Steps"
-msgstr "Edita la caducitat"
+msgstr "Etapes òrfenes"
 
-#: app/templates/settings/wizard/bundles.html:319
 msgid ""
 "These entries no longer have an associated step. Remove them to keep the "
 "bundle tidy."
 msgstr ""
+"Aquestes entrades ja no tenen cap etapa associada. Elimina-les per mantenir "
+"el paquet endreçat."
 
-#: app/templates/settings/wizard/bundles.html:324
 msgid "Step deleted (orphaned)"
-msgstr ""
+msgstr "Etapa suprimida (orfe)"
 
-#: app/templates/settings/wizard/bundles.html:331
 msgid "Are you sure you want to remove this orphaned step?"
-msgstr ""
+msgstr "Segur que vols eliminar aquesta etapa òrfena?"
 
-#: app/templates/settings/wizard/bundles.html:334
 msgid "Remove orphaned step"
-msgstr ""
+msgstr "Elimina l'etapa òrfena"
 
-#: app/templates/settings/wizard/form.html:36
-#: app/templates/settings/wizard/index.html:65
-#, fuzzy
 msgid "Preview"
-msgstr "Anterior"
+msgstr "Vista prèvia"
 
-#: app/templates/settings/wizard/import_form.html:4
 msgid "Import Wizard Configuration"
-msgstr ""
+msgstr "Importa la configuració de l'auxiliar"
 
-#: app/templates/settings/wizard/import_form.html:6
 msgid ""
-"Import wizard steps or bundles from a JSON file to quickly set up or "
-"restore your wizard configuration."
+"Import wizard steps or bundles from a JSON file to quickly set up or restore "
+"your wizard configuration."
 msgstr ""
+"Importa etapes o paquets de l'auxiliar des d'un fitxer JSON per configurar-"
+"lo ràpidament o restaurar-ne la configuració."
 
-#: app/templates/settings/wizard/import_form.html:13
 msgid "Select JSON File"
-msgstr ""
+msgstr "Selecciona un fitxer JSON"
 
-#: app/templates/settings/wizard/import_form.html:30
 msgid "Steps or Bundle JSON files only (MAX. 10MB)"
-msgstr ""
+msgstr "Només fitxers JSON d'etapes o de paquets (màx. 10 MB)"
 
-#: app/templates/settings/wizard/import_form.html:61
 msgid ""
 "When checked, all existing wizard steps and bundles will be removed and "
 "replaced with the imported configuration. When unchecked, imported items "
 "will be added alongside existing ones."
 msgstr ""
+"Si està marcat, totes les etapes i paquets existents de l'auxiliar "
+"s'eliminaran i se substituiran per la configuració importada. Si no, els "
+"elements importats s'afegiran als existents."
 
-#: app/templates/settings/wizard/import_form.html:82
 msgid "Important: Backup Recommended"
-msgstr ""
+msgstr "Important: es recomana fer una còpia de seguretat"
 
-#: app/templates/settings/wizard/import_form.html:84
-msgid "This action will modify your wizard configuration. Consider the following:"
+msgid ""
+"This action will modify your wizard configuration. Consider the following:"
 msgstr ""
+"Aquesta acció modificarà la configuració de l'auxiliar. Tingues en compte "
+"això:"
 
-#: app/templates/settings/wizard/import_form.html:86
 msgid "Export your current steps and bundles first as a backup"
 msgstr ""
+"Exporta primer les etapes i els paquets actuals com a còpia de seguretat"
 
-#: app/templates/settings/wizard/import_form.html:87
 msgid "Imported steps will use the file's step ordering and server types"
 msgstr ""
+"Les etapes importades faran servir l'ordre i els tipus de servidor del fitxer"
 
-#: app/templates/settings/wizard/import_form.html:88
 msgid "Imported bundles will preserve their step associations and ordering"
-msgstr ""
+msgstr "Els paquets importats conservaran les etapes associades i el seu ordre"
 
-#: app/templates/settings/wizard/import_form.html:89
 msgid ""
-"If replacing existing configuration, all current steps and bundles will "
-"be permanently removed"
+"If replacing existing configuration, all current steps and bundles will be "
+"permanently removed"
 msgstr ""
+"Si substitueixes la configuració existent, totes les etapes i els paquets "
+"actuals s'eliminaran permanentment"
 
-#: app/templates/settings/wizard/import_form.html:90
 msgid "Invalid or malformed JSON files will be rejected"
-msgstr ""
+msgstr "Els fitxers JSON no vàlids o mal formats es rebutjaran"
 
-#: app/templates/settings/wizard/import_form.html:106
 msgid "Expected JSON Format"
-msgstr ""
+msgstr "Format JSON esperat"
 
-#: app/templates/settings/wizard/import_form.html:108
 msgid "The JSON file can contain steps or bundles:"
-msgstr ""
+msgstr "El fitxer JSON pot contenir etapes o paquets:"
 
-#: app/templates/settings/wizard/import_form.html:111
 msgid "For steps export:"
-msgstr ""
+msgstr "Per a l'exportació d'etapes:"
 
-#: app/templates/settings/wizard/import_form.html:123
 msgid "For bundle export:"
-msgstr ""
+msgstr "Per a l'exportació de paquets:"
 
-#: app/templates/settings/wizard/import_form.html:152
 msgid "Back to Steps"
-msgstr ""
+msgstr "Torna a les etapes"
 
-#: app/templates/settings/wizard/import_form.html:237
 msgid "Please select a JSON file to import."
-msgstr ""
+msgstr "Selecciona un fitxer JSON per importar."
 
-#: app/templates/settings/wizard/import_form.html:244
 msgid "Please select a valid JSON file."
-msgstr ""
+msgstr "Selecciona un fitxer JSON vàlid."
 
-#: app/templates/settings/wizard/import_form.html:251
 msgid ""
-"This will permanently replace all existing wizard configuration (steps "
-"and bundles). Are you sure you want to continue?"
+"This will permanently replace all existing wizard configuration (steps and "
+"bundles). Are you sure you want to continue?"
 msgstr ""
+"Això substituirà permanentment tota la configuració de l'auxiliar (etapes i "
+"paquets). Segur que vols continuar?"
 
-#: app/templates/settings/wizard/index.html:13
 msgid "Wizard Steps"
-msgstr ""
+msgstr "Etapes de l'auxiliar"
 
-#: app/templates/settings/wizard/index.html:15
 msgid "Manage your wizard steps and bundles for user onboarding"
-msgstr ""
+msgstr "Gestiona les etapes i els paquets de l'auxiliar per a l'alta d'usuaris"
 
-#: app/templates/settings/wizard/index.html:36
 msgid "No wizard steps found"
-msgstr ""
+msgstr "No s'ha trobat cap etapa de l'auxiliar"
 
-#: app/templates/settings/wizard/index.html:37
 msgid "Get started by creating your first wizard step"
-msgstr ""
+msgstr "Comença creant la teva primera etapa de l'auxiliar"
 
-#: app/templates/settings/wizard/index.html:53
-#, fuzzy
 msgid "Server"
-msgstr "Mai"
+msgstr "Servidor"
 
-#: app/templates/settings/wizard/index.html:54
 msgid "steps configured"
-msgstr ""
+msgstr "etapes configurades"
 
-#: app/templates/settings/wizard/index.html:86
-#, fuzzy
 msgid "Untitled Step"
-msgstr "Usos il·limitats"
+msgstr "Etapa sense títol"
 
-#: app/templates/settings/wizard/index.html:87
-#: app/templates/wizard/steps.html:53 app/templates/wizard/steps.html:93
 msgid "Step"
-msgstr ""
+msgstr "Etapa"
 
-#: app/templates/settings/wizard/index.html:95
-#, fuzzy
 msgid "Edit step"
-msgstr "Edita la caducitat"
+msgstr "Edita l'etapa"
 
-#: app/templates/settings/wizard/index.html:106
-#, fuzzy
 msgid "Delete step"
-msgstr "Predeterminat"
+msgstr "Suprimeix l'etapa"
 
-#: app/templates/settings/wizard/steps.html:10
 msgid "No steps found."
-msgstr ""
+msgstr "No s'ha trobat cap etapa."
 
-#: app/templates/settings/wizard/steps.html:23
 #, python-format
 msgid ""
-"Are you sure you want to reset all steps for %(server)s to defaults? This"
-" will delete all custom steps and reimport the default ones."
+"Are you sure you want to reset all steps for %(server)s to defaults? This "
+"will delete all custom steps and reimport the default ones."
 msgstr ""
+"Segur que vols restablir totes les etapes de %(server)s als valors "
+"predeterminats? Això suprimirà totes les etapes personalitzades i tornarà a "
+"importar les predeterminades."
 
-#: app/templates/settings/wizard/steps.html:26
 #, python-format
 msgid "Reset %(server)s Steps to Defaults"
-msgstr ""
+msgstr "Restableix les etapes de %(server)s als valors predeterminats"
 
-#: app/templates/settings/wizard/steps.html:38
 #, python-format
 msgid "Export %(server)s Steps"
-msgstr ""
+msgstr "Exporta les etapes de %(server)s"
 
-#: app/templates/setup/admin_account.html:12
 msgid "Setup Wizarr"
 msgstr "Configurar Wizarr"
 
-#: app/templates/setup/admin_account.html:43
 msgid "Create an account"
 msgstr "Crea un compte"
 
-#: app/templates/tables/invite_card.html:9
+msgid "Pagination"
+msgstr "Paginació"
+
+msgid "Show more"
+msgstr "Mostra'n més"
+
 msgid "Unlimited"
 msgstr "Il·limitat"
 
-#: app/templates/tables/invite_card.html:21
 msgid "There are currently no invitations."
 msgstr "Actualment no hi ha cap invitació."
 
-#: app/templates/tables/invite_card.html:61
-#, fuzzy
 msgid "Used by"
-msgstr "Utilitzat"
+msgstr "Utilitzada per"
 
-#: app/templates/tables/invite_card.html:63
 msgid "Used"
 msgstr "Utilitzat"
 
-#: app/templates/tables/invite_card.html:66
-#, fuzzy
 msgid "Not used yet"
-msgstr "Utilitzat"
+msgstr "Encara no s'ha utilitzat"
 
-#: app/templates/tables/invite_card.html:71
-#, fuzzy
 msgid "Bundle"
-msgstr "Creat"
+msgstr "Paquet"
 
-#: app/templates/tables/invite_card.html:129
-#, fuzzy
 msgid "days"
-msgstr "1 dia"
+msgstr "dies"
 
-#: app/templates/tables/invite_card.html:151
 msgid "Default"
 msgstr "Predeterminat"
 
-#: app/templates/tables/invite_card.html:168
 msgid "Copy invite link"
-msgstr ""
+msgstr "Copia l'enllaç de la invitació"
 
-#: app/templates/tables/invite_card.html:188
-#, fuzzy
 msgid "Delete invite"
-msgstr "Predeterminat"
+msgstr "Suprimeix la invitació"
 
-#: app/templates/tables/user_card.html:4
 msgid "There are currently no users."
 msgstr "Actualment no hi ha cap usuari."
 
-#: app/templates/tables/user_card.html:42
 msgid "Edit nickname"
-msgstr ""
+msgstr "Edita l'àlies"
 
-#: app/templates/tables/user_card.html:54
-#, fuzzy
 msgid "Home User"
-msgstr "Inici"
+msgstr "Usuari local"
 
-#: app/templates/tables/user_card.html:138
-#, fuzzy
 msgid "Invited"
-msgstr "Codi d'invitació"
+msgstr "Convidat"
 
-#: app/templates/tables/user_card.html:177
 msgid "Disabled"
-msgstr ""
+msgstr "Desactivat"
 
-#: app/templates/tables/user_card.html:183
 msgid "Downloads enabled"
-msgstr ""
+msgstr "Baixades activades"
 
-#: app/templates/tables/user_card.html:197
 msgid "Live TV enabled"
-msgstr ""
+msgstr "TV en directe activada"
 
-#: app/templates/tables/user_card.html:216
-#, fuzzy
 msgid "View details"
-msgstr "Invitacions"
+msgstr "Mostra els detalls"
 
-#: app/templates/tables/user_card.html:234
-#, fuzzy
 msgid "Edit user"
-msgstr "Mai"
+msgstr "Edita l'usuari"
 
-#: app/templates/tables/user_card.html:255
-#, fuzzy
 msgid "Reset password"
-msgstr "Contrassenya"
+msgstr "Restableix la contrasenya"
 
-#: app/templates/tables/user_card.html:275
-#, fuzzy
 msgid "Remove user"
-msgstr "Inici"
+msgstr "Elimina l'usuari"
 
-#: app/templates/wizard/steps.html:17 app/templates/wizard/steps.html:43
-#: app/templates/wizard/steps.html:83
-#, fuzzy
+msgid "Setup Guide"
+msgstr "Guia de configuració"
+
+msgid "Select your server to open its setup guide."
+msgstr "Selecciona el teu servidor per obrir-ne la guia de configuració."
+
+#, python-format
+msgid "Open the setup guide for %(name)s"
+msgstr "Obre la guia de configuració de %(name)s"
+
+msgid ""
+"This page is for invited users. Open the link from your invitation to start."
+msgstr ""
+"Aquesta pàgina és per als usuaris convidats. Obre l'enllaç de la teva "
+"invitació per començar."
+
+msgid ""
+"If you already accepted your invitation, ask the server administrator for "
+"help."
+msgstr ""
+"Si ja has acceptat la invitació, demana ajuda a l'administrador del servidor."
+
 msgid "Before Invitation"
-msgstr "Crear Invitació"
+msgstr "Abans de la invitació"
 
-#: app/templates/wizard/steps.html:18 app/templates/wizard/steps.html:45
-#: app/templates/wizard/steps.html:85
-#, fuzzy
 msgid "After Invitation"
-msgstr "Crear Invitació"
+msgstr "Després de la invitació"
 
-#: app/templates/wizard/steps.html:146 app/templates/wizard/steps.html:214
 msgid "Previous"
 msgstr "Anterior"
 
-#: app/templates/wizard/steps.html:182 app/templates/wizard/steps.html:248
 msgid "Click the link in this step to be able to continue"
-msgstr ""
+msgstr "Fes clic a l'enllaç d'aquesta etapa per poder continuar"
 
-#~ msgid "Accept Invitation"
-#~ msgstr "Accepta la invitació"
+msgid "What is Audiobookshelf?"
+msgstr "Què és Audiobookshelf?"
+
+msgid "Welcome to Our Audiobookshelf Server"
+msgstr "Benvingut al nostre servidor d'Audiobookshelf"
+
+msgid ""
+"Great news — you now have access to our **audiobook & podcast library** "
+"through Audiobookshelf!"
+msgstr ""
+"Bones notícies: ara tens accés a la nostra **biblioteca d'audiollibres i "
+"pòdcasts** a través d'Audiobookshelf!"
+
+msgid ""
+"Audiobookshelf is a self-hosted audiobook and podcast server that lets "
+"people share their audio collections with friends and family. If you're "
+"here, it means you've been invited to join ours — welcome!"
+msgstr ""
+"Audiobookshelf és un servidor autoallotjat d'audiollibres i pòdcasts que "
+"permet compartir col·leccions d'àudio amb amics i família. Si ets aquí, vol "
+"dir que t'han convidat a la nostra. Benvingut!"
+
+msgid "What You'll Get"
+msgstr "Què hi trobaràs"
+
+msgid "Access to our constantly updated audiobooks and podcasts"
+msgstr "Accés als nostres audiollibres i pòdcasts, actualitzats constantment"
+
+msgid "Listen on-demand or download for offline listening"
+msgstr "Escolta'ls a la carta o baixa'ls per escoltar-los sense connexió"
+
+msgid "Track your progress across all devices"
+msgstr "Fes el seguiment del teu progrés a tots els dispositius"
+
+msgid "Download Audiobookshelf Clients"
+msgstr "Baixa els clients d'Audiobookshelf"
+
+msgid ""
+"Audiobookshelf has many clients from which you can listen to our audiobooks!"
+msgstr ""
+"Audiobookshelf té molts clients des dels quals pots escoltar els nostres "
+"audiollibres!"
+
+msgid "Listen Anywhere"
+msgstr "Escolta on vulguis"
+
+msgid ""
+"Audiobookshelf works almost everywhere — install the app on your favourite "
+"devices:"
+msgstr ""
+"Audiobookshelf funciona gairebé a tot arreu: instal·la l'aplicació als teus "
+"dispositius preferits:"
+
+msgid "Web App"
+msgstr "Aplicació web"
+
+msgid "Tips for the best experience"
+msgstr "Consells per treure'n el màxim partit"
+
+msgid "Get the best listening experience"
+msgstr "Aconsegueix la millor experiència d'escolta"
+
+msgid ""
+"Audiobookshelf offers great features, but here's how to make sure you get "
+"the best experience:"
+msgstr ""
+"Audiobookshelf ofereix funcions molt bones; així t'asseguraràs de treure'n "
+"el màxim partit:"
+
+msgid "Download for offline listening"
+msgstr "Baixa'ls per escoltar sense connexió"
+
+msgid "Tap any audiobook → Download to enjoy without internet"
+msgstr "Toca qualsevol audiollibre → Baixa per gaudir-ne sense internet"
+
+msgid "Adjust playback speed"
+msgstr "Ajusta la velocitat de reproducció"
+
+msgid "Player controls → set speed from 0.5x to 3x"
+msgstr "Controls del reproductor → estableix la velocitat entre 0,5x i 3x"
+
+msgid "Enable sleep timer"
+msgstr "Activa el temporitzador de repòs"
+
+msgid "Perfect for bedtime listening — auto-stops playback"
+msgstr ""
+"Perfecte per escoltar abans de dormir: atura la reproducció automàticament"
+
+msgid "Happy listening!"
+msgstr "Bona escolta!"
+
+msgid "Go to Audiobookshelf"
+msgstr "Ves a Audiobookshelf"
+
+msgid "What is Emby?"
+msgstr "Què és Emby?"
+
+msgid "Welcome to Our Emby Server"
+msgstr "Benvingut al nostre servidor d'Emby"
+
+msgid "Great news — you now have access to our **media library** through Emby!"
+msgstr ""
+"Bones notícies: ara tens accés a la nostra **biblioteca multimèdia** a "
+"través d'Emby!"
+
+msgid ""
+"Emby is a powerful media server that lets people share their film and TV "
+"libraries with friends and family. If you're here, it means you've been "
+"invited to join ours — welcome!"
+msgstr ""
+"Emby és un servidor multimèdia potent que permet compartir biblioteques de "
+"pel·lícules i sèries amb amics i família. Si ets aquí, vol dir que t'han "
+"convidat a la nostra. Benvingut!"
+
+msgid "Access to our constantly updated list of movies and shows"
+msgstr ""
+"Accés a la nostra llista de pel·lícules i sèries, actualitzada constantment"
+
+msgid "Watch on-demand or download for offline viewing"
+msgstr "Mira-les a la carta o baixa-les per veure-les sense connexió"
+
+msgid "Personalised watchlists & recommendations"
+msgstr "Llistes de seguiment i recomanacions personalitzades"
+
+msgid "Download Emby Clients"
+msgstr "Baixa els clients d'Emby"
+
+msgid "Emby has many clients from which you can view our media!"
+msgstr "Emby té molts clients des dels quals pots veure el nostre contingut!"
+
+msgid "Watch Anywhere"
+msgstr "Mira-ho on vulguis"
+
+msgid ""
+"Emby works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+"Emby funciona gairebé a tot arreu: instal·la l'aplicació als teus "
+"dispositius preferits:"
+
+msgid "Mobile"
+msgstr "Mòbil"
+
+msgid "iOS & Android phones/tablets"
+msgstr "Telèfons i tauletes iOS i Android"
+
+msgid "Desktop"
+msgstr "Escriptori"
+
+msgid "Windows, macOS, Linux"
+msgstr "Windows, macOS, Linux"
+
+msgid "Smart TVs & Streaming Devices"
+msgstr "Televisors intel·ligents i dispositius de streaming"
+
+msgid "Apple TV, Fire TV, Roku, Chromecast, Android TV"
+msgstr "Apple TV, Fire TV, Roku, Chromecast, Android TV"
+
+msgid "Consoles"
+msgstr "Consoles"
+
+msgid "PlayStation & Xbox"
+msgstr "PlayStation i Xbox"
+
+msgid "Watch instantly in your browser"
+msgstr "Mira-ho a l'instant al navegador"
+
+msgid "⬇️ Download Emby Clients"
+msgstr "⬇️ Baixa els clients d'Emby"
+
+msgid "Get the best quality"
+msgstr "Aconsegueix la millor qualitat"
+
+msgid ""
+"Emby offers great quality, but here's how to make sure you get the best "
+"experience:"
+msgstr ""
+"Emby ofereix molt bona qualitat; així t'asseguraràs de treure'n el màxim "
+"partit:"
+
+msgid "Force original quality"
+msgstr "Força la qualitat original"
+
+msgid "Settings → Playback → set"
+msgstr "Settings → Playback → estableix"
+
+msgid "to"
+msgstr "a"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Enable hardware decoding"
+msgstr "Activa la descodificació per maquinari"
+
+msgid "Settings → Playback → enable for smoother 4K"
+msgstr "Settings → Playback → activa-ho per a un 4K més fluid"
+
+msgid "Use a wired connection"
+msgstr "Fes servir una connexió per cable"
+
+msgid "if you're on a smart-TV for stutter-free 4K."
+msgstr "si ets en un televisor intel·ligent, per a un 4K sense talls."
+
+msgid "Happy viewing!"
+msgstr "Bona visualització!"
+
+msgid "Go to Emby"
+msgstr "Ves a Emby"
+
+msgid "What is Jellyfin?"
+msgstr "Què és Jellyfin?"
+
+msgid "Welcome to Our Jellyfin Server"
+msgstr "Benvingut al nostre servidor de Jellyfin"
+
+msgid ""
+"Great news — you now have access to our **media library** through Jellyfin!"
+msgstr ""
+"Bones notícies: ara tens accés a la nostra **biblioteca multimèdia** a "
+"través de Jellyfin!"
+
+msgid ""
+"Jellyfin is a free, open-source media server that lets people share their "
+"film and TV libraries with friends and family. If you're here, it means "
+"you've been invited to join ours — welcome!"
+msgstr ""
+"Jellyfin és un servidor multimèdia lliure i de codi obert que permet "
+"compartir biblioteques de pel·lícules i sèries amb amics i família. Si ets "
+"aquí, vol dir que t'han convidat a la nostra. Benvingut!"
+
+msgid "Download Jellyfin Clients"
+msgstr "Baixa els clients de Jellyfin"
+
+msgid "Jellyfin has many clients from which you can view our media!"
+msgstr ""
+"Jellyfin té molts clients des dels quals pots veure el nostre contingut!"
+
+msgid ""
+"Jellyfin works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+"Jellyfin funciona gairebé a tot arreu: instal·la l'aplicació als teus "
+"dispositius preferits:"
+
+msgid "⬇️ Download Jellyfin Clients"
+msgstr "⬇️ Baixa els clients de Jellyfin"
+
+msgid ""
+"Jellyfin offers great quality, but here's how to make sure you get the best "
+"experience:"
+msgstr ""
+"Jellyfin ofereix molt bona qualitat; així t'asseguraràs de treure'n el màxim "
+"partit:"
+
+msgid "Go to Jellyfin"
+msgstr "Ves a Jellyfin"
+
+msgid "Welcome to your digital library"
+msgstr "Benvingut a la teva biblioteca digital"
+
+msgid "Great news! You now have access to our comic and manga collection."
+msgstr ""
+"Bones notícies! Ara tens accés a la nostra col·lecció de còmics i manga."
+
+msgid ""
+"Kavita lets people share their digital libraries with friends. Read comics, "
+"manga, and books directly in your browser or mobile app."
+msgstr ""
+"Kavita permet compartir biblioteques digitals amb els amics. Llegeix còmics, "
+"manga i llibres directament al navegador o a l'aplicació mòbil."
+
+msgid "How do I read stuff?"
+msgstr "Com hi puc llegir?"
+
+msgid ""
+"Open Kavita in your browser, sign in with your new account, and start "
+"reading. You can also use mobile apps for a better experience."
+msgstr ""
+"Obre Kavita al navegador, inicia la sessió amb el teu compte nou i comença a "
+"llegir. També pots fer servir les aplicacions mòbils per a una millor "
+"experiència."
+
+msgid "Open Kavita"
+msgstr "Obre Kavita"
+
+msgid "Want to read on your phone?"
+msgstr "Vols llegir al mòbil?"
+
+msgid "Download a comic reader app for the best mobile experience."
+msgstr ""
+"Baixa una aplicació de lectura de còmics per a la millor experiència mòbil."
+
+msgid "Android"
+msgstr "Android"
+
+msgid "Popular manga reader with Kavita support"
+msgstr "Lector de manga popular amb suport per a Kavita"
+
+msgid "Great for comics and books"
+msgstr "Molt bo per a còmics i llibres"
+
+msgid "iOS"
+msgstr "iOS"
+
+msgid "Premium comic reader with Kavita integration"
+msgstr "Lector de còmics premium amb integració amb Kavita"
+
+msgid "Full-featured comic reader"
+msgstr "Lector de còmics amb totes les funcions"
+
+msgid "Connect your app"
+msgstr "Connecta la teva aplicació"
+
+msgid "Use this OPDS URL in your reader app:"
+msgstr "Fes servir aquest URL d'OPDS a la teva aplicació de lectura:"
+
+msgid "Login with your Kavita username and password."
+msgstr "Inicia la sessió amb el teu nom d'usuari i contrasenya de Kavita."
+
+msgid "Your library includes"
+msgstr "La teva biblioteca inclou"
+
+msgid ""
+"Browse collections of comics, manga, light novels, and digital books. "
+"Everything is organized by series and automatically tracks your reading "
+"progress."
+msgstr ""
+"Explora col·leccions de còmics, manga, novel·les lleugeres i llibres "
+"digitals. Tot està organitzat per sèries i el progrés de lectura es desa "
+"automàticament."
+
+msgid "Cool features"
+msgstr "Funcions interessants"
+
+msgid "Pick up exactly where you left off"
+msgstr "Continua exactament on ho vas deixar"
+
+msgid "Create custom reading lists"
+msgstr "Crea llistes de lectura personalitzades"
+
+msgid "Find content by title, author, or genre"
+msgstr "Troba contingut per títol, autor o gènere"
+
+msgid "Easy on the eyes for night reading"
+msgstr "Còmode per a la vista quan llegeixes de nit"
+
+msgid "Get the best reading experience"
+msgstr "Aconsegueix la millor experiència de lectura"
+
+msgid "Kavita has some handy settings to make reading more comfortable:"
+msgstr "Kavita té alguns paràmetres pràctics per llegir més còmodament:"
+
+msgid "Set reading direction"
+msgstr "Estableix la direcció de lectura"
+
+msgid "Settings → Reader → set manga to right-to-left"
+msgstr "Settings → Reader → configura el manga de dreta a esquerra"
+
+msgid "Enable dark mode"
+msgstr "Activa el mode fosc"
+
+msgid "Perfect for night reading"
+msgstr "Perfecte per llegir de nit"
+
+msgid "Use keyboard shortcuts"
+msgstr "Fes servir les dreceres de teclat"
+
+msgid "Space for next page, arrows to navigate"
+msgstr "Espai per a la pàgina següent, fletxes per navegar"
+
+msgid "What is Komga?"
+msgstr "Què és Komga?"
+
+msgid "Welcome to Our Komga Server"
+msgstr "Benvingut al nostre servidor de Komga"
+
+msgid ""
+"Great news — you now have access to our **digital comic and manga library** "
+"through Komga!"
+msgstr ""
+"Bones notícies: ara tens accés a la nostra **biblioteca digital de còmics i "
+"manga** a través de Komga!"
+
+msgid ""
+"Komga is a free, open-source media server designed specifically for comics, "
+"manga, and digital books. If you're here, it means you've been invited to "
+"join our library — welcome!"
+msgstr ""
+"Komga és un servidor multimèdia lliure i de codi obert dissenyat "
+"específicament per a còmics, manga i llibres digitals. Si ets aquí, vol dir "
+"que t'han convidat a la nostra biblioteca. Benvingut!"
+
+msgid "Access to our constantly updated collection of comics and manga"
+msgstr ""
+"Accés a la nostra col·lecció de còmics i manga, actualitzada constantment"
+
+msgid "Read online directly in your browser"
+msgstr "Llegeix en línia directament al navegador"
+
+msgid "Download for offline reading on your favorite devices"
+msgstr "Baixa'ls per llegir sense connexió als teus dispositius preferits"
+
+msgid "Track your reading progress automatically"
+msgstr "Fes el seguiment automàtic del teu progrés de lectura"
+
+msgid "Support for multiple formats (CBZ, CBR, PDF, EPUB)"
+msgstr "Compatibilitat amb diversos formats (CBZ, CBR, PDF, EPUB)"
+
+msgid "Download Komga Clients"
+msgstr "Baixa els clients de Komga"
+
+msgid ""
+"Komga has many compatible readers from which you can enjoy your comics and "
+"manga!"
+msgstr ""
+"Komga té molts lectors compatibles amb els quals pots gaudir dels teus "
+"còmics i manga!"
+
+msgid "Read Anywhere"
+msgstr "Llegeix on vulguis"
+
+msgid ""
+"Komga works with many popular comic readers — install apps on your favorite "
+"devices:"
+msgstr ""
+"Komga funciona amb molts lectors de còmics populars: instal·la les "
+"aplicacions als teus dispositius preferits:"
+
+msgid "iOS (Panels, Chunky) & Android (Mihon/Tachiyomi, Komga Client)"
+msgstr "iOS (Panels, Chunky) i Android (Mihon/Tachiyomi, Komga Client)"
+
+msgid "Windows (CDisplayEx, YACReader), macOS & Linux (YACReader)"
+msgstr "Windows (CDisplayEx, YACReader), macOS i Linux (YACReader)"
+
+msgid "Tablets"
+msgstr "Tauletes"
+
+msgid "iPad & Android tablets with comic reader apps"
+msgstr "iPad i tauletes Android amb aplicacions de lectura de còmics"
+
+msgid "Read instantly in your browser at"
+msgstr "Llegeix a l'instant al navegador a"
+
+msgid "E-Readers"
+msgstr "Lectors electrònics"
+
+msgid "KOReader and other OPDS-compatible readers"
+msgstr "KOReader i altres lectors compatibles amb OPDS"
+
+msgid "📚 View Compatible Readers"
+msgstr "📚 Consulta els lectors compatibles"
+
+msgid "Library Features"
+msgstr "Funcions de la biblioteca"
+
+msgid "Komga Features"
+msgstr "Funcions de Komga"
+
+msgid "Discover all the features available to enhance your reading experience!"
+msgstr ""
+"Descobreix totes les funcions disponibles per millorar la teva experiència "
+"de lectura!"
+
+msgid "Reading Experience"
+msgstr "Experiència de lectura"
+
+msgid "Webtoon Mode"
+msgstr "Mode webtoon"
+
+msgid "Perfect for manga and webtoons with continuous scrolling"
+msgstr "Perfecte per a manga i webtoons, amb desplaçament continu"
+
+msgid "Page-by-Page"
+msgstr "Pàgina a pàgina"
+
+msgid "Traditional comic book reading experience"
+msgstr "L'experiència de lectura de còmic tradicional"
+
+msgid "Zoom & Pan"
+msgstr "Zoom i desplaçament"
+
+msgid "Get detailed views of artwork"
+msgstr "Mira els detalls de les il·lustracions"
+
+msgid "Auto Bookmarks"
+msgstr "Marcadors automàtics"
+
+msgid "Your progress is saved automatically"
+msgstr "El teu progrés es desa automàticament"
+
+msgid "Organization"
+msgstr "Organització"
+
+msgid "Series Collections"
+msgstr "Col·leccions de sèries"
+
+msgid "Browse comics organized by series"
+msgstr "Explora els còmics organitzats per sèries"
+
+msgid "Custom Collections"
+msgstr "Col·leccions personalitzades"
+
+msgid "Curated collections by themes and genres"
+msgstr "Col·leccions seleccionades per temes i gèneres"
+
+msgid "Smart Tags"
+msgstr "Etiquetes intel·ligents"
+
+msgid "Filter by genres, authors, publishers, and more"
+msgstr "Filtra per gèneres, autors, editorials i més"
+
+msgid "Advanced Search"
+msgstr "Cerca avançada"
+
+msgid "Find specific titles instantly"
+msgstr "Troba títols concrets a l'instant"
+
+msgid "Personal Features"
+msgstr "Funcions personals"
+
+msgid "Reading Progress"
+msgstr "Progrés de lectura"
+
+msgid "Track which issues you've completed"
+msgstr "Fes el seguiment dels números que has acabat"
+
+msgid "Continue Reading"
+msgstr "Continua llegint"
+
+msgid "Reading Lists"
+msgstr "Llistes de lectura"
+
+msgid "Create and manage custom reading lists"
+msgstr "Crea i gestiona llistes de lectura personalitzades"
+
+msgid "On Deck"
+msgstr "A punt"
+
+msgid "See your next suggested reads"
+msgstr "Mira les properes lectures suggerides"
+
+msgid ""
+"Komga offers a great reading experience, but here's how to make it even "
+"better:"
+msgstr ""
+"Komga ofereix una gran experiència de lectura; així la pots millorar encara "
+"més:"
+
+msgid "Choose the right reader mode"
+msgstr "Tria el mode de lectura adequat"
+
+msgid "Use webtoon mode for manga, page-by-page for traditional comics"
+msgstr ""
+"Fes servir el mode webtoon per al manga i el mode pàgina a pàgina per als "
+"còmics tradicionals"
+
+msgid "Adjust reading direction"
+msgstr "Ajusta la direcció de lectura"
+
+msgid "Settings → Reader → set right-to-left for manga"
+msgstr "Settings → Reader → configura de dreta a esquerra per al manga"
+
+msgid "Easier on your eyes during night reading sessions"
+msgstr "Més còmode per a la vista quan llegeixes de nit"
+
+msgid "Use full-screen mode"
+msgstr "Fes servir el mode de pantalla completa"
+
+msgid "Press F11 in browser for distraction-free reading"
+msgstr "Prem F11 al navegador per llegir sense distraccions"
+
+msgid "Download for offline"
+msgstr "Baixa'ls per llegir sense connexió"
+
+msgid "Download comics to mobile apps for reading without internet"
+msgstr "Baixa còmics a les aplicacions mòbils per llegir-los sense internet"
+
+msgid "Happy reading!"
+msgstr "Bona lectura!"
+
+msgid "Go to Komga"
+msgstr "Ves a Komga"
+
+msgid "What is Plex?"
+msgstr "Què és Plex?"
+
+msgid "Welcome to Our Plex Server"
+msgstr "Benvingut al nostre servidor de Plex"
+
+msgid "Great news — you now have access to our **media library** through Plex!"
+msgstr ""
+"Bones notícies: ara tens accés a la nostra **biblioteca multimèdia** a "
+"través de Plex!"
+
+msgid ""
+"Plex lets people share their film and TV libraries with friends and family. "
+"If you're here, it means you've been invited to join ours — welcome!"
+msgstr ""
+"Plex permet compartir biblioteques de pel·lícules i sèries amb amics i "
+"família. Si ets aquí, vol dir que t'han convidat a la nostra. Benvingut!"
+
+msgid "Download Plex Clients"
+msgstr "Baixa els clients de Plex"
+
+msgid "Plex has many clients from which you can view our media!"
+msgstr "Plex té molts clients des dels quals pots veure el nostre contingut!"
+
+msgid ""
+"Plex works almost everywhere — install the app on your favourite devices:"
+msgstr ""
+"Plex funciona gairebé a tot arreu: instal·la l'aplicació als teus "
+"dispositius preferits:"
+
+msgid "Apple TV, Fire TV, Roku, Chromecast"
+msgstr "Apple TV, Fire TV, Roku, Chromecast"
+
+msgid "⬇️ Download Plex Clients"
+msgstr "⬇️ Baixa els clients de Plex"
+
+msgid ""
+"Plex sometimes defaults to low quality or shows its own adverts first. "
+"Here's how to fix that:"
+msgstr ""
+"De vegades Plex es posa per defecte en qualitat baixa o mostra primer els "
+"seus propis anuncis. Així ho pots arreglar:"
+
+msgid "Disable trailers & extras"
+msgstr "Desactiva els tràilers i els extres"
+
+msgid "Settings → Experience → untick"
+msgstr "Settings → Experience → desmarca"
+
+msgid "Show cinematic trailers"
+msgstr "Mostra tràilers cinematogràfics"
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Go to Plex"
+msgstr "Ves a Plex"
+
+msgid "Welcome to RomM"
+msgstr "Benvingut a RomM"
+
+msgid "Great news! You now have access to our game collection."
+msgstr "Bones notícies! Ara tens accés a la nostra col·lecció de jocs."
+
+msgid "Open RomM"
+msgstr "Obre RomM"
+
+#~ msgid "No pending 2FA authentication"
+#~ msgstr "No hi ha autenticació 2FA pendent"
+
+#~ msgid "Optional: Restrict admin access to members of this LDAP group"
+#~ msgstr ""
+#~ "Opcional: restringeix l'accés d'administrador als membres d'aquest grup "
+#~ "LDAP"
+
+#~ msgid "Show Information"
+#~ msgstr "Mostra informació"
+
+#~ msgid "Please log in to continue"
+#~ msgstr "Inicia sessió per continuar"
+
+#~ msgid "Overseerr/Ombi URL"
+#~ msgstr "URL d'Overseerr/Ombi"
+
+#~ msgid "Invalid API token or insufficient permissions."
+#~ msgstr "Token API invàlid o permisos insuficients."
+
+#~ msgid "API token lacks required permissions."
+#~ msgstr "El token d'API no té permisos necessaris."
+
+#~ msgid "Overseerr/Jellyseerr Information"
+#~ msgstr "Informació d'Overseerr/Jellyseerr"
+
+#~ msgid ""
+#~ "Overseerr and Jellyseerr create an account the first time someone signs "
+#~ "in, so by default an invited user has no account there until they visit "
+#~ "and log in themselves."
+#~ msgstr ""
+#~ "Overseerr i Jellyseerr creen un compte la primera vegada que algú inicia "
+#~ "la sessió, de manera que, per defecte, un usuari convidat no hi té compte "
+#~ "fins que hi entra i inicia la sessió pel seu compte."
+
+#~ msgid "URL to your Overseerr/Ombi instance"
+#~ msgstr "URL de la teva instància d'Overseerr/Ombi"
+
+#~ msgid "Overseerr"
+#~ msgstr "Overseerr"
+
+#~ msgid "Overseerr (Info)"
+#~ msgstr "Seerr (Info)"
+
+#~ msgid ""
+#~ "Overseerr and Jellyseerr automatically import new users by default. No "
+#~ "API connection is required for Wizarr integration."
+#~ msgstr ""
+#~ "Overseerr i Jellyseerr importen automàticament els usuaris nous per "
+#~ "defecte. No cal cap connexió d'API per a la integració amb Wizarr."
+
+#~ msgid "To enable auto-import:"
+#~ msgstr "Per activar la importació automàtica:"
+
+#~ msgid ""
+#~ "Go to your Overseerr/Jellyseerr Settings → Users → Enable 'Auto-approve "
+#~ "new users' and 'Import Jellyfin/Plex users'"
+#~ msgstr ""
+#~ "Ves a la configuració d'Overseerr/Jellyseerr → Users → activa «Auto-"
+#~ "approve new users» i «Import Jellyfin/Plex users»"
+
+#~ msgid "Open your Overseerr/Jellyseerr admin panel"
+#~ msgstr "Obre el tauler d'administració d'Overseerr/Jellyseerr"
+
+#~ msgid "Navigate to Settings → Users"
+#~ msgstr "Ves a Settings → Users"
+
+#~ msgid "Enable 'Auto-approve new users'"
+#~ msgstr "Activa «Auto-approve new users»"
+
+#~ msgid "Enable 'Import Jellyfin/Plex users'"
+#~ msgstr "Activa «Import Jellyfin/Plex users»"
+
+#~ msgid "Edit expiry"
+#~ msgstr "Edita la caducitat"
+
+#~ msgid "Expiry date (leave blank for never)"
+#~ msgstr "Data de caducitat (deixa en blanc si no caduca mai)"
+
+#~ msgid "Invitation Details"
+#~ msgstr "Invitacions"
+
+#~ msgid "Invitation expires"
+#~ msgstr "Invitacions"
 
 #~ msgid "Accept our invitation"
 #~ msgstr "Accepta la nostra invitació"
@@ -3349,19 +3449,14 @@ msgstr ""
 #~ msgstr "Hem enviat una invitació al teu compte de Plex! Ja gairebé estem!"
 
 #~ msgid ""
-#~ "Click the button below to be taken"
-#~ " to Plex, here you will see an"
-#~ " invitation from us."
+#~ "Click the button below to be taken to Plex, here you will see an "
+#~ "invitation from us."
 #~ msgstr ""
-#~ "Fes clic al botó següent per ser"
-#~ " portat a Plex, allà veuràs una "
-#~ "invitació nostra."
+#~ "Fes clic al botó següent per ser portat a Plex, allà veuràs una invitació "
+#~ "nostra."
 
 #~ msgid "Accept"
 #~ msgstr "Acceptar"
-
-#~ msgid "Next"
-#~ msgstr "Següent"
 
 #~ msgid "Great! Now, let's get you invited!"
 #~ msgstr "Genial! Ara, anem a convidar-te!"
@@ -3392,14 +3487,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "Environment Variables are being\n"
-#~ "                    deprecated and replaced by"
-#~ " a secure sign-up. Please visit \n"
-#~ ""
+#~ "                    deprecated and replaced by a secure sign-up. Please "
+#~ "visit \n"
 #~ "\n"
 #~ msgstr ""
-#~ "Les Variables d'Entorn estan sent "
-#~ "obsoletes i substituïdes per un registre"
-#~ " segur. Si us plau, visiteu "
+#~ "Les Variables d'Entorn estan sent obsoletes i substituïdes per un "
+#~ "registre segur. Si us plau, visiteu "
 
 #~ msgid ""
 #~ "/settings.\n"
@@ -3462,9 +3555,6 @@ msgstr ""
 #~ msgid "User"
 #~ msgstr "Usuari"
 
-#~ msgid "Home User"
-#~ msgstr "Usuari local"
-
 #~ msgid "Passwords do not match."
 #~ msgstr "Les contrassenyes no coincideixen."
 
@@ -3480,17 +3570,14 @@ msgstr ""
 #~ msgid "It is likely that your token does not work."
 #~ msgstr "És probable que el teu token no funcioni."
 
-#~ msgid "Unable to connect to your Plex server. See Logs for more information."
+#~ msgid ""
+#~ "Unable to connect to your Plex server. See Logs for more information."
 #~ msgstr ""
-#~ "Impossible conectar-se al teu servidor"
-#~ " de Plex. Mira els Logs per a"
-#~ " més informació."
+#~ "Impossible conectar-se al teu servidor de Plex. Mira els Logs per a més "
+#~ "informació."
 
 #~ msgid "Unable to connect to your Jellyfin server."
 #~ msgstr "Impossible conectar-se al teu servidor de Jellyfin."
-
-#~ msgid "Confirm password"
-#~ msgstr "Confirma la contrassenya"
 
 #~ msgid ""
 #~ "Server Display\n"
@@ -3498,12 +3585,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Nom públic\n"
 #~ "del servidor"
-
-#~ msgid "Server"
-#~ msgstr "Servidor"
-
-#~ msgid "Server URL"
-#~ msgstr "URL del servidor"
 
 #~ msgid ""
 #~ "Server\n"
@@ -3553,21 +3634,15 @@ msgstr ""
 #~ msgstr "Sol·licituds automàtiques de mitjans"
 
 #~ msgid ""
-#~ "We are excited to offer you a "
-#~ "wide selection of media to choose "
-#~ "from. If you're having trouble finding"
-#~ "\n"
-#~ "    something you like, don't worry! "
-#~ "We have a user-friendly request "
-#~ "system that can automatically search for"
-#~ " the\n"
+#~ "We are excited to offer you a wide selection of media to choose from. If "
+#~ "you're having trouble finding\n"
+#~ "    something you like, don't worry! We have a user-friendly request "
+#~ "system that can automatically search for the\n"
 #~ "    media you're looking for. "
 #~ msgstr ""
-#~ "Ens complau oferir-vos una àmplia "
-#~ "selecció de mitjans per triar. Si "
-#~ "teniu problemes per trobar\n"
-#~ "alguna cosa que us agradi, no us"
-#~ " preocupeu! Disposem d'un sistema de "
+#~ "Ens complau oferir-vos una àmplia selecció de mitjans per triar. Si teniu "
+#~ "problemes per trobar\n"
+#~ "alguna cosa que us agradi, no us preocupeu! Disposem d'un sistema de "
 #~ "sol·licitud fàcil d'utilitzar que pot\n"
 #~ "cercar automàticament els mitjans que busqueu. "
 
@@ -3575,12 +3650,10 @@ msgstr ""
 #~ msgstr "Sol·licita qualsevol pel·lícula o programa de televisió disponible"
 
 #~ msgid ""
-#~ "Requested media will be automatically "
-#~ "downloaded and added to the library "
+#~ "Requested media will be automatically downloaded and added to the library "
 #~ "(if available)"
 #~ msgstr ""
-#~ "Els mitjans sol·licitats es baixaran "
-#~ "automàticament i s'afegiran a la "
+#~ "Els mitjans sol·licitats es baixaran automàticament i s'afegiran a la "
 #~ "biblioteca (si estan disponibles)"
 
 #~ msgid "If enabled, receive notifications"
@@ -3597,26 +3670,20 @@ msgstr ""
 #~ "per a aquest dispositiu"
 
 #~ msgid ""
-#~ "Great news! You now have access to"
-#~ " our server's media collection. Let's "
+#~ "Great news! You now have access to our server's media collection. Let's "
 #~ "make sure you know how to use\n"
-#~ ""
 #~ "        it with Jellyfin."
 #~ msgstr ""
-#~ "Bones notícies! Ara tens accés a "
-#~ "la col·lecció de mitjans del nostre "
-#~ "servidor. Assegurem-nos que saps com"
-#~ "\n"
+#~ "Bones notícies! Ara tens accés a la col·lecció de mitjans del nostre "
+#~ "servidor. Assegurem-nos que saps com\n"
 #~ "utilitzar-la amb Jellyfin."
 
 #~ msgid ""
-#~ "Planning on watching Movies on this "
-#~ "device? Download Jellyfin for this "
+#~ "Planning on watching Movies on this device? Download Jellyfin for this "
 #~ "device."
 #~ msgstr ""
-#~ "Estàs pensant en veure pel·lícules en"
-#~ " aquest dispositiu? Baixa Jellyfin per "
-#~ "a aquest dispositiu."
+#~ "Estàs pensant en veure pel·lícules en aquest dispositiu? Baixa Jellyfin "
+#~ "per a aquest dispositiu."
 
 #~ msgid "Download"
 #~ msgstr "Baixa"
@@ -3625,61 +3692,40 @@ msgstr ""
 #~ msgstr "Eh, doncs, què és exactament Jellyfin?"
 
 #~ msgid ""
-#~ "Jellyfin is a platform that lets "
-#~ "you stream all your favorite movies, "
-#~ "TV shows, and music in one place."
-#~ "\n"
-#~ "        It's like having your own "
-#~ "personal movie theater right at your "
-#~ "fingertips! Think of it as a "
-#~ "digital library of\n"
-#~ "        your favorite content that you"
-#~ " can access from anywhere, on any "
-#~ "device - your phone, tablet, laptop, "
-#~ "smart TV,\n"
+#~ "Jellyfin is a platform that lets you stream all your favorite movies, TV "
+#~ "shows, and music in one place.\n"
+#~ "        It's like having your own personal movie theater right at your "
+#~ "fingertips! Think of it as a digital library of\n"
+#~ "        your favorite content that you can access from anywhere, on any "
+#~ "device - your phone, tablet, laptop, smart TV,\n"
 #~ "        you name it."
 #~ msgstr ""
-#~ "Jellyfin és una plataforma que et "
-#~ "permet reproduir totes les teves "
-#~ "pel·lícules, sèries de TV i música "
-#~ "preferides en un sol lloc.\n"
-#~ "És com tenir la teva pròpia sala"
-#~ " de cinema personal al teu abast! "
-#~ "Penseu com a una llibreria digital "
-#~ "del\n"
-#~ "teu contingut preferit a la que "
-#~ "pots accedir des de qualsevol lloc, "
-#~ "en qualsevol dispositiu - el teu "
-#~ "mòbil, tauleta, portàtil, Smart TV,\n"
+#~ "Jellyfin és una plataforma que et permet reproduir totes les teves "
+#~ "pel·lícules, sèries de TV i música preferides en un sol lloc.\n"
+#~ "És com tenir la teva pròpia sala de cinema personal al teu abast! Penseu "
+#~ "com a una llibreria digital del\n"
+#~ "teu contingut preferit a la que pots accedir des de qualsevol lloc, en "
+#~ "qualsevol dispositiu - el teu mòbil, tauleta, portàtil, Smart TV,\n"
 #~ "el que vulguis."
 
 #~ msgid "Right, so how do I watch stuff?"
 #~ msgstr "D'acord, llavors, com puc veure coses?"
 
 #~ msgid ""
-#~ "It couldn't be simpler! Jellyfin is "
-#~ "available on a wide variety of "
+#~ "It couldn't be simpler! Jellyfin is available on a wide variety of "
 #~ "devices including laptops, tablets,\n"
-#~ "        smartphones, and TVs. All you"
-#~ " need to do is download the "
-#~ "Jellyfin app on your device, sign "
-#~ "in with your account,\n"
+#~ "        smartphones, and TVs. All you need to do is download the Jellyfin "
+#~ "app on your device, sign in with your account,\n"
 #~ "        and\n"
 #~ "        you're ready to start streaming your media. It's that easy!"
 #~ msgstr ""
-#~ "No podria ser més senzill! Plex "
-#~ "està disponible en una gran varietat "
-#~ "de dispositius, com ara ordinadors "
-#~ "portàtils,\n"
-#~ "tauletes, telèfons intel·ligents i televisors."
-#~ " Tot el que has de fer és "
-#~ "descarregar l'aplicació Jellyfin al vostre "
-#~ "dispositiu, iniciar sessió amb el vostre"
-#~ " compte\n"
+#~ "No podria ser més senzill! Plex està disponible en una gran varietat de "
+#~ "dispositius, com ara ordinadors portàtils,\n"
+#~ "tauletes, telèfons intel·ligents i televisors. Tot el que has de fer és "
+#~ "descarregar l'aplicació Jellyfin al vostre dispositiu, iniciar sessió amb "
+#~ "el vostre compte\n"
 #~ "i\n"
-#~ "ja estaràs preparat per començar a "
-#~ "veure els teus mitjans. Així de "
-#~ "fàcil!"
+#~ "ja estaràs preparat per començar a veure els teus mitjans. Així de fàcil!"
 
 #~ msgid "Open Jellyfin"
 #~ msgstr "Obrir Jellyfin"
@@ -3692,94 +3738,65 @@ msgstr ""
 #~ "per a aquest dispositiu"
 
 #~ msgid ""
-#~ "Great news! You now have access to"
-#~ " our server's media collection. Let's "
+#~ "Great news! You now have access to our server's media collection. Let's "
 #~ "make sure you know how to use\n"
-#~ ""
 #~ "        it with Plex."
 #~ msgstr ""
-#~ "Bones notícies! Ara tens accés a "
-#~ "la col·lecció de mitjans del nostre "
-#~ "servidor. Assegurem-nos que saps com"
-#~ "\n"
+#~ "Bones notícies! Ara tens accés a la col·lecció de mitjans del nostre "
+#~ "servidor. Assegurem-nos que saps com\n"
 #~ "utilitzar-la amb Plex."
 
 #~ msgid ""
-#~ "Planning on watching Movies on this "
-#~ "device? Download Plex for this device."
+#~ "Planning on watching Movies on this device? Download Plex for this device."
 #~ msgstr ""
-#~ "Estàs pensant en veure pel·lícules en"
-#~ " aquest dispositiu? Baixa Plex per a"
-#~ " aquest dispositiu."
+#~ "Estàs pensant en veure pel·lícules en aquest dispositiu? Baixa Plex per a "
+#~ "aquest dispositiu."
 
 #~ msgid "Eh, So, What is Plex exactly?"
 #~ msgstr "Eh, doncs, què és exactament Plex?"
 
 #~ msgid ""
-#~ "Great question! Plex is a software "
-#~ "that allows individuals to share their"
-#~ " media collections with others. If\n"
-#~ "    you've received this invitation, it"
-#~ " means someone wants to share their"
-#~ " library with you. With Plex, you'll"
-#~ " have\n"
-#~ "    access to all of the movies,"
-#~ " TV shows, music, and photos that "
-#~ "are stored on their server. Enjoy!"
+#~ "Great question! Plex is a software that allows individuals to share their "
+#~ "media collections with others. If\n"
+#~ "    you've received this invitation, it means someone wants to share "
+#~ "their library with you. With Plex, you'll have\n"
+#~ "    access to all of the movies, TV shows, music, and photos that are "
+#~ "stored on their server. Enjoy!"
 #~ msgstr ""
-#~ "Gran pregunta! Plex és un programari "
-#~ "que permet a les persones compartir "
-#~ "les seves col·leccions multimèdia amb "
-#~ "altres persones.\n"
-#~ "Si has rebut aquesta invitació, vol "
-#~ "dir que algú vol compartir la seva"
-#~ " biblioteca amb tu. Amb Plex, tindràs"
-#~ " accés a totes\n"
-#~ "les pel·lícules, programes de televisió, "
-#~ "música i fotos que s'emmagatzemen al "
-#~ "seu servidor. Gaudeix!"
+#~ "Gran pregunta! Plex és un programari que permet a les persones compartir "
+#~ "les seves col·leccions multimèdia amb altres persones.\n"
+#~ "Si has rebut aquesta invitació, vol dir que algú vol compartir la seva "
+#~ "biblioteca amb tu. Amb Plex, tindràs accés a totes\n"
+#~ "les pel·lícules, programes de televisió, música i fotos que "
+#~ "s'emmagatzemen al seu servidor. Gaudeix!"
 
 #~ msgid ""
-#~ "It couldn't be simpler! Plex is "
-#~ "available on a wide variety of "
-#~ "devices including laptops, tablets,\n"
-#~ "    smartphones, and TVs. All you "
-#~ "need to do is download the Plex"
-#~ " app on your device, sign in "
-#~ "with your account, and\n"
+#~ "It couldn't be simpler! Plex is available on a wide variety of devices "
+#~ "including laptops, tablets,\n"
+#~ "    smartphones, and TVs. All you need to do is download the Plex app on "
+#~ "your device, sign in with your account, and\n"
 #~ "    you're ready to start streaming your media. It's that easy!"
 #~ msgstr ""
-#~ "No podria ser més senzill! Plex "
-#~ "està disponible en una gran varietat "
-#~ "de dispositius, com ara ordinadors "
-#~ "portàtils,\n"
-#~ "tauletes, telèfons intel·ligents i televisors."
-#~ " Tot el que has de fer és "
-#~ "descarregar l'aplicació Plex al vostre "
-#~ "dispositiu, iniciar\n"
-#~ "sessió amb el vostre compte i ja"
-#~ " estaràs preparat per començar a "
-#~ "veure els teus mitjans. Així de "
-#~ "fàcil!"
+#~ "No podria ser més senzill! Plex està disponible en una gran varietat de "
+#~ "dispositius, com ara ordinadors portàtils,\n"
+#~ "tauletes, telèfons intel·ligents i televisors. Tot el que has de fer és "
+#~ "descarregar l'aplicació Plex al vostre dispositiu, iniciar\n"
+#~ "sessió amb el vostre compte i ja estaràs preparat per començar a veure "
+#~ "els teus mitjans. Així de fàcil!"
 
 #~ msgid "How can I make sure to have the best experience?"
 #~ msgstr "Com puc assegurar-me de tenir la millor experiència?"
 
 #~ msgid ""
-#~ "Because Plex is a free service, "
-#~ "they promote their own content before"
-#~ " the awesome content your friend is"
-#~ " now\n"
-#~ "    sharing with you - they also,"
-#~ " by default, play content at a "
-#~ "lower quality. "
+#~ "Because Plex is a free service, they promote their own content before the "
+#~ "awesome content your friend is now\n"
+#~ "    sharing with you - they also, by default, play content at a lower "
+#~ "quality. "
 #~ msgstr ""
-#~ "Com que Plex és un servei gratuït,"
-#~ " promocionen el seu propi contingut "
+#~ "Com que Plex és un servei gratuït, promocionen el seu propi contingut "
 #~ "abans que el contingut fantàstic\n"
-#~ "que el teu amic està compartint "
-#~ "amb tu; també, per defecte, reprodueixen"
-#~ " contingut a una qualitat inferior. "
+#~ "que el teu amic està compartint amb tu; també, per defecte, reprodueixen "
+#~ "contingut a una qualitat inferior. "
 
 #~ msgid "No need to worry though, this can be easily resolved"
 #~ msgstr "No cal que et preocupis, això es pot resoldre fàcilment"
@@ -3796,8 +3813,8 @@ msgstr ""
 
 #~ msgid "Configure Plex's app on your computer, mobile device or TV"
 #~ msgstr ""
-#~ "Configureu l'aplicació de Plex al vostre"
-#~ " ordinador, dispositiu mòbil o televisor"
+#~ "Configureu l'aplicació de Plex al vostre ordinador, dispositiu mòbil o "
+#~ "televisor"
 
 #~ msgid "Open Plex"
 #~ msgstr "Obre Plex"
@@ -3807,12 +3824,6 @@ msgstr ""
 
 #~ msgid "User Policy"
 #~ msgstr "Política d'usuari"
-
-#~ msgid "Name"
-#~ msgstr "Nom"
-
-#~ msgid "Actions"
-#~ msgstr "Accions"
 
 #~ msgid "Home"
 #~ msgstr "Inici"
@@ -3883,54 +3894,11 @@ msgstr ""
 #~ msgid "libs"
 #~ msgstr "Biblioteques"
 
-#~ msgid "Downloads disabled"
-#~ msgstr ""
-
-#~ msgid "Live TV disabled"
-#~ msgstr ""
-
-#~ msgid "This wizard bundle has no steps configured."
-#~ msgstr ""
-
 #~ msgid "Pre-Invite"
 #~ msgstr "Anterior"
 
 #~ msgid "Post-Invite"
 #~ msgstr "Codi d'invitació"
 
-#~ msgid "Add step"
-#~ msgstr ""
-
-#~ msgid "Edit expiry"
-#~ msgstr "Edita la caducitat"
-
-#~ msgid "Server-specific Expiry Management"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "This user exists on multiple servers."
-#~ " You can set different expiry dates"
-#~ " for each server."
-#~ msgstr ""
-
-#~ msgid "Expiry date (leave blank for never)"
-#~ msgstr "Data de caducitat (deixa en blanc si no caduca mai)"
-
-#~ msgid "Invitation Details"
-#~ msgstr "Invitacions"
-
-#~ msgid "Code"
-#~ msgstr ""
-
-#~ msgid "Invitation expires"
-#~ msgstr "Invitacions"
-
-#~ msgid "Username must be 3 to 15 characters."
-#~ msgstr ""
-
-#~ msgid "No one is watching"
-#~ msgstr ""
-
 #~ msgid "Partial"
 #~ msgstr "(opcional)"
-
