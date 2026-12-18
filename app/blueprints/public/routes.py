@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import Any, cast
 
@@ -520,20 +521,44 @@ def _server_used(invitation: Invitation, server: MediaServer) -> bool:
 
 
 def _has_account(
-    invitation: Invitation, server: MediaServer, plex_user: User | None
+    invitation: Invitation, server: MediaServer, username: str | None
 ) -> bool:
-    """True when the Plex user already has an account on the server from this invite."""
-    if plex_user is None:
+    """True when the invite already has an account with this name on the server."""
+    if username is None:
         # Without a Plex user there is no name to look the account up by.
         return False
     return (
         User.query.filter(
             User.server_id == server.id,
             db.func.lower(User.code) == invitation.code.lower(),
-            User.username == plex_user.username,
+            User.username == username,
         ).first()
         is not None
     )
+
+
+def _username_taken(client, server_type: str, username: str) -> bool:
+    """True when the server already has a user with this name.
+
+    Only the name is compared, case-insensitively: both Jellyfin and Emby accept
+    whatever spelling, but a second account with the same name is refused by the
+    server. A server that cannot be asked must not block the invite - the create
+    call reports the real error in that case.
+    """
+    if server_type not in ("jellyfin", "emby"):
+        return False
+    try:
+        users = client.get("/Users").json()
+    except Exception as exc:
+        structlog.get_logger().warning("Could not list %s users: %s", server_type, exc)
+        return False
+    wanted = username.casefold()
+    for entry in users:
+        # Jellyfin and Emby answer with objects; tolerate a plain list of names.
+        name = entry.get("Name") if isinstance(entry, dict) else entry
+        if isinstance(name, str) and name.casefold() == wanted:
+            return True
+    return False
 
 
 def _password_step(
@@ -562,7 +587,9 @@ def _password_step(
         s
         for s in invitation.servers
         if s.server_type != "plex"
-        and not _has_account(invitation, s, plex_user)
+        and not _has_account(
+            invitation, s, plex_user.username if plex_user else None
+        )
         and (invitation.unlimited or not _server_used(invitation, s))
     ]
     if not servers:
@@ -573,7 +600,6 @@ def _password_step(
 def _create_remaining_accounts(
     code: str,
     invitation: Invitation,
-    plex_user: User | None,
     servers: list[MediaServer],
     pw: str,
     username: str,
@@ -583,9 +609,30 @@ def _create_remaining_accounts(
     """Create the LDAP user and the accounts on the non-Plex servers.
 
     The caller holds the claim on the invitation. ``username`` and ``email``
-    come from the Plex user, or from the form when the Plex step failed.
-    Returns the response.
+    come from the Plex user, or from the form when the Plex step failed; the
+    invitee can change the username. Returns the response.
     """
+    # Refuse a name that is already taken before anything is created: a rejected
+    # create_user is only logged, which leaves the invitee half-provisioned and
+    # without a message.
+    from app.services.media.service import get_client_for_media_server
+
+    for srv in servers:
+        if srv.server_type not in ("jellyfin", "emby"):
+            continue
+        if _has_account(invitation, srv, username):
+            continue
+        if _username_taken(
+            get_client_for_media_server(srv), srv.server_type, username
+        ):
+            return render_form(
+                _(
+                    "The username %(name)s is already taken on %(server)s. Please choose another one.",
+                    name=username,
+                    server=srv.name,
+                )
+            )
+
     # Create LDAP user if configured
     from app.services.ldap.invitation_ldap import InvitationLDAPHandler
 
@@ -635,7 +682,6 @@ def _create_remaining_accounts(
     # Provision accounts on remaining servers
     from app.services.expiry import calculate_user_expiry
     from app.services.invites import mark_server_used
-    from app.services.media.service import get_client_for_media_server
 
     # Calculate expiry will be done per-server to allow server-specific expiry
 
@@ -653,7 +699,7 @@ def _create_remaining_accounts(
 
         # Check again just before the account is created: on an unlimited
         # invite, another request of this Plex user can have made it.
-        if _has_account(invitation, srv, plex_user):
+        if _has_account(invitation, srv, username):
             continue
 
         try:
@@ -745,6 +791,10 @@ def password_prompt(code):
         return render_template("invalid-invite.html"), 404
     invitation, plex_user, servers = step
 
+    # Plex assigned this name at signup; the invitee never chose it and usually
+    # does not know it. It is only the default - the form lets them pick their own.
+    default_username = plex_user.username if plex_user else ""
+
     # No Plex user means Plex provisioning failed (or never ran), so there is
     # no username/email to copy – the form must collect them instead.
     plex_server = next((s for s in invitation.servers if s.server_type == "plex"), None)
@@ -766,11 +816,27 @@ def password_prompt(code):
             error=error,
             need_identity=need_identity,
             plex_warning=plex_warning,
-            username=request.form.get("username", ""),
+            username=request.form.get("username") or default_username,
             email=request.form.get("email", ""),
         )
 
     if request.method == "POST":
+        from app.forms.validators import (
+            USERNAME_ALLOWED_CHARS_MESSAGE,
+            USERNAME_LENGTH_MESSAGE,
+            USERNAME_MAX_LENGTH,
+            USERNAME_MIN_LENGTH,
+            USERNAME_PATTERN,
+        )
+
+        chosen_username = (request.form.get("username") or "").strip()
+        if chosen_username and not (
+            USERNAME_MIN_LENGTH <= len(chosen_username) <= USERNAME_MAX_LENGTH
+            and re.fullmatch(USERNAME_PATTERN, chosen_username)
+        ):
+            return render_form(
+                f"{USERNAME_LENGTH_MESSAGE} {USERNAME_ALLOWED_CHARS_MESSAGE}"
+            )
         pw = request.form.get("password") or ""
         confirm = request.form.get("confirm") or ""
         if pw != confirm or len(pw) < 8:
@@ -787,25 +853,17 @@ def password_prompt(code):
 
         # Determine username and email for all account creations
         if plex_user:
-            username = plex_user.username
+            username = chosen_username or plex_user.username
             email = plex_user.email
         else:
             # Plex details unavailable – validate the identity the form collected
-            import re
-
-            from app.forms.validators import (
-                USERNAME_MAX_LENGTH,
-                USERNAME_MIN_LENGTH,
-                USERNAME_PATTERN,
-            )
-
-            username = (request.form.get("username") or "").strip()
+            username = chosen_username
             email = (request.form.get("email") or "").strip()
 
             name_len = len(username)
             name_ok = (
                 USERNAME_MIN_LENGTH <= name_len <= USERNAME_MAX_LENGTH
-                and re.match(USERNAME_PATTERN, username)
+                and re.fullmatch(USERNAME_PATTERN, username)
             )
             if not name_ok:
                 return render_form("Please enter a valid username.")
@@ -830,7 +888,6 @@ def password_prompt(code):
             return _create_remaining_accounts(
                 code,
                 invitation,
-                plex_user,
                 servers,
                 pw,
                 username=username,
