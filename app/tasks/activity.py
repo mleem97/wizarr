@@ -31,14 +31,15 @@ ACTIVITY_TRACKING_RECONCILE_JOB_ID = "activity_tracking_reconcile"
 #
 # The retention cleanup ("activity_cleanup") keeps the old behavior: its first
 # run comes one full interval (24 h) after the start. It deletes the history
-# that is older than a fixed 90 days, but the history import accepts 365 days.
-# Many installs restart before 24 h and so never ran this job. An early first
-# run would delete their old history after the next restart. Decide the
+# that is older than the retention window (90 days by default, a setting can
+# change it, 0 keeps the history forever), but the history import accepts 365
+# days. Many installs restart before 24 h and so never ran this job. An early
+# first run would delete their old history after the next restart. Decide the
 # retention policy before this job runs earlier.
 ACTIVITY_STALE_CLEANUP_FIRST_RUN_DELAY = timedelta(minutes=2)
 
 
-def cleanup_old_activity_task(app: Flask, retention_days: int = 90):
+def cleanup_old_activity_task(app: Flask, retention_days: int | None = None):
     """
     Cleanup old activity data beyond retention period.
 
@@ -46,12 +47,24 @@ def cleanup_old_activity_task(app: Flask, retention_days: int = 90):
 
     Args:
         app: Flask application instance
-        retention_days: Number of days to retain activity data
+        retention_days: Number of days to retain activity data. Defaults to
+            the stored retention setting. ``0`` keeps the history forever.
     """
     logger = structlog.get_logger(__name__)
 
     try:
         with app.app_context():
+            if retention_days is None:
+                from app.activity.retention import (
+                    get_activity_history_retention_days,
+                )
+
+                retention_days = get_activity_history_retention_days()
+
+            if retention_days <= 0:
+                logger.info("Activity cleanup skipped: history is kept forever")
+                return 0
+
             activity_service = ActivityService()
             deleted_count = activity_service.cleanup_old_activity(retention_days)
             # Link sessions of users that were added after the session started.
