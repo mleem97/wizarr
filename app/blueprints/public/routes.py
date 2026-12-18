@@ -88,12 +88,12 @@ def root():
     # check if admin_username exists
     admin_setting = Settings.query.filter_by(key="admin_username").first()
     if not admin_setting:
-        return redirect("/setup/")  # installation wizard
+        return redirect(url_for("setup.onboarding"))
     from app.services.signup import signup_enabled
 
     if signup_enabled() and not current_user.is_authenticated:
         return redirect(url_for("signup.signup"))
-    return redirect("/admin")
+    return redirect(url_for("admin.dashboard"))
 
 
 # ─── Favicon ─────────────────────────────────────────────────────────────────

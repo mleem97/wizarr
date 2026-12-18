@@ -200,7 +200,14 @@ def invite():
             ), 400
 
         host_url = resolve_base_url()
-        link = f"{host_url}/j/{invite.code}"
+        invite_path = url_for("public.invite", code=invite.code)
+        # resolve_base_url() can already contain the application root (the
+        # configured public URL or request.url_root), and url_for() includes it
+        # too. Strip it once so a subpath deployment does not double it.
+        script_root = request.script_root.rstrip("/")
+        if script_root and host_url.endswith(script_root):
+            host_url = host_url[: -len(script_root)]
+        link = f"{host_url}{invite_path}"
 
         email_warning = None
         recipient_email = request.form.get("recipient_email", "").strip()
