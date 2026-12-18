@@ -427,12 +427,10 @@ def test_widget_passes_libraries_and_limit_to_the_client(session):
 
 
 def test_wizard_step_editor_offers_libraries_argument():
-    template = (
-        Path(__file__).parents[1]
-        / "app"
-        / "templates"
-        / "modals"
-        / "wizard-step-form.html"
-    ).read_text(encoding="utf-8")
+    templates = Path(__file__).parents[1] / "app" / "templates" / "modals"
+    step_form = (templates / "wizard-step-form.html").read_text(encoding="utf-8")
+    # Die Widget-Auswahl liegt seit dem Template-Refactor im Include.
+    template = (templates / "_wizard_widget_picker.html").read_text(encoding="utf-8")
 
+    assert "_wizard_widget_picker.html" in step_form
     assert 'widget:recently_added_media libraries="" limit=6' in template
