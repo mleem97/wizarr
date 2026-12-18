@@ -64,6 +64,10 @@ class NavidromeClient(RestApiMixin):
     #: the native login keeps the same semantics.
     ADMIN_USERNAME = "admin"
 
+    #: Class-level default so clients built with ``__new__`` (as in tests)
+    #: still have a username; ``__init__`` overrides it from the server row.
+    username: str = ADMIN_USERNAME
+
     def __init__(self, *args, **kwargs):
         # Provide defaults for legacy compatibility
         kwargs.setdefault("url_key", "server_url")
@@ -158,8 +162,8 @@ class NavidromeClient(RestApiMixin):
         for attempt in range(2):
             token = getattr(self, "_native_token", None) or self._native_login()
             headers = {
-                "X-ND-Authorization": f"Bearer {token}",
-                "X-ND-Client-Unique-Id": self.NATIVE_CLIENT_ID,
+                "x-nd-authorization": f"Bearer {token}",
+                "x-nd-client-unique-id": self.NATIVE_CLIENT_ID,
                 "Accept": "application/json",
                 "Content-Type": "application/json",
             }
@@ -177,7 +181,8 @@ class NavidromeClient(RestApiMixin):
                     self._native_token = None
                     continue
                 raise
-            refreshed = response.headers.get("X-ND-Authorization")
+            response_headers = getattr(response, "headers", None) or {}
+            refreshed = response_headers.get("X-ND-Authorization")
             if refreshed:
                 self._native_token = refreshed.removeprefix("Bearer ").strip()
             try:
