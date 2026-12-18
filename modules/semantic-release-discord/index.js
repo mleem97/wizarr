@@ -32,12 +32,12 @@ const success = (pluginConfig, context) => {
             if (markdownText[j] && /\s/.test(markdownText[j])) { headerIndex = i; break; }
             i = j - 1;
         }
-        // Alles vor der ersten Ueberschrift abschneiden (ohne ReDoS-anfaelliges Regex)
+        // Alles vor der ersten Ueberschrift abschneiden (ohne ReDoS-anfaelliges Regex).
+        // firstHeader gewinnt (wie frueher das replace auf '##'); sonst der
+        // gefundene Index einer einzeiligen '#'-Ueberschrift. Nur EINMAL kuerzen.
         const firstHeader = markdownText.indexOf('##');
-        if (firstHeader > 0) {
-            markdownText = markdownText.substring(firstHeader);
-        }
-        markdownText = markdownText.substring(Math.max(headerIndex, 0));
+        const cut = firstHeader > 0 ? firstHeader : headerIndex;
+        markdownText = markdownText.substring(Math.max(cut, 0));
         markdownText = markdownText.replace(/^[ \t]*\r?\n/gm, '');
         markdownText = markdownText.replace(/^(#+)\s*(.*?)\s*$/gm, '*$2*');
         return markdownText;
